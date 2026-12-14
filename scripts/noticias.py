@@ -88,7 +88,10 @@ def enriquecer(x):
         if not real:
             return
         x['u'] = real
-        page = fetch(real, limit=600_000, timeout=15).decode('utf-8', 'replace')
+        raw = fetch(real, limit=600_000, timeout=15)
+        page = raw.decode('utf-8', 'replace')
+        if '\ufffd' in page[:-4]:  # páginas en latin-1 / windows-1252
+            page = raw.decode('cp1252', 'replace')
         p = Meta(); p.feed(page[:400_000])
         for k in ('og:description', 'description', 'twitter:description'):
             r = resumen(p.m.get(k), x['t'])
