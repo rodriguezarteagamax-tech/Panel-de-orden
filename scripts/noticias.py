@@ -34,6 +34,15 @@ MERCADO = [
                ('carne de res OR carne bovina China importaciones OR aranceles when:7d', 'es')],
      [r'china|chinese|beijing|chin[oa]s?\b|pek[ií]n', CARNE_EN + '|' + CARNE_ES]),
 ]
+# Agro Chile: alimentación del ganado, producción, carne y mercado bovino en Chile
+AGRO_Q = [
+    ('ganadería OR ganaderos OR "carne bovina" OR "ganado bovino" OR novillos OR ferias ganaderas Chile when:7d', 'es'),
+    ('forraje OR praderas OR "alimentación animal" OR "precio del maíz" OR heno OR ensilaje Chile ganado when:7d', 'es'),
+    ('ODEPA OR SAG OR INDAP OR "Carnes Chile" OR FAENACAR bovino OR carne OR ganado when:7d', 'es'),
+]
+AGRO_FILTROS = [r'chile|ODEPA|\bSAG\b|INDAP|FAENACAR|araucan|los lagos|los r[ií]os|[ñn]uble|biob[ií]o|maule|osorno|temuco|puerto montt|magallanes|ays[eé]n|chilo[eé]',
+                CARNE_ES + r'|forraj|pradera|alimentaci[oó]n animal|ensilaje|heno|ma[ií]z|lecher|agr[ií]col|agro']
+AGRO_MAX = 8
 DF_FEEDS = ['https://www.df.cl/rss', gnews('site:df.cl when:1d', 'es')]
 POR_REGION, DF_MAX = 6, 15
 
@@ -122,7 +131,7 @@ def norm(t):
     return re.sub(r'[^a-z0-9]', '', t.lower())[:80]
 
 def main():
-    data = {'actualizado': dt.datetime.now(dt.timezone.utc).isoformat(), 'mercado': [], 'df': [], 'df_fuente': '', 'errores': []}
+    data = {'actualizado': dt.datetime.now(dt.timezone.utc).isoformat(), 'mercado': [], 'agro': [], 'df': [], 'df_fuente': '', 'errores': []}
     vistos = set()
     for region, qs, filtros in MERCADO:
         items = []
@@ -141,6 +150,21 @@ def main():
             vistos.add(k); x['r'] = region; data['mercado'].append(x); n += 1
             if n >= POR_REGION:
                 break
+    items = []
+    for q, lang in AGRO_Q:
+        try:
+            items += parse(fetch(gnews(q, lang)))
+        except Exception as e:
+            data['errores'].append(f'Agro Chile: {type(e).__name__}')
+    items = [x for x in items if all(re.search(f, x['t'], re.I) for f in AGRO_FILTROS) and not re.search(EXCLUIR, x['t'], re.I)]
+    items.sort(key=lambda x: x['f'], reverse=True)
+    for x in items:
+        k = norm(x['t'])
+        if k in vistos:
+            continue
+        vistos.add(k); data['agro'].append(x)
+        if len(data['agro']) >= AGRO_MAX:
+            break
     for url in DF_FEEDS:
         try:
             items = parse(fetch(url))
@@ -152,13 +176,13 @@ def main():
             data['df'] = items[:DF_MAX]
             data['df_fuente'] = 'df.cl' if 'df.cl' in urllib.parse.urlparse(url).netloc else 'Google Noticias (df.cl)'
             break
-    todos = data['mercado'] + data['df']
+    todos = data['mercado'] + data['agro'] + data['df']
     with ThreadPoolExecutor(max_workers=6) as ex:
         list(ex.map(enriquecer, todos))
     data['con_resumen'] = sum(1 for x in todos if x.get('d'))
     with open('news.json', 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
-    print(f"resumenes={data['con_resumen']}/{len(data['mercado']) + len(data['df'])} mercado={len(data['mercado'])} df={len(data['df'])} fuente_df={data['df_fuente']} errores={data['errores']}")
+    print(f"resumenes={data['con_resumen']}/{len(todos)} mercado={len(data['mercado'])} agro={len(data['agro'])} df={len(data['df'])} fuente_df={data['df_fuente']} errores={data['errores']}")
 
 if __name__ == '__main__':
     main()

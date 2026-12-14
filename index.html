@@ -183,7 +183,8 @@ button.sm{min-height:38px;font-size:14px;padding:0 12px}
 .ng{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:880px){.ng{grid-template-columns:minmax(0,1fr)}}
 .ns{background:var(--paper);border:1px solid var(--line);border-top:4px solid #111;padding:16px 18px}
-.nh{display:flex;align-items:center;gap:10px;font-size:22px}.sq{width:14px;height:14px;display:inline-block;flex:none}.sq.r{background:var(--red)}.sq.g{background:var(--acc)}
+.nh{display:flex;align-items:center;gap:10px;font-size:22px}.sq{width:14px;height:14px;display:inline-block;flex:none}.sq.r{background:var(--red)}.sq.g{background:var(--acc)}.sq.l{background:var(--lime)}
+.nc{display:grid;gap:28px}
 .hint2{margin:4px 0 6px;color:var(--mut);font-size:14px}
 .nr{margin:16px 0 4px;font:700 13px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
 .nl{list-style:none;margin:0;padding:0}
@@ -240,7 +241,7 @@ const slug=s=>String(s).normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase();
 const okUrl=u=>/^https:\/\/[^\s"'<>]+$/i.test(String(u||''));
 const AK=['Seguimiento','Presionar','Enviar','Reunión','Llamar','Revisar'];
 const TT=['Cliente','Proyecto'];
-const MK=['Colombia','México','Costa Rica','Perú'];
+const MK=['Colombia','Costa Rica','México','Perú'];
 const RP={diario:'Todos los días',habiles:'Lunes a viernes',una:'Solo un día'};
 const ES=['Activo','En espera','Cerrado'];
 const NK={avance:'Avance',pendiente:'Pendiente',estatus:'Estatus'};
@@ -278,11 +279,11 @@ function loadAll(o){
 }
 /* los cuatro mercados se crean una sola vez; después se pueden renombrar o borrar */
 function ensureMarkets(){
- if(S.meta.mk)return false;
- const have=new Set(Object.values(S.tabs).map(t=>slug(t.nombre)));
- const o=Math.min(0,...Object.values(S.tabs).map(t=>t.order))-MK.length;
- MK.forEach((n,i)=>{if(!have.has(slug(n)))S.tabs[uid()]={nombre:n,order:o+i}});
- S.meta.mk=1;return true;
+ if(S.meta.mk2)return false;
+ const bySlug={};for(const [id,t] of Object.entries(S.tabs))bySlug[slug(t.nombre)]=bySlug[slug(t.nombre)]||id;
+ MK.forEach((n,i)=>{const id=bySlug[slug(n)];if(id)S.tabs[id].order=i+1;else S.tabs[uid()]={nombre:n,order:i+1}});
+ let o=MK.length;for(const [id,t] of Object.entries(S.tabs).sort((a,b)=>a[1].order-b[1].order))if(!MK.some(n=>slug(n)===slug(t.nombre)))t.order=++o;
+ S.meta.mk=1;S.meta.mk2=1;return true;
 }
 const applies=(r,D)=>r.rep==='una'?r.f===D:D>=r.created&&(r.rep!=='habiles'||(d=>d>0&&d<6)(pd(D).getDay()));
 const ruts=D=>Object.entries(S.rutinas).map(([id,r])=>({id,...r})).filter(r=>applies(r,D)).sort((a,b)=>(a.rep==='una')-(b.rep==='una')||a.order-b.order);
@@ -312,8 +313,12 @@ const getEntry=key=>entries().find(e=>e.key===key);
 function head(){
  const t=today(),rs=ruts(t),rc=rs.filter(r=>r.log[t]).length,rp=rs.length-rc;
  $('#hoy').textContent=longD(t).replace(/^./,c=>c.toUpperCase());
- $('#kpis').innerHTML=rs.length?`<button class="kpi" data-act="open" data-k="dia"><b>${rp}</b>por cumplir hoy</button><button class="kpi ${rc===rs.length?'okk':''}" data-act="open" data-k="dia"><b>${rc}</b>${rc===1?'cumplido':'cumplidos'}</button>`:'';
- $('#tabs').innerHTML=`<button class="tb${S.cur==='dia'?' on':''}" data-act="open" data-k="dia">Mi día${rp?`<span class="c" title="Quehaceres por cumplir hoy">${rp}</span>`:''}</button><button class="tb${S.cur==='noticias'?' on':''}" data-act="open" data-k="noticias">Noticias</button>`;
+ const o=entries().filter(e=>!e.done),late=o.filter(e=>e.f<t).length,now=o.filter(e=>e.f===t).length,mOn=S.cur==='mercados'||S.cur.startsWith('t:')||S.cur.startsWith('p:');
+ $('#kpis').innerHTML=(rs.length?`<button class="kpi" data-act="open" data-k="dia"><b>${rp}</b>por cumplir hoy</button><button class="kpi ${rc===rs.length?'okk':''}" data-act="open" data-k="dia"><b>${rc}</b>${rc===1?'cumplido':'cumplidos'}</button>`:'')+
+  (now?`<button class="kpi" data-act="open" data-k="dia"><b>${now}</b>${now===1?'paso de cliente hoy':'pasos de clientes hoy'}</button>`:'')+
+  (late?`<button class="kpi late" data-act="open" data-k="dia"><b>${late}</b>${late===1?'atrasado':'atrasados'}</button>`:'');
+ const pd2=rp+now;
+ $('#tabs').innerHTML=`<button class="tb${S.cur==='dia'?' on':''}" data-act="open" data-k="dia">Mi día${pd2?`<span class="c" title="Por hacer hoy">${pd2}</span>`:''}</button><button class="tb${mOn?' on':''}" data-act="open" data-k="mercados">Mercados${late?`<span class="c late" title="Pasos atrasados">${late}</span>`:''}</button><button class="tb${S.cur==='noticias'?' on':''}" data-act="open" data-k="noticias">Noticias</button>`;
  const on=$('.tb.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 
@@ -332,14 +337,22 @@ function destOpts(sel){
  return tabs().map(t=>`<optgroup label="${esc(t.nombre)}"><option value="t:${esc(t.id)}"${sel==='t:'+t.id?' selected':''}>Pendiente en ${esc(t.nombre)}</option>${projOf(t.id).filter(p=>p.estado!=='Cerrado').map(p=>`<option value="p:${esc(p.id)}"${sel==='p:'+p.id?' selected':''}>Paso de ${esc(p.titulo)}</option>`).join('')}</optgroup>`).join('');
 }
 function vDia(){
- const D=S.day,isT=D===today();
+ const D=S.day,isT=D===today(),all=entries(),o=all.filter(e=>!e.done);
+ const late=isT?o.filter(e=>e.f<D):[],now=o.filter(e=>e.f===D),nx=o.filter(e=>e.f>D&&e.f<=addDays(D,7)),dn=all.filter(e=>e.done&&e.df===D);
+ const g={};nx.forEach(e=>(g[e.f]=g[e.f]||[]).push(e));
  const ls=Object.entries(S.links).map(([id,l])=>({id,...l})).filter(l=>okUrl(l.url)).sort((a,b)=>a.order-b.order);
  const rs=ruts(D),rc=rs.filter(r=>r.log[D]).length;
  const qh=`<div class="blk qh"><div class="qhh"><h3>Quehaceres ${isT?'de hoy':'del día'}</h3>${rs.length?`<span class="meta">${rc} de ${rs.length} cumplidos</span>`:''}</div>${rs.length?`<div class="prog" role="progressbar" aria-label="Cumplimiento del día" aria-valuemin="0" aria-valuemax="${rs.length}" aria-valuenow="${rc}"><i style="width:${Math.round(rc/rs.length*100)}%"></i></div><ul class="its">${rs.map(r=>rutRow(r,D)).join('')}</ul>`:'<p class="empty">Agrega tus quehaceres diarios. Cada día marcas si lo cumpliste o no, y queda el registro.</p>'}<form class="add" data-form="rut"><input name="t" placeholder="Nuevo quehacer, ej. Revisar correos de clientes" required aria-label="Nuevo quehacer"><div class="r"><select name="rep" aria-label="Cuándo se repite"><option value="diario">Todos los días</option><option value="habiles">Lunes a viernes</option><option value="una">Solo este día</option></select><button class="pri">Agregar</button></div></form></div>`;
  return `<div class="dbar"><button class="nav" data-act="day" data-d="-1" aria-label="Día anterior">‹</button><div class="dt"><p class="meta">${isT?'Hoy':esc(rel(D))}</p><h2>${esc(longD(D))}</h2></div><button class="nav" data-act="day" data-d="1" aria-label="Día siguiente">›</button><div class="dside">${isT?'':'<button class="ghost" data-act="today">Volver a hoy</button>'}<input type="date" id="pick" value="${esc(D)}" aria-label="Elegir fecha"></div></div>
  <div class="cols"><div>
  ${qh}
+ <h3 class="sh sep">Clientes y mercados</h3>
+ ${late.length?blk(`Atrasados (${late.length})`,'late',`<ul class="its">${late.map(row).join('')}</ul>`):''}
+ ${blk(isT?'Para hoy':'Para este día','now',now.length?`<ul class="its">${now.map(row).join('')}</ul>`:'<p class="empty">Ningún paso de clientes para este día.</p>')}
+ ${tabs().length?`<form class="add" data-form="quick"><input name="t" placeholder="Nuevo paso para un cliente" required aria-label="Qué hay que hacer"><div class="r"><select name="dest" aria-label="Cliente">${destOpts(S.lastDest||'')}</select><input type="date" name="f" value="${esc(D)}" aria-label="Fecha"><button class="pri">Agregar</button></div></form>`:''}
  </div><div>
+ ${blk('Próximos 7 días','',Object.keys(g).length?Object.keys(g).sort().map(f=>`<div class="grp"><div class="gd"><b>${pd(f).getDate()}</b><span>${esc(wd(f))}</span></div><ul class="its">${g[f].map(row).join('')}</ul></div>`).join(''):'<p class="empty">Sin plazos en la próxima semana.</p>')}
+ ${dn.length?blk('Cumplido este día','',`<ul class="its">${dn.map(row).join('')}</ul>`):''}
  ${blk('Accesos rápidos','',`<div class="links">${ls.map(l=>`<span class="lk"><a href="${esc(l.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${esc(l.label)}</a><button class="x" data-act="dellink" data-id="${esc(l.id)}" aria-label="Quitar ${esc(l.label)}">×</button></span>`).join('')}<button class="ghost" data-act="newlink">+ Acceso</button></div>`)}
  ${blk('Tus datos','',`<p class="empty" style="padding-top:0">Se guardan en este dispositivo. Descarga un respaldo de vez en cuando, o para pasarlos a otro equipo.</p><div class="links"><button data-act="export">Descargar respaldo</button><button class="ghost" data-act="import">Cargar respaldo</button></div>`)}
  </div></div>`;
@@ -387,11 +400,11 @@ function vTab(tid){
  const open=pe.filter(x=>!x.done).sort((a,b)=>(a.f||'9999').localeCompare(b.f||'9999')||a.order-b.order);
  const dn=pe.filter(x=>x.done).sort((a,b)=>(b.df||'').localeCompare(a.df||'')),od=S.openD.has(tid);
  const late=entries().filter(e=>e.tab===tid&&!e.done&&e.f<today()).length;
- const sec=(h,arr,tipo)=>`<section class="sec"><div class="sh2"><h3 class="sh">${h} <small>${arr.length}</small></h3><button class="sm" data-act="newproj" data-id="${T}" data-tipo="${tipo}">+ ${tipo}</button></div>${arr.length?`<div class="acl">${arr.map(accRow).join('')}</div>`:`<p class="empty">Aún no hay ${h.toLowerCase()} en ${esc(t.nombre)}.</p>`}</section>`;
+ const sec=(h,arr,tipo)=>`<section class="sec"><div class="sh2"><h3 class="sh">${h} <small>${arr.length}</small></h3><button class="sm pri" data-act="newproj" data-id="${T}" data-tipo="${tipo}">+ ${tipo}</button></div>${arr.length?`<div class="acl">${arr.map(accRow).join('')}</div>`:`<p class="empty">Aún no hay ${h.toLowerCase()} en ${esc(t.nombre)}. Agrega uno y anota sus próximos pasos con fecha: aparecerán en Mi día.</p>`}</section>`;
  return `<button class="lnk back" data-act="open" data-k="mercados">← Mercados</button>
  <div class="msw">${tabs().map(m=>`<button class="${m.id===tid?'on':''}" data-act="open" data-k="t:${esc(m.id)}"${m.id===tid?' aria-current="page"':''}>${esc(m.nombre)}</button>`).join('')}</div>
  <div class="th"><div><p class="meta">${cls.length} ${cls.length===1?'cliente':'clientes'} · ${prs.length} ${prs.length===1?'proyecto':'proyectos'} · ${open.length} ${open.length===1?'pendiente':'pendientes'}${late?` · ${late} ${late===1?'atrasado':'atrasados'}`:''}</p><h2>${esc(t.nombre)}</h2></div><div class="acts"><button class="ghost" data-act="tabedit" data-id="${T}">Editar mercado</button></div></div>
- <div class="tg"><div>${sec('Clientes',cls,'Cliente')}${sec('Proyectos',prs,'Proyecto')}</div><aside class="box"><h3 class="sh">Pendientes sueltos <small>${open.length}</small></h3>
+ <div class="tg"><div>${sec('Clientes',cls,'Cliente')}${prs.length?sec('Proyectos',prs,'Proyecto'):''}</div><aside class="box"><h3 class="sh">Pendientes sueltos <small>${open.length}</small></h3>
  <form class="nf" data-form="pend" data-t="${T}"><input name="t" placeholder="Nuevo pendiente" required aria-label="Nuevo pendiente"><div class="r"><input type="date" name="f" aria-label="Fecha (opcional)"><button class="pri">Agregar</button></div></form>
  <ul class="pl">${open.map(pendRow).join('')||'<li class="empty">Sin pendientes abiertos.</li>'}</ul>
  ${dn.length?`<button class="more" data-act="mored" data-t="${T}">${od?'Ocultar hechos':'Ver '+dn.length+' '+(dn.length===1?'hecho':'hechos')}</button>${od?`<ul class="pl">${dn.map(pendRow).join('')}</ul>`:''}`:''}
@@ -452,12 +465,14 @@ function vNoticias(){
  const N=S.news;
  const top=`<div class="th"><div><p class="meta">${N&&N.actualizado?'Actualizado '+esc(newsWhen(N.actualizado))+' · se renueva de lunes a viernes en la mañana':'Titulares del día'}</p><h2>Noticias</h2></div><div class="acts"><button class="ghost" data-act="newsreload"${newsBusy?' disabled':''}>${newsBusy?'Cargando…':'Actualizar'}</button></div></div>`;
  if(!N)return top+`<p class="empty">${newsBusy?'Cargando noticias…':esc(S.newsErr||'Cargando noticias…')}</p>`;
- const m=(N.mercado||[]).filter(x=>okUrl(x.u)),df=(N.df||[]).filter(x=>okUrl(x.u));
+ const m=(N.mercado||[]).filter(x=>okUrl(x.u)),df=(N.df||[]).filter(x=>okUrl(x.u)),ag=(N.agro||[]).filter(x=>okUrl(x.u));
  const regs=[...REG,...new Set(m.map(x=>x.r).filter(r=>!REG.includes(r)))].filter(r=>m.some(x=>x.r===r));
  return top+`<div class="ng"><section class="ns"><h3 class="nh"><span class="sq r"></span>Mercado de la carne</h3><p class="hint2">Latinoamérica y lo que pasa con los grandes productores y consumidores.</p>
  ${regs.length?regs.map(r=>`<h4 class="nr">${esc(r)}</h4><ul class="nl">${m.filter(x=>x.r===r).map(nItem).join('')}</ul>`).join(''):'<p class="empty">Sin noticias del mercado en los últimos días.</p>'}</section>
+ <div class="nc"><section class="ns"><h3 class="nh"><span class="sq l"></span>Agro Chile</h3><p class="hint2">Ganadería, alimentación del ganado, producción y mercado bovino en Chile.</p>
+ ${ag.length?`<ul class="nl">${ag.map(nItem).join('')}</ul>`:'<p class="empty">Sin noticias del agro chileno en los últimos días.</p>'}</section>
  <section class="ns"><h3 class="nh"><span class="sq g"></span>DF · Diario Financiero</h3><p class="hint2">Titulares del día${N.df_fuente&&N.df_fuente!=='df.cl'?', vía Google Noticias':''}.</p>
- ${df.length?`<ul class="nl">${df.map(nItem).join('')}</ul>`:'<p class="empty">No se pudieron leer los titulares de DF hoy.</p>'}</section></div>`;
+ ${df.length?`<ul class="nl">${df.map(nItem).join('')}</ul>`:'<p class="empty">No se pudieron leer los titulares de DF hoy.</p>'}</section></div></div>`;
 }
 
 /* ---------- búsqueda ---------- */
@@ -473,7 +488,7 @@ function vSearch(){
 function render(){
  pend=false;head();
  let h;
- h=S.cur==='noticias'?vNoticias():vDia();
+ h=S.cur==='noticias'?vNoticias():S.cur==='mercados'?vMercados():S.cur.startsWith('t:')?vTab(S.cur.slice(2)):S.cur.startsWith('p:')?vProj(S.cur.slice(2)):vDia();
  $('#main').innerHTML=h;
 }
 const busy=()=>{const el=document.activeElement;return !!(el&&el.matches('input[type=text],input:not([type]),input[type=search],textarea')&&(el.closest('#main')||el.id==='q'))};
@@ -490,7 +505,7 @@ function open(k){
 }
 function route(){
  const h=location.hash.slice(1);
- S.cur=h==='noticias'?'noticias':'dia';if(h&&h!=='mi-dia'&&h!=='noticias')try{history.replaceState(null,'','#mi-dia')}catch(e){}
+ S.cur=h==='noticias'?'noticias':h==='mercados'?'mercados':h.startsWith('t-')?'t:'+h.slice(2):h.startsWith('p-')?'p:'+h.slice(2):'dia';
  if(S.cur==='noticias')loadNews();
  render();
 }
@@ -509,7 +524,7 @@ function renderSheet(){
   ${t?`<button type="button" class="del" data-act="deltab" style="margin-top:12px">${S.confirm==='tab'?(n?`Toca otra vez: se borran sus ${n} elementos`:'Toca otra vez para eliminar'):'Eliminar mercado'}</button>`:''}</form>`;
  }else if(D.type==='proj'){
   const cl=D.tipo!=='Proyecto';
-  h=`<p class="meta">${esc(tabName(D.tab))}</p><h3>${cl?'Nuevo cliente':'Nuevo proyecto'}</h3><form data-form="proj"><label for="pn">Nombre</label><input id="pn" name="titulo" placeholder="${cl?'Ej. HDO Foods':'Ej. Feria Alimentec'}" required><label for="pt">Tipo</label><select id="pt" name="tipo">${opts(TT,cl?'Cliente':'Proyecto')}</select><label>Primer paso (opcional)</label><div class="steps">${stepRow()}</div><div class="r2"><button class="pri">Crear</button><button type="button" class="ghost" data-act="closesheet">Cancelar</button></div></form>`;
+  h=`<p class="meta">${esc(tabName(D.tab))}</p><h3>${cl?'Nuevo cliente':'Nuevo proyecto'}</h3><form data-form="proj"><label for="pn">Nombre</label><input id="pn" name="titulo" placeholder="${cl?'Ej. HDO Foods':'Ej. Feria Alimentec'}" required><input type="hidden" name="tipo" value="${cl?'Cliente':'Proyecto'}"><label>Próximo paso y fecha (opcional)</label><div class="steps">${stepRow()}</div><div class="r2"><button class="pri">Crear</button><button type="button" class="ghost" data-act="closesheet">Cancelar</button></div></form>`;
  }else if(D.type==='cumplir'){
   const x=S.items[D.iid],a=x&&x.acciones.find(z=>z.id===D.aid);if(!a){S.dlg=null;return renderSheet()}
   h=`<p class="meta">${esc(x.titulo)} · <span class="chip k-${slug(a.k)}">${esc(a.k)}</span>${esc(a.t)}</p><h3>Registrar cumplimiento</h3><form data-form="cumplir"><label for="res">¿Qué se cumplió o cuál fue el resultado?</label><input id="res" name="res" placeholder="Ej. El cliente recibió los contratos y los revisa legal"><label>Siguientes pasos</label><div class="steps" id="steps">${stepRow()}</div><button type="button" class="add2" data-act="addstep">+ Otro paso</button><div class="r2"><button class="pri">Guardar cumplimiento</button><button type="button" class="ghost" data-act="closesheet">Cancelar</button></div></form>`;
@@ -563,7 +578,7 @@ document.addEventListener('click',e=>{
   S.tabs[A.id].order=ob;S.tabs[B.id].order=oa;persist('tabs',A.id);persist('tabs',B.id);render();renderSheet();break}
  case'deltab':{if(S.confirm!=='tab'){S.confirm='tab';renderSheet();break}
   const tid=S.dlg.id;for(const it of Object.keys(S.items))if(S.items[it].tab===tid){delete S.items[it];persist('items',it)}
-  delete S.tabs[tid];persist('tabs',tid);S.dlg=null;renderSheet();open('dia');break}
+  delete S.tabs[tid];persist('tabs',tid);S.dlg=null;renderSheet();open('mercados');break}
  case'newproj':dlg({type:'proj',tab:id,tipo:b.dataset.tipo||'Cliente'});break;
  case'acc':S.openX.has(t)?S.openX.delete(t):S.openX.add(t);render();break;
  case'togr':{const r=S.rutinas[id];if(!r)break;if(S.day>today()){note('Solo puedes marcar el cumplimiento de hoy o de días pasados.');break}note('');r.log[S.day]?delete r.log[S.day]:r.log[S.day]=1;commit('rutinas',id);break}
@@ -579,7 +594,7 @@ document.addEventListener('click',e=>{
  case'export':{const blob=new Blob([JSON.stringify({app:'panel-de-orden',v:2,saved:new Date().toISOString(),tabs:S.tabs,items:S.items,links:S.links,rutinas:S.rutinas,meta:S.meta},null,1)],{type:'application/json'});
   const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='panel-de-orden-respaldo-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);break}
  case'import':$('#file').click();break;
- case'doimport':if(S.dlg&&S.dlg.type==='import'){loadAll(S.dlg.data);persist();S.dlg=null;renderSheet();open('dia');note('Respaldo cargado.')}break;
+ case'doimport':if(S.dlg&&S.dlg.type==='import'){loadAll(S.dlg.data);ensureMarkets();persist();S.dlg=null;renderSheet();open('dia');note('Respaldo cargado.')}break;
  case'mored':S.openD.has(t)?S.openD.delete(t):S.openD.add(t);render();break;
  case'morec':S.openC.has(t)?S.openC.delete(t):S.openC.add(t);render();break;
  case'moren':S.openN.has(t)?S.openN.delete(t):S.openN.add(t);render();break;
@@ -650,8 +665,8 @@ addEventListener('hashchange',route);
 route();
 
 /* ---------- carga ---------- */
-loadAll(store.load());mode='local';render();
-addEventListener('storage',e=>{if(e.key===LS){loadAll(store.load());S.meta.mk=1;schedule()}});
+loadAll(store.load());mode='local';if(ensureMarkets())persist();render();
+addEventListener('storage',e=>{if(e.key===LS){loadAll(store.load());S.meta.mk=S.meta.mk2=1;schedule()}});
 $('#file').addEventListener('change',async e=>{
  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
  try{const o=JSON.parse(await f.text());if(!o||typeof o!=='object'||!o.tabs||!o.items)throw 0;dlg({type:'import',data:o,name:f.name})}
