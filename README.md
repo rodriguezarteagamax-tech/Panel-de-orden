@@ -6,3 +6,8 @@ Hub personal con pestañas. Cada pestaña guarda proyectos (siguientes pasos, cu
 - Instalable como app (PWA): `manifest.webmanifest`, `sw.js` e `icons/`.
 - Los datos se guardan en el navegador de cada dispositivo (localStorage). Desde "Mi día" se descarga o carga un respaldo en JSON.
 - Al cambiar `index.html`, subir el número de `CACHE` en `sw.js` para que las apps instaladas tomen la versión nueva.
+
+## Estructura
+
+- **Mi día**: quehaceres diarios (todos los días, lunes a viernes o solo un día) con su cumplimiento día a día y el registro de los últimos 7 días, más los plazos de los mercados.
+- **Mercados**: Colombia, México, Costa Rica y Perú. Dentro de cada mercado, clientes y proyectos que se abren y cierran, con pasos, cumplimiento y notas, y pendientes sueltos del mercado.
