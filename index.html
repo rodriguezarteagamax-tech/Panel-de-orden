@@ -179,6 +179,18 @@ button.sm{min-height:38px;font-size:14px;padding:0 12px}
 .sh.sep{margin-top:4px;padding-top:18px;border-top:1px solid var(--line)}
 @media(max-width:600px){.rr{grid-column:2}}
 
+/* noticias */
+.ng{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:880px){.ng{grid-template-columns:minmax(0,1fr)}}
+.ns{background:var(--paper);border:1px solid var(--line);border-top:4px solid #111;padding:16px 18px}
+.nh{display:flex;align-items:center;gap:10px;font-size:22px}.sq{width:14px;height:14px;display:inline-block;flex:none}.sq.r{background:var(--red)}.sq.g{background:var(--acc)}
+.hint2{margin:4px 0 6px;color:var(--mut);font-size:14px}
+.nr{margin:16px 0 4px;font:700 13px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.nl{list-style:none;margin:0;padding:0}
+.nw{padding:10px 0;border-bottom:1px solid var(--line)}.nw:last-child{border-bottom:0}
+.nw a{color:#111;font-weight:600;text-decoration:none;line-height:1.35}.nw a:hover{text-decoration:underline;text-decoration-color:var(--red)}
+.nw .meta{font-weight:500;margin-top:2px}
+
 /* diálogos */
 .sheet{position:fixed;inset:0;background:rgb(8 14 28/.55);display:grid;place-items:center;padding:16px;z-index:30}
 .dlg{background:var(--paper);border-radius:16px;padding:20px;width:min(560px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgb(0 0 0/.35)}
@@ -300,7 +312,7 @@ function head(){
  const t=today(),rs=ruts(t),rc=rs.filter(r=>r.log[t]).length,rp=rs.length-rc;
  $('#hoy').textContent=longD(t).replace(/^./,c=>c.toUpperCase());
  $('#kpis').innerHTML=rs.length?`<button class="kpi" data-act="open" data-k="dia"><b>${rp}</b>por cumplir hoy</button><button class="kpi ${rc===rs.length?'okk':''}" data-act="open" data-k="dia"><b>${rc}</b>${rc===1?'cumplido':'cumplidos'}</button>`:'';
- $('#tabs').innerHTML=`<button class="tb on" data-act="open" data-k="dia">Mi día${rp?`<span class="c" title="Quehaceres por cumplir hoy">${rp}</span>`:''}</button>`;
+ $('#tabs').innerHTML=`<button class="tb${S.cur==='dia'?' on':''}" data-act="open" data-k="dia">Mi día${rp?`<span class="c" title="Quehaceres por cumplir hoy">${rp}</span>`:''}</button><button class="tb${S.cur==='noticias'?' on':''}" data-act="open" data-k="noticias">Noticias</button>`;
  const on=$('.tb.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 
@@ -414,6 +426,39 @@ function vProj(id){
  <div class="pmove"><label for="mv">Mover a otro mercado</label><select id="mv" class="mv" data-t="${T}">${tabs().map(t=>`<option value="${esc(t.id)}"${t.id===x.tab?' selected':''}>${esc(t.nombre)}</option>`).join('')}</select></div>`;
 }
 
+/* ---------- noticias ----------
+   news.json lo arma cada mañana (lunes a viernes) el flujo de GitHub Actions en scripts/noticias.py.
+   Se lee primero desde el repositorio para tener la versión más reciente sin esperar la publicación. */
+const NEWS_URLS=['https://raw.githubusercontent.com/rodriguezarteagamax-tech/Panel-de-orden/main/news.json','news.json'];
+const REG=['Latinoamérica','Estados Unidos','Australia','Europa','China'];
+let newsBusy=false;
+async function loadNews(force){
+ if(newsBusy||(S.news&&!force))return;newsBusy=true;S.newsErr='';if(S.cur==='noticias')render();
+ for(const u of NEWS_URLS){
+  try{const r=await fetch(u+(force?'?t='+Date.now():''),{cache:'no-store'});if(!r.ok)throw 0;const o=await r.json();if(!o||!Array.isArray(o.mercado))throw 0;S.news=o;break}catch(e){}
+ }
+ if(!S.news)S.newsErr='Todavía no hay noticias guardadas. Se cargan de lunes a viernes en la mañana.';
+ newsBusy=false;if(S.cur==='noticias')render();
+}
+const stg=(iso,o)=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('es-CL',{timeZone:'America/Santiago',...o})};
+function newsWhen(iso){
+ if(!iso)return '';const d=stg(iso,{year:'numeric',month:'2-digit',day:'2-digit'}),t=stg(new Date().toISOString(),{year:'numeric',month:'2-digit',day:'2-digit'}),y=stg(new Date(Date.now()-864e5).toISOString(),{year:'numeric',month:'2-digit',day:'2-digit'});
+ const h=stg(iso,{hour:'2-digit',minute:'2-digit'});
+ return d===t?'hoy '+h:d===y?'ayer '+h:stg(iso,{day:'numeric',month:'short'}).replace('.','');
+}
+const nItem=x=>okUrl(x.u)?`<li class="nw"><a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a><p class="meta">${esc([x.s,newsWhen(x.f)].filter(Boolean).join(' · '))}</p></li>`:'';
+function vNoticias(){
+ const N=S.news;
+ const top=`<div class="th"><div><p class="meta">${N&&N.actualizado?'Actualizado '+esc(newsWhen(N.actualizado))+' · se renueva de lunes a viernes en la mañana':'Titulares del día'}</p><h2>Noticias</h2></div><div class="acts"><button class="ghost" data-act="newsreload"${newsBusy?' disabled':''}>${newsBusy?'Cargando…':'Actualizar'}</button></div></div>`;
+ if(!N)return top+`<p class="empty">${newsBusy?'Cargando noticias…':esc(S.newsErr||'Cargando noticias…')}</p>`;
+ const m=(N.mercado||[]).filter(x=>okUrl(x.u)),df=(N.df||[]).filter(x=>okUrl(x.u));
+ const regs=[...REG,...new Set(m.map(x=>x.r).filter(r=>!REG.includes(r)))].filter(r=>m.some(x=>x.r===r));
+ return top+`<div class="ng"><section class="ns"><h3 class="nh"><span class="sq r"></span>Mercado de la carne</h3><p class="hint2">Latinoamérica y lo que pasa con los grandes productores y consumidores.</p>
+ ${regs.length?regs.map(r=>`<h4 class="nr">${esc(r)}</h4><ul class="nl">${m.filter(x=>x.r===r).map(nItem).join('')}</ul>`).join(''):'<p class="empty">Sin noticias del mercado en los últimos días.</p>'}</section>
+ <section class="ns"><h3 class="nh"><span class="sq g"></span>DF · Diario Financiero</h3><p class="hint2">Titulares del día${N.df_fuente&&N.df_fuente!=='df.cl'?', vía Google Noticias':''}.</p>
+ ${df.length?`<ul class="nl">${df.map(nItem).join('')}</ul>`:'<p class="empty">No se pudieron leer los titulares de DF hoy.</p>'}</section></div>`;
+}
+
 /* ---------- búsqueda ---------- */
 function vSearch(){
  const q=S.q.trim().toLowerCase();
@@ -427,23 +472,25 @@ function vSearch(){
 function render(){
  pend=false;head();
  let h;
- h=vDia();
+ h=S.cur==='noticias'?vNoticias():vDia();
  $('#main').innerHTML=h;
 }
 const busy=()=>{const el=document.activeElement;return !!(el&&el.matches('input[type=text],input:not([type]),input[type=search],textarea')&&(el.closest('#main')||el.id==='q'))};
 const schedule=()=>busy()?(pend=true):render();
 
 /* ---------- navegación ---------- */
-const hashOf=k=>k==='dia'?'mi-dia':k==='mercados'?'mercados':k.startsWith('t:')?'t-'+k.slice(2):'p-'+k.slice(2);
+const hashOf=k=>k==='noticias'?'noticias':k==='dia'?'mi-dia':k==='mercados'?'mercados':k.startsWith('t:')?'t-'+k.slice(2):'p-'+k.slice(2);
 function open(k){
  if(S.q.trim()){S.q='';$('#q').value=''}
  S.cur=k;S.edit=null;S.confirm=null;
  const h=hashOf(k);if(location.hash.slice(1)!==h)try{history.replaceState(null,'','#'+h)}catch(e){}
+ if(k==='noticias')loadNews();
  render();scrollTo({top:0});
 }
 function route(){
  const h=location.hash.slice(1);
- S.cur='dia';if(h&&h!=='mi-dia')try{history.replaceState(null,'','#mi-dia')}catch(e){}
+ S.cur=h==='noticias'?'noticias':'dia';if(h&&h!=='mi-dia'&&h!=='noticias')try{history.replaceState(null,'','#mi-dia')}catch(e){}
+ if(S.cur==='noticias')loadNews();
  render();
 }
 
@@ -527,6 +574,7 @@ document.addEventListener('click',e=>{
  case'dellink':delete S.links[id];commit('links',id);break;
  case'addstep':{const w=$('#steps');w.insertAdjacentHTML('beforeend',stepRow());w.lastElementChild.querySelector('input').focus();break}
  case'closesheet':S.dlg=null;renderSheet();break;
+ case'newsreload':loadNews(true);break;
  case'export':{const blob=new Blob([JSON.stringify({app:'panel-de-orden',v:2,saved:new Date().toISOString(),tabs:S.tabs,items:S.items,links:S.links,rutinas:S.rutinas,meta:S.meta},null,1)],{type:'application/json'});
   const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='panel-de-orden-respaldo-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);break}
  case'import':$('#file').click();break;
