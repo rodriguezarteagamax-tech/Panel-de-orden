@@ -14,6 +14,7 @@ def gnews(q, lang):
 
 CARNE_ES = r'carne|c[aá]rnic|bovin|ganad|vacun|frigor|reses|\bres\b|novillo|faena'
 CARNE_EN = r'beef|cattle|\bcows?\b|\bmeat\b|livestock|feedlot|steer|abattoir|slaughter'
+EXCLUIR = r'\bdogs?\b|puppy|perro|crisps|recipe|receta'
 # (región, búsquedas, filtros que el titular debe cumplir: todos)
 MERCADO = [
     ('Latinoamérica', [
@@ -68,7 +69,7 @@ def main():
                 items += parse(fetch(gnews(q, lang)))
             except Exception as e:
                 data['errores'].append(f'{region}: {type(e).__name__}')
-        items = [x for x in items if all(re.search(f, x['t'], re.I) for f in filtros)]
+        items = [x for x in items if all(re.search(f, x['t'], re.I) for f in filtros) and not re.search(EXCLUIR, x['t'], re.I)]
         items.sort(key=lambda x: x['f'], reverse=True)
         n = 0
         for x in items:
