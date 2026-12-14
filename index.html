@@ -287,6 +287,12 @@ function ensureMarkets(){
  let o=MK.length;for(const [id,t] of Object.entries(S.tabs).sort((a,b)=>a[1].order-b[1].order))if(!MK.some(n=>slug(n)===slug(t.nombre)))t.order=++o;
  S.meta.mk=1;S.meta.mk2=1;return true;
 }
+/* una pestaña llamada "Mercados" no es un mercado: se quita si no tiene clientes ni proyectos (lo demás queda en el respaldo) */
+function dropFake(){
+ let ch=false;
+ for(const [id,t] of Object.entries(S.tabs))if(slug(t.nombre)==='mercados'&&!Object.values(S.items).some(x=>x.tab===id&&x.kind==='proyecto')){delete S.tabs[id];ch=true}
+ return ch;
+}
 const applies=(r,D)=>r.rep==='una'?r.f===D:D>=r.created&&(r.rep!=='habiles'||(d=>d>0&&d<6)(pd(D).getDay()));
 const ruts=D=>Object.entries(S.rutinas).map(([id,r])=>({id,...r})).filter(r=>applies(r,D)).sort((a,b)=>(a.rep==='una')-(b.rep==='una')||a.order-b.order);
 const commit=(col,id)=>{persist(col,id);render()};
@@ -541,7 +547,7 @@ document.addEventListener('click',e=>{
  case'export':{const blob=new Blob([JSON.stringify({app:'panel-de-orden',v:2,saved:new Date().toISOString(),tabs:S.tabs,items:S.items,links:S.links,rutinas:S.rutinas,meta:S.meta},null,1)],{type:'application/json'});
   const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='panel-de-orden-respaldo-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);break}
  case'import':$('#file').click();break;
- case'doimport':if(S.dlg&&S.dlg.type==='import'){loadAll(S.dlg.data);ensureMarkets();persist();S.dlg=null;renderSheet();open('dia');note('Respaldo cargado.')}break;
+ case'doimport':if(S.dlg&&S.dlg.type==='import'){loadAll(S.dlg.data);ensureMarkets();dropFake();persist();S.dlg=null;renderSheet();open('dia');note('Respaldo cargado.')}break;
  case'mored':S.openD.has(t)?S.openD.delete(t):S.openD.add(t);render();break;
  case'morec':S.openC.has(t)?S.openC.delete(t):S.openC.add(t);render();break;
  case'moren':S.openN.has(t)?S.openN.delete(t):S.openN.add(t);render();break;
@@ -612,7 +618,7 @@ addEventListener('hashchange',route);
 route();
 
 /* ---------- carga ---------- */
-loadAll(store.load());mode='local';if(ensureMarkets())persist();render();
+loadAll(store.load());mode='local';if(ensureMarkets()|dropFake())persist();render();
 addEventListener('storage',e=>{if(e.key===LS){loadAll(store.load());S.meta.mk=S.meta.mk2=1;schedule()}});
 $('#file').addEventListener('change',async e=>{
  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
