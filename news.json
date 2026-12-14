@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14T19:33:56.412331+00:00",
+ "actualizado": "2026-12-14T19:39:32.014964+00:00",
  "mercado": [
   {
    "t": "Reglas para venta de carne congelada importada",
@@ -133,9 +133,9 @@
   },
   {
    "t": "US cattle herd rebuild at a turning point: what the data means for Australia",
-   "u": "https://www.stockjournal.com.au/story/9405041/what-a-us-cattle-herd-rebuild-could-mean-for-australian-beef/",
-   "s": "Stock Journal",
-   "f": "2026-12-08T03:40:10+00:00",
+   "u": "https://www.queenslandcountrylife.com.au/story/9405041/what-a-us-cattle-herd-rebuild-could-mean-for-australian-beef/",
+   "s": "Queensland Country Life",
+   "f": "2026-12-08T00:03:47+00:00",
    "r": "Australia",
    "d": "What the latest shifts in US herd data mean for local graziers."
   },
@@ -159,8 +159,7 @@
    "u": "https://cwibc.co.id/en/uk-eu-meat-crisp-labeling-rules",
    "s": "cwibc.co.id",
    "f": "2026-12-10T14:58:55+00:00",
-   "r": "Europa",
-   "d": "Britain will adopt EU food labeling rules from August 2029, restricting meat-related names on products that contain no actual meat."
+   "r": "Europa"
   },
   {
    "t": "Exigen experiencia previa para exportar carne a Europa y EE.UU.",
@@ -232,6 +231,36 @@
    "d": "Shifting tariff threshold spark a surge in beef heading to China."
   }
  ],
+ "agro": [
+  {
+   "t": "Agricultura llama a productores de Ñuble a prevenir daños por lluvias y destaca seguro ganadero gratuito.",
+   "u": "https://radionuble.cl/v1/2026/12/12/agricultura-llama-a-productores-de-nuble-a-prevenir-danos-por-lluvias-y-destaca-seguro-ganadero-gratuito/",
+   "s": "Radio Ñuble",
+   "f": "2026-12-12T22:09:00+00:00",
+   "d": "En la precordillera se esperan precipitaciones superiores a los 30 milímetros y rachas de viento. La autoridad también informó sobre los requisitos para"
+  },
+  {
+   "t": "Colo Colo vs. Universidad de Chile: ¿Quién ha ganado más clásicos? Revisa el historial completo y las estadísticas",
+   "u": "https://www.elvacanudo.cl/noticia/deporte/colo-colo-vs-universidad-de-chile-quien-ha-ganado-mas-clasicos-revisa-el-historial-c",
+   "s": "El Vacanudo",
+   "f": "2026-12-11T20:01:44+00:00",
+   "d": "Colo Colo y Universidad de Chile protagonizan la rivalidad más importante del fútbol chileno. Desde el primer enfrentamiento oficial registrado en 1938, ambos equipos han disputado cientos de partidos, dejando una historia marcada por triunfos, empates…"
+  },
+  {
+   "t": "INDAP lleva drones al campo: 15 ganaderos de Arauco producirán forraje con tecnología de precisión",
+   "u": "https://www.reporteagricola.cl/noticia/noticias/2026/12/indap-drones-ganaderia-arauco-sorgo-forrajero",
+   "s": "reporteagricola.cl",
+   "f": "2026-12-11T14:57:00+00:00",
+   "d": "Iniciativa INDAP invierte $37,5 millones en siembra aérea de sorgo y cercos eléctricos solares para pequeños ganaderos de Arauco y Lebu."
+  },
+  {
+   "t": "SAG-SENASA refuerza vigilancia, capacitación y control sanitario para proteger el hato ganadero",
+   "u": "https://www.elinformativo.hn/archivos/136463",
+   "s": "El informativo.hn",
+   "f": "2026-12-09T14:30:19+00:00",
+   "d": "La Secretaría de Agricultura y Ganadería (SAG), a través del Servicio Nacional de Sanidad e Inocuidad Agroalimentaria (SENASA), intensifica su despliegue técnico en todo el territorio nacional mediante inspecciones zoosanitarias, jornadas de capacitación y…"
+  }
+ ],
  "df": [
   {
    "t": "SoftBank queda a la defensiva: sus acciones caen cerca de 60% desde junio y el costo de asegurar su deuda llega a niveles de 2009",
@@ -239,6 +268,13 @@
    "s": "Diario Financiero",
    "f": "2026-12-14T19:30:00+00:00",
    "d": "La caída de los precios de los papeles y las señales de alerta en el mercado crediticio están obligando al grupo de inversión japonés de Masayoshi Son a adoptar una postura defensiva."
+  },
+  {
+   "t": "Sorpresa de último minuto: el IPSA avanza 2%, supera los 10.900 puntos y alcanza máximos desde octubre por compras en la subasta de cierre",
+   "u": "https://www.df.cl/mercados/bolsa-monedas/bolsas-hoy-vfumw",
+   "s": "Diario Financiero",
+   "f": "2026-12-14T19:18:00+00:00",
+   "d": "Esto ocurrió antes de que este viernes FTSE lleve a cabo un rebalanceo de índices, y en el mercado se especula que los flujos podrían deberse a operaciones que buscan adelantarse a este hito. JPMorgan fue una intermediaria clave."
   },
   {
    "t": "El giro nuclear del negocio de Trump: una apuesta de US$ 6.000 millones por la energía que demanda la IA",
@@ -270,7 +306,7 @@
   },
   {
    "t": "Ahora en DF | Quiroz plantea la posibilidad de presentar un nuevo plan de reactivación en medio de alza del desempleo y caída de la economía",
-   "u": "https://www.df.cl/df-stream/videos/ahora-en-df-quiroz-plantea-la-posibilidad-de-presentar-un-nuevo-plan-de",
+   "u": "https://www.df.cl/ahora-en-df-11",
    "s": "Diario Financiero",
    "f": "2026-12-14T18:43:00+00:00",
    "d": "El secretario de Estado expuso que desde el Ejecutivo siempre habrá disponibilidad para considerar nuevas medidas para impulsar la economía, en un contexto marcado por un desempleo que llegó al 10% en el trimestre móvil agosto-octubre y un Índice Mensual de…"
@@ -330,18 +366,11 @@
    "s": "Diario Financiero",
    "f": "2026-12-14T17:30:00+00:00",
    "d": "Durante su reunión con autoridades y vecinos de las zonas destruidas por los incendios forestales de enero, Guillermo Rolando, que reemplazó al mando de la cartera a Iván Poduje, confirmó que el Plan de Reconstrucción tiene financiamiento para su ejecución."
-  },
-  {
-   "t": "Bitcoin no logra ganar terreno debido a la persistente débil demanda en EEUU",
-   "u": "https://www.df.cl/internacional/multinacionales/bitcoin-no-logra-ganar-terreno-debido-a-la-persistente-debil-demanda-en",
-   "s": "Diario Financiero",
-   "f": "2026-12-14T16:45:00+00:00",
-   "d": "La divisa sigue presionada por la escasa demanda estadounidense, la cautela ante los bancos centrales y un vencimiento de opciones por US$ 10.000 millones en Navidad."
   }
  ],
  "df_fuente": "Google Noticias (df.cl)",
  "errores": [
   "DF www.df.cl: HTTPError"
  ],
- "con_resumen": 35
+ "con_resumen": 38
 }
