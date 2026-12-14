@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Arma news.json con noticias del mercado de la carne y titulares de Diario Financiero.
 Solo usa feeds RSS públicos y gratuitos. Lo corre GitHub Actions de lunes a viernes."""
-import json, re, urllib.parse, urllib.request, datetime as dt
+import json, re, html, time, urllib.parse, urllib.request, datetime as dt
+from html.parser import HTMLParser
+from concurrent.futures import ThreadPoolExecutor
 from email.utils import parsedate_to_datetime
 import xml.etree.ElementTree as ET
 
@@ -35,9 +37,66 @@ MERCADO = [
 DF_FEEDS = ['https://www.df.cl/rss', gnews('site:df.cl when:1d', 'es')]
 POR_REGION, DF_MAX = 6, 15
 
-def fetch(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
-        return r.read()
+def fetch(url, data=None, headers=None, limit=None, timeout=30):
+    req = urllib.request.Request(url, data=data, headers={**UA, **(headers or {})})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read(limit) if limit else r.read()
+
+# ---------- resumen: descripción que el propio artículo declara (og:description / description) ----------
+def gn_real_url(url):
+    """Los enlaces de Google Noticias redirigen con JavaScript; se pide la dirección real a Google."""
+    m = re.search(r'news\.google\.com/(?:rss/)?articles/([^?/#]+)', url)
+    if not m:
+        return url
+    gid = m.group(1)
+    page = fetch(f'https://news.google.com/rss/articles/{gid}', timeout=15).decode('utf-8', 'replace')
+    sg, ts = re.search(r'data-n-a-sg="([^"]+)"', page), re.search(r'data-n-a-ts="([^"]+)"', page)
+    if not sg or not ts:
+        return None
+    req = ["Fbv4je", f'["garturlreq",[["X","X",["X","X"],null,null,1,1,"US:en",null,1,null,null,null,null,null,0,1],"X","X",1,[1,1,1],1,1,null,0,0,null,0],"{gid}",{ts.group(1)},"{sg.group(1)}"]']
+    body = 'f.req=' + urllib.parse.quote(json.dumps([[req]]))
+    txt = fetch('https://news.google.com/_/DotsSplashUi/data/batchexecute', data=body.encode(),
+                headers={'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}, timeout=15).decode('utf-8', 'replace')
+    real = json.loads(json.loads(txt.split('\n\n')[1])[:-2][0][2])[1]
+    return real if isinstance(real, str) and real.startswith('https://') else None
+
+class Meta(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.m = {}
+    def handle_starttag(self, tag, attrs):
+        if tag != 'meta':
+            return
+        a = dict(attrs); k = (a.get('property') or a.get('name') or '').lower()
+        if k in ('og:description', 'description', 'twitter:description') and a.get('content'):
+            self.m.setdefault(k, a['content'])
+
+MALO = re.compile(r'cookie|suscr[ií]b|subscribe|inicia sesi[oó]n|sign in|javascript|todas las noticias|all the latest|breaking news, ', re.I)
+
+def resumen(texto, titulo):
+    t = re.sub(r'\s+', ' ', html.unescape(texto or '')).strip()
+    if len(t) < 50 or MALO.search(t):
+        return ''
+    if norm(t).startswith(norm(titulo)[:60]) or norm(titulo).startswith(norm(t)[:60]):
+        return ''
+    if len(t) > 260:
+        t = t[:260].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+    return t
+
+def enriquecer(x):
+    try:
+        real = gn_real_url(x['u'])
+        if not real:
+            return
+        x['u'] = real
+        page = fetch(real, limit=600_000, timeout=15).decode('utf-8', 'replace')
+        p = Meta(); p.feed(page[:400_000])
+        for k in ('og:description', 'description', 'twitter:description'):
+            r = resumen(p.m.get(k), x['t'])
+            if r:
+                x['d'] = r
+                return
+    except Exception:
+        return
 
 def parse(xml):
     out = []
@@ -90,9 +149,13 @@ def main():
             data['df'] = items[:DF_MAX]
             data['df_fuente'] = 'df.cl' if 'df.cl' in urllib.parse.urlparse(url).netloc else 'Google Noticias (df.cl)'
             break
+    todos = data['mercado'] + data['df']
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        list(ex.map(enriquecer, todos))
+    data['con_resumen'] = sum(1 for x in todos if x.get('d'))
     with open('news.json', 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
-    print(f"mercado={len(data['mercado'])} df={len(data['df'])} fuente_df={data['df_fuente']} errores={data['errores']}")
+    print(f"resumenes={data['con_resumen']}/{len(data['mercado']) + len(data['df'])} mercado={len(data['mercado'])} df={len(data['df'])} fuente_df={data['df_fuente']} errores={data['errores']}")
 
 if __name__ == '__main__':
     main()

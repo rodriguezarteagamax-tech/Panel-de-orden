@@ -190,6 +190,7 @@ button.sm{min-height:38px;font-size:14px;padding:0 12px}
 .nw{padding:10px 0;border-bottom:1px solid var(--line)}.nw:last-child{border-bottom:0}
 .nw a{color:#111;font-weight:600;text-decoration:none;line-height:1.35}.nw a:hover{text-decoration:underline;text-decoration-color:var(--red)}
 .nw .meta{font-weight:500;margin-top:2px}
+.sum{margin:4px 0 2px;color:#333;font-size:15px;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 
 /* diálogos */
 .sheet{position:fixed;inset:0;background:rgb(8 14 28/.55);display:grid;place-items:center;padding:16px;z-index:30}
@@ -446,7 +447,7 @@ function newsWhen(iso){
  const h=stg(iso,{hour:'2-digit',minute:'2-digit'});
  return d===t?'hoy '+h:d===y?'ayer '+h:stg(iso,{day:'numeric',month:'short'}).replace('.','');
 }
-const nItem=x=>okUrl(x.u)?`<li class="nw"><a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a><p class="meta">${esc([x.s,newsWhen(x.f)].filter(Boolean).join(' · '))}</p></li>`:'';
+const nItem=x=>okUrl(x.u)?`<li class="nw"><a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a>${x.d?`<p class="sum">${esc(x.d)}</p>`:''}<p class="meta">${esc([x.s,newsWhen(x.f)].filter(Boolean).join(' · '))}</p></li>`:'';
 function vNoticias(){
  const N=S.news;
  const top=`<div class="th"><div><p class="meta">${N&&N.actualizado?'Actualizado '+esc(newsWhen(N.actualizado))+' · se renueva de lunes a viernes en la mañana':'Titulares del día'}</p><h2>Noticias</h2></div><div class="acts"><button class="ghost" data-act="newsreload"${newsBusy?' disabled':''}>${newsBusy?'Cargando…':'Actualizar'}</button></div></div>`;
