@@ -8,16 +8,28 @@ import xml.etree.ElementTree as ET
 UA = {'User-Agent': 'Mozilla/5.0 (panel-de-orden; lector RSS)'}
 
 def gnews(q, lang):
-    hl, gl, ceid = {'es': ('es-419', 'CL', 'CL:es-419'), 'en': ('en-US', 'US', 'US:en')}[lang]
+    hl, gl, ceid = {'es': ('es-419', 'CL', 'CL:es-419'), 'en': ('en-US', 'US', 'US:en'),
+                    'au': ('en-AU', 'AU', 'AU:en'), 'gb': ('en-GB', 'GB', 'GB:en')}[lang]
     return 'https://news.google.com/rss/search?' + urllib.parse.urlencode({'q': q, 'hl': hl, 'gl': gl, 'ceid': ceid})
 
+CARNE_ES = r'carne|c[aá]rnic|bovin|ganad|vacun|frigor|reses|\bres\b|novillo|faena'
+CARNE_EN = r'beef|cattle|\bcows?\b|\bmeat\b|livestock|feedlot|steer|abattoir|slaughter'
+# (región, búsquedas, filtros que el titular debe cumplir: todos)
 MERCADO = [
-    ('Latinoamérica', [(
-        '"carne de res" OR "carne bovina" OR ganadería (Colombia OR México OR Perú OR "Costa Rica") when:3d', 'es')]),
-    ('Estados Unidos', [('beef prices OR cattle prices OR "beef imports" USDA when:3d', 'en')]),
-    ('Australia', [('"Australian beef" OR "Australia beef exports" OR MLA cattle when:3d', 'en')]),
-    ('Europa', [('beef market EU OR "European beef" OR "EU-Mercosur" beef when:3d', 'en')]),
-    ('China', [('"China beef" OR "China beef imports" OR "Chinese beef" when:3d', 'en')]),
+    ('Latinoamérica', [
+        ('"carne de res" OR "carne bovina" OR "exportación de carne" (Colombia OR México OR Perú OR "Costa Rica") when:7d', 'es'),
+        ('ganado bovino OR ganaderos OR frigorífico (Colombia OR México OR Perú OR "Costa Rica") when:7d', 'es')],
+     [CARNE_ES]),
+    ('Estados Unidos', [('"beef prices" OR "cattle prices" OR "cattle futures" OR "beef imports" when:7d', 'en')],
+     [r'beef|cattle']),
+    ('Australia', [('"Australian beef" OR "Australian cattle" OR "beef exports" OR "Meat & Livestock Australia" when:7d', 'au')],
+     [r'austral|\bMLA\b|aussie|queensland|\bNSW\b|victoria', CARNE_EN]),
+    ('Europa', [('beef (EU OR Europe OR Mercosur) prices OR trade OR imports when:7d', 'gb'),
+                ('"carne de vacuno" OR "carne bovina" ("Unión Europea" OR Mercosur OR Europa) when:7d', 'es')],
+     [r'\bEU\b|europ|mercosur|brussels|bruselas|ireland|irish|france|french|germany|spain|espa|\bUK\b|britain|unión europea', CARNE_EN + '|' + CARNE_ES]),
+    ('China', [('beef China imports OR tariffs OR safeguard OR exports when:7d', 'en'),
+               ('carne de res OR carne bovina China importaciones OR aranceles when:7d', 'es')],
+     [r'china|chinese|beijing|chin[oa]s?\b|pek[ií]n', CARNE_EN + '|' + CARNE_ES]),
 ]
 DF_FEEDS = ['https://www.df.cl/rss', gnews('site:df.cl when:1d', 'es')]
 POR_REGION, DF_MAX = 6, 15
@@ -49,13 +61,14 @@ def norm(t):
 def main():
     data = {'actualizado': dt.datetime.now(dt.timezone.utc).isoformat(), 'mercado': [], 'df': [], 'df_fuente': '', 'errores': []}
     vistos = set()
-    for region, qs in MERCADO:
+    for region, qs, filtros in MERCADO:
         items = []
         for q, lang in qs:
             try:
                 items += parse(fetch(gnews(q, lang)))
             except Exception as e:
                 data['errores'].append(f'{region}: {type(e).__name__}')
+        items = [x for x in items if all(re.search(f, x['t'], re.I) for f in filtros)]
         items.sort(key=lambda x: x['f'], reverse=True)
         n = 0
         for x in items:
