@@ -96,7 +96,13 @@ def resumen(texto, titulo):
 
 def enriquecer(x):
     try:
-        real = gn_real_url(x['u'])
+        real = None
+        for intento in range(3):  # Google limita si se le pide muy rápido
+            try:
+                real = gn_real_url(x['u'])
+                break
+            except Exception:
+                time.sleep(3 * (intento + 1))
         if not real:
             return
         x['u'] = real
@@ -131,7 +137,7 @@ def parse(xml):
     return out
 
 def norm(t):
-    return re.sub(r'[^a-z0-9]', '', t.lower())[:80]
+    return re.sub(r'[^a-z0-9]', '', t.lower())[:40]
 
 def main():
     data = {'actualizado': dt.datetime.now(dt.timezone.utc).isoformat(), 'mercado': [], 'agro': [], 'df': [], 'df_fuente': '', 'errores': []}
@@ -180,7 +186,7 @@ def main():
             data['df_fuente'] = 'df.cl' if 'df.cl' in urllib.parse.urlparse(url).netloc else 'Google Noticias (df.cl)'
             break
     todos = data['mercado'] + data['agro'] + data['df']
-    with ThreadPoolExecutor(max_workers=6) as ex:
+    with ThreadPoolExecutor(max_workers=3) as ex:
         list(ex.map(enriquecer, todos))
     data['con_resumen'] = sum(1 for x in todos if x.get('d'))
     with open('news.json', 'w', encoding='utf-8') as f:
