@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Panel de orden</title>
+<title>Panel de orden · Exportación FT Foods</title>
 <meta name="description" content="Hub personal con pestañas de proyectos y pendientes.">
 <meta name="theme-color" content="#13254b">
 <link rel="manifest" href="manifest.webmanifest">
@@ -37,6 +37,12 @@ h1,h2,h3{font-family:var(--fd);margin:0;line-height:1.08}
 .brand svg{flex:none}
 .brand h1{font-size:clamp(26px,3.4vw,34px);font-weight:800}
 .brand p{margin:2px 0 0;color:#b8c5e3;font-size:14px}
+.org{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid rgb(255 255 255/.14)}
+.area{margin:0;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b8c5e3}
+.who{display:flex;align-items:center;gap:12px;margin-left:auto}
+.who p{margin:0;text-align:right;line-height:1.25;font-size:14px;color:#b8c5e3}.who p b{display:block;color:#fff;font-size:15px}
+.logo{display:block;background:#fff;border-radius:10px;padding:5px 9px}.logo img{display:block;height:38px;width:auto}
+@media(max-width:520px){.who p{text-align:left}.who{margin-left:0}}
 .kp{display:flex;gap:6px;flex-wrap:wrap}
 .kpi{min-height:36px;border-radius:999px;font-size:14px;padding:0 12px;background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.18);color:#fff;font-weight:500}
 .kpi b{margin-right:4px;font-family:var(--fd)}.kpi.late{background:#c8102e;border-color:#c8102e}
@@ -151,6 +157,10 @@ h1,h2,h3{font-family:var(--fd);margin:0;line-height:1.08}
 @media(max-width:600px){.step{grid-template-columns:1fr 1fr}.step input[name=st]{grid-column:1/-1}}
 </style></head><body>
 <header class="top"><div class="in">
+ <div class="org">
+  <p class="area">Área de Exportación · FT Foods</p>
+  <div class="who"><p><b>Max Rodríguez</b>Export Manager</p><span class="logo"><img src="icons/logo-ftfoods.png" alt="FT Foods" width="153" height="101"></span></div>
+ </div>
  <div class="row1">
   <div class="brand"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#fff"/><circle cx="13" cy="14" r="4.5" fill="#13254b"/><circle cx="13" cy="30" r="4.5" fill="#2f6fde"/><rect x="21" y="11.5" width="15" height="5" rx="2.5" fill="#13254b"/><rect x="21" y="27.5" width="12" height="5" rx="2.5" fill="#2f6fde"/></svg>
    <div><h1>Panel de orden</h1><p id="hoy"></p></div></div>
