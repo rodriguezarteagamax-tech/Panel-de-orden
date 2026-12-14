@@ -10,7 +10,7 @@ Hub personal con pestañas. Cada pestaña guarda proyectos (siguientes pasos, cu
 ## Estructura
 
 - **Mi día**: quehaceres diarios (todos los días, lunes a viernes o solo un día) con su cumplimiento día a día y el registro de los últimos 7 días, accesos rápidos y respaldo.
-- La pestaña Mercados se quitó a pedido; el código sigue en el archivo y lo que se haya guardado ahí queda en el navegador y en el respaldo.
+- **Mercados**: Colombia, Costa Rica, México y Perú, cada uno solo con su número de clientes y proyectos. Dentro, cada cliente o proyecto tiene una lista de acciones con fecha, cumplida o no. Las acciones con fecha aparecen en Mi día y se marcan desde cualquiera de las dos pestañas. Notas, avances y pendientes sueltos de versiones anteriores quedan en el navegador y en el respaldo, sin mostrarse.
 - Diseño con colores de FT Foods (rojo, verde, negro sobre blanco), formas cuadradas y letra Saira en negro.
 
 ## Noticias
