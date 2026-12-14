@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14T19:27:36.073820+00:00",
+ "actualizado": "2026-12-14T19:28:46.646813+00:00",
  "mercado": [
   {
    "t": "Reglas para venta de carne congelada importada",
@@ -17,7 +17,7 @@
   },
   {
    "t": "ICA realizó piloto de trazabilidad ganadera en Córdoba para avanzar en exportaciones de carne a Estados Unidos",
-   "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNbElyMDhkaEFlSkV4cVNHMzRFTjFCdnAwVHRrb1E0S3U4eENQV2tST1hFNEF1cFhPQzN3OTk1MnJJSHpsNmNITTZHSFo2RkRZYTdQanU0MVJ2cE1Xa2RLa1JoMEUxN1ZRWHkzYmtKSlNmX1JodTBZa1U0NGNaT0dNaHhzNFRCUVhycUUwdTN3d3dQYTR1aEhPMklqVzRaVldycjZzU3FCakhDUV9aeThjeWVCRWQ4Z1RJdjA1V9IBvAFBVV95cUxNbElyMDhkaEFlSkV4cVNHMzRFTjFCdnAwVHRrb1E0S3U4eENQV2tST1hFNEF1cFhPQzN3OTk1MnJJSHpsNmNITTZHSFo2RkRZYTdQanU0MVJ2cE1Xa2RLa1JoMEUxN1ZRWHkzYmtKSlNmX1JodTBZa1U0NGNaT0dNaHhzNFRCUVhycUUwdTN3d3dQYTR1aEhPMklqVzRaVldycjZzU3FCakhDUV9aeThjeWVCRWQ4Z1RJdjA1Vw?oc=5",
+   "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQeUVRVE9SSmFUVnoxdHN2T0NyU2pjMXIzR2N4bkpZdU1JMFNCYjZQTlowVWs2Uk8zNHU2dmtIS2JJcGs1TDhaUl93bjIybmkySV91YzhyMGNBU1VPcnhqMzdUV184enNMSUlpT0luYXZIT0JEY2F5c0Q3YTJ3MDEtNjRiMHpDcV80M0tGRFB2R0s2dDVYdU16ZWFNZkI0Wk5PdmVNUTg5VXhsM3A5X3pCcVJkUDdleDJBaEFVc9IBvAFBVV95cUxNbElyMDhkaEFlSkV4cVNHMzRFTjFCdnAwVHRrb1E0S3U4eENQV2tST1hFNEF1cFhPQzN3OTk1MnJJSHpsNmNITTZHSFo2RkRZYTdQanU0MVJ2cE1Xa2RLa1JoMEUxN1ZRWHkzYmtKSlNmX1JodTBZa1U0NGNaT0dNaHhzNFRCUVhycUUwdTN3d3dQYTR1aEhPMklqVzRaVldycjZzU3FCakhDUV9aeThjeWVCRWQ4Z1RJdjA1Vw?oc=5",
    "s": "Agronegocios",
    "f": "2026-12-14T14:25:00+00:00",
    "r": "Latinoamérica"
@@ -86,13 +86,6 @@
    "r": "Estados Unidos"
   },
   {
-   "t": "Australian Cattle Dog Herds His Own Family Like They’re His Personal Cows",
-   "u": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1SUmV6X2hQbGxfNlp5TjJETnBuSmlsT01tQzg1d3lyeTEzeUlpVG9nS0IxMS1MemhTdDhPcDRRWUZqcXRYSGNlNm9sWmNFVUlLT2tRVTY4RGhqRGdqY2FkMjBiX0YtYkFTNlRyOEp6V1kzcC1FbjNXU3EzUkI2TkU?oc=5",
-   "s": "ParadePets",
-   "f": "2026-12-14T02:41:00+00:00",
-   "r": "Australia"
-  },
-  {
    "t": "Elders (ASX:ELD): How Do Tight US Cattle Supplies Reach Australian Beef Markets?",
    "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOejhVb1dWVHlyZ3pKd0ZtNW5QQWR6SWxWcTZZTkFKOTA5Qm9fZmRMeHk0WE5XVWdvSzdfbFBEeWdpcmpwV0tMLS1JeVRUem15N1BxaV9qd0hxd2RYbjMyOVdqNHlzYnB4cUdVS3dUNkthZWR5YVBWMXRmMUkyQnNxdGVPcUwxWnBnRVFTSHNQdl9aVXJPTFRXSFhtUGJETFhDMU5JbmdHM2d2WHF6ZWdpUmZ3?oc=5",
    "s": "Kalkine",
@@ -128,6 +121,13 @@
    "r": "Australia"
   },
   {
+   "t": "US cattle herd rebuild at a turning point: what the data means for Australia",
+   "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNNnNxNnFZelhsNTNXZklNcThwV3Y4UVE2Z0h1THpKeUxxTFVueVBGRmF0M2xlQ01qQnczbFhMNGJSc21BMkctWjYxb2llWXdZdU1OX0lpZjZOZG1md3VQSzV1N0s4ZUNubmtZYnk4Y3gxZVVsTUhVSTF6bHFfdl9DUFBHbEZIZERGdVBhZXI1YTJBRmxILUdjNmV4NVZPc0c4STh5ZnJiMXVXQzFlZkgxaGJueGFScjA?oc=5",
+   "s": "Queensland Country Life",
+   "f": "2026-12-08T00:03:47+00:00",
+   "r": "Australia"
+  },
+  {
    "t": "El café, el cacao o la carne de vacuno que se vendan en Europa tendrán que demostrar desde el 30 de diciembre que no vienen de bosques talados",
    "u": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQRHFMQl91SW1VZU9DZFREX1N0aDJiOG9QN0N4cEstUUhfMVJxMXRRMHVtS3JERjUzcVpmeHFoX1lhTmxfUlFXaXFjWmdpeEhaT2FvZkNxd01mUVZsZnNad3ZqMlZJcEUwSkpXUkZvTHRNaER2X2wzRWQtWmNJc2ZSSHE2RHlZZ2paN0F6V3dNbngzOV9EaWp6eTRYYm9XdXNkNWw0US1NS2tjUFVuS1NiNTZzaUNUR3VuNGczZnIyOWpheE41c0tYczhUOEhhVUxnN0JmSUhFZ2c0RFN0eFJIN2hJUDdxZ2ZHamxaT3hDZ2hmaE5CaE5PVUgzd1lZVWpPejBieFRQdUQ0Y3J5?oc=5",
    "s": "Haro Digital",
@@ -142,24 +142,10 @@
    "r": "Europa"
   },
   {
-   "t": "Why does the UK follow the EU's meat-names rule that could affect bacon crisps? The food deal explained",
-   "u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQWmZRTEdZQjhHSmk5Y2k4eFRfN0ZlVXBPTUl5b1ZnRVN4UTVBR2ozYl96RHpYUnNseVpvZG1RNEMzX2FqV2FmdE1RTFRTZ0p5c3JQRmNoUE9wR1NhcHhSS0lUSWlkcUFKN2pkbkVBUVYzSjg0eHRfWmRrRElNMFZMZ1Uzb3hsLVBvbWhrUWZuNDhNZzdCUFFNSE9VcFp5ZDJnVW56cDk1SndEQ0tf?oc=5",
-   "s": "Nacionale",
-   "f": "2026-12-10T20:30:21+00:00",
-   "r": "Europa"
-  },
-  {
    "t": "UK Adopts EU Rules Restricting Meat Flavored Crisp Names",
    "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE53QnRJWThzbXRUSEhOQVFnT2RWb2oza3NqRFNHU1R6WG9zQ3ZFbzlrZGtRbEhxZUVyWGRqSi1DejVGRFo4ekY2cUZSb1hVdkxWTGdETGZFXzhzamR3cFE0VHRtUlg?oc=5",
    "s": "cwibc.co.id",
    "f": "2026-12-10T14:58:55+00:00",
-   "r": "Europa"
-  },
-  {
-   "t": "Labour Confirms EU Meat Labeling Rules for UK Crisps",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9mZ0JuaDFQajc3Q0pmX0lxTzlEczNybHlyLUFfSGtlNmxoR3lPZG5PQkpjdUk4TU9IVzcwNkYzY2UxeHdtTlp1TTBpd2o1NU1DTTdLbkJiY1h1Z21KUUxGU0ZjVkkzN3BwZmc?oc=5",
-   "s": "Demokratis.co.id",
-   "f": "2026-12-10T14:58:49+00:00",
    "r": "Europa"
   },
   {
@@ -168,6 +154,27 @@
    "s": "Diario El Norte - San Nicolás",
    "f": "2026-12-10T13:00:39+00:00",
    "r": "Europa"
+  },
+  {
+   "t": "Kerry beef producer takes 2026 Irish Hereford Prime Farmer of the Year title",
+   "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOWFVvQXdwczJ3dFN1bG1BSDNyMFB5TUZ4anlPWHliNlV5MXlnRzhJaGxab3h4bVdLLUFYQ1Z6cXlZbVlIcjlMdUZ6Z3dMbVNuRDFPajdtdTBWWHlyc1R4MWpqellxZ005akJmOExfUm5JS2hpY1g4bVN4d1hhUUlCcVhKbkxtWDRuV2dnNEsxcVUxajVYVmM1Q3VHT1Iza0Fva1BrMzkyUmMyMmlLQ1IycW1KMFc?oc=5",
+   "s": "Agriland",
+   "f": "2026-12-10T06:00:00+00:00",
+   "r": "Europa"
+  },
+  {
+   "t": "Unión Europea mantiene freno para importar carne de ave de Brasil; exige garantías contra uso abusivo de antibióticos en ganadería",
+   "u": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxNQU5tdWJFRUdIaU5UYk1LUjhYN1hFQ2owY3E2YVFrYU5yMW1Hdnpyd05RRnJCOG5hVGxuSGhKbDZVUlpyZTdkVER6cXdSdXFCOVZqVzdqbGtxRDFreVFleEVrRG80bFhEVnJGeG04NU4zTzBwMVNsdG9xQXl1NHBENXdFNC1nb2hZbzJPcV9samJzR09GeF9UQ3FUbU1SZjU3bzRoRzhWZnlMbFo3bV9CcGs1REhUa0ZkS0RQMTJ5OVoyUGE3Y1pFUUx5dkFXTXh1Uy1HZ21jSEVuV3BHN29ibTB0OVdJRGZBYWZwVnh4M2xVNlJlblA0RUhHRdIBjwJBVV95cUxNZVBFaHJYYUpLZHF2c2p6RTBiU0puTFlIakxRYmh1X2hfRDZQSEhYblRyRzZhNXNhTkNfTWNZU0xYVkRCcTVvRkttM2czQmhOZHRUeHNBek1jRG8xVXdDUHZQUkZLaUlUb1FtOXpZS3lyTU56R3I3WWtfNERxdVMwRXZ4M3JqWGxrMGxINjN4NWtmOWl4dDVHcUdnVUMtVUhKbENGQnRTWERCODdmTVJoaUNWVWh6ZVlSdDNyTVBRbFZjbl8tTUVaQklEV2w2TXlQTS0zYU1TdDRFR0YtMGtNZVhlRUlocHM0aURiajEyT3VvMDNFM3ZCbkFrN2l4ZUJwb2VsQWVQQ0xqRDFIaGFZ?oc=5",
+   "s": "El Universal",
+   "f": "2026-12-09T14:26:50+00:00",
+   "r": "Europa"
+  },
+  {
+   "t": "Opinion: President Trump: Reopen China to U.S. beef and help lower prices for American families",
+   "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZE5vMER4S1dlR0FoU3loT21pVnRRVExoTWFXbXUxU0tiU2FIV2hjdWZzclJEM0hxSEhIQVl6bWNUelZJRlBHa1l4Ny1nc1hIQ0pHMDUzVzk0eTZTXzZpUTZZd25GRzMtYlFpbHZZR0oyRU9IakliXzhyZDZySFg5T3M4aGQyT21USlV1WmlTb0F1d3B2R2FvTzJ5TDItREFaNE5GMG5ONm1OYWJvTF9MVmFwajd6TVVGTXlXTTY1ekhtLVE?oc=5",
+   "s": "Agri-Pulse Communications, Inc.",
+   "f": "2026-12-14T19:18:19+00:00",
+   "r": "China"
   },
   {
    "t": "China clears seven more Brazilian meat plants for export",
@@ -202,13 +209,6 @@
    "u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPcTBpRHh5dmZkb09LdWV0QlRtZWhXUWl1eFVFQkRGSEEwZTlKSG9za0g3TmVGbXJPMDE1OTBOMFF1cS1HQ1NYMGRvU0xnOTZIS0lNbmtZM19ZaTVLdTd3VGZDejhVWFBSN3BsZ0lLaUEtZUZQRThUaGFJdElKRHVEbUZmTkxQeHRoTmZLSzlhaHpGdWhyTGFRMU15NlFFQkRzc0hr?oc=5",
    "s": "The Land",
    "f": "2026-12-11T01:51:53+00:00",
-   "r": "China"
-  },
-  {
-   "t": "China’s beef imports fall to lowest level since 2019 amid tariff quotas",
-   "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQc0F6SnAtX0I5TWVXY1dlU2hrdk5JcWxIV25HM3RjRWFsVkpWZnpTVDVaRVZVd2VPRVpNUjNHUzBIVmxlV3dOTW8xU0s2Z1JGVTl4d1JXSXlQYS1OYi1hRUVnNWEzZUJ4MFhPZE1hdzY3SHFRSFRTN2dDYlZ2cEUxYnJiWDRLcC1tQVlsNlVodk94RHJPUzBSTjV5S1VnWFoxb1g5bnVWNllodw?oc=5",
-   "s": "УкрАгроКонсалт",
-   "f": "2026-12-10T10:39:48+00:00",
    "r": "China"
   }
  ],
