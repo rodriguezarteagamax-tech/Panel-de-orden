@@ -14,7 +14,7 @@ def gnews(q, lang):
                     'au': ('en-AU', 'AU', 'AU:en'), 'gb': ('en-GB', 'GB', 'GB:en')}[lang]
     return 'https://news.google.com/rss/search?' + urllib.parse.urlencode({'q': q, 'hl': hl, 'gl': gl, 'ceid': ceid})
 
-CARNE_ES = r'carne|c[aá]rnic|bovin|ganad|vacun|frigor|reses|\bres\b|novillo|faena'
+CARNE_ES = r'carne|c[aá]rnic|bovin|ganader|\b(?:de|del|el|al) ganado\b|ganado (?:bovino|vacuno|en pie)|\bhato\b|vacuno|frigor|reses|novill|faena'
 CARNE_EN = r'beef|cattle|\bcows?\b|\bmeat\b|livestock|feedlot|steer|abattoir|slaughter'
 EXCLUIR = r'\bdogs?\b|puppy|perro|crisps|recipe|receta'
 # (región, búsquedas, filtros que el titular debe cumplir: todos)
@@ -36,13 +36,16 @@ MERCADO = [
 ]
 # Agro Chile: alimentación del ganado, producción, carne y mercado bovino en Chile
 AGRO_Q = [
-    ('ganadería OR ganaderos OR "carne bovina" OR "ganado bovino" OR novillos OR ferias ganaderas Chile when:7d', 'es'),
-    ('forraje OR praderas OR "alimentación animal" OR "precio del maíz" OR heno OR ensilaje Chile ganado when:7d', 'es'),
-    ('ODEPA OR SAG OR INDAP OR "Carnes Chile" OR FAENACAR bovino OR carne OR ganado when:7d', 'es'),
+    ('ganadería Chile when:7d', 'es'),
+    ('"carne bovina" OR "carne de vacuno" Chile when:7d', 'es'),
+    ('forraje OR praderas OR ensilaje OR "alimentación animal" Chile when:7d', 'es'),
+    ('ODEPA OR INDAP ganaderos OR bovinos OR carne when:7d', 'es'),
+    ('feria ganadera OR "precio del novillo" OR "remate ganadero" Chile when:7d', 'es'),
+    ('ganaderos OR ganadería Araucanía OR "Los Lagos" OR "Los Ríos" OR Ñuble OR Osorno OR Magallanes when:7d', 'es'),
 ]
-AGRO_FILTROS = [r'chile|ODEPA|\bSAG\b|INDAP|FAENACAR|araucan|los lagos|los r[ií]os|[ñn]uble|biob[ií]o|maule|osorno|temuco|puerto montt|magallanes|ays[eé]n|chilo[eé]',
-                CARNE_ES + r'|forraj|pradera|alimentaci[oó]n animal|ensilaje|heno|ma[ií]z|lecher|agr[ií]col|agro']
-AGRO_MAX = 8
+AGRO_FILTROS = [r'chile|ODEPA|INDAP|FAENACAR|araucan|los lagos|los r[ií]os|[ñn]uble|biob[ií]o|maule|osorno|temuco|puerto montt|magallanes|ays[eé]n|chilo[eé]|o.higgins|llanquihue',
+                CARNE_ES + r'|forraj|pradera|alimentaci[oó]n animal|ensilaje|\bheno\b|lecher']
+AGRO_MAX = 10
 DF_FEEDS = ['https://www.df.cl/rss', gnews('site:df.cl when:1d', 'es')]
 POR_REGION, DF_MAX = 6, 15
 
