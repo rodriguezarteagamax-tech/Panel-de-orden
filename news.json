@@ -1,26 +1,365 @@
 {
- "actualizado": "2026-12-16T11:27:05.533639+00:00",
- "mercado": [],
- "agro": [],
- "df": [],
- "df_fuente": "",
- "errores": [
-  "Latinoamérica: HTTPError",
-  "Latinoamérica: HTTPError",
-  "Estados Unidos: HTTPError",
-  "Australia: HTTPError",
-  "Europa: HTTPError",
-  "Europa: HTTPError",
-  "China: HTTPError",
-  "China: HTTPError",
-  "Agro Chile: HTTPError",
-  "Agro Chile: HTTPError",
-  "Agro Chile: HTTPError",
-  "Agro Chile: HTTPError",
-  "Agro Chile: HTTPError",
-  "Agro Chile: HTTPError",
-  "DF www.df.cl: HTTPError",
-  "DF news.google.com: HTTPError"
+ "actualizado": "2026-12-17T11:17:28.371711+00:00",
+ "mercado": [
+  {
+   "t": "Agradece CNOG reapertura de cruce Acuña, Coahuila-Del Río, Texas a exportación de ganado",
+   "u": "https://laverdad.com.mx/2026/12/agradece-cnog-reapertura-de-cruce-acuna-coahuila-del-rio-texas-a-exportacion-de-ganado/",
+   "s": "La Verdad de Tamaulipas",
+   "f": "2026-12-17T00:48:36+00:00",
+   "r": "Latinoamérica",
+   "d": "Cd. Victoria, Tamaulipas. - La Confederación Nacional de Organizaciones Ganaderas (CNOG) celebra el anuncio del Servicio de Inspección de"
+  },
+  {
+   "t": "Pide la CNOG vigilar reducción de cupo de importación de carne de res en 2027",
+   "u": "https://laverdad.com.mx/2026/12/pide-la-cnog-vigilar-reduccion-de-cupo-de-importacion-de-carne-de-res-en-2027/",
+   "s": "La Verdad de Tamaulipas",
+   "f": "2026-12-17T00:33:33+00:00",
+   "r": "Latinoamérica",
+   "d": "Ciudad de México. - La Confederación Nacional de Organizaciones Ganaderas (CNOG) reconoce la decisión de la presidenta Claudia Sheinbaum"
+  },
+  {
+   "t": "México: posible reapertura de la frontera de Ciudad Acuña ilusiona a ganaderos de Durango",
+   "u": "https://prensamercosur.org/2026/12/16/mexico-posible-reapertura-de-la-frontera-de-ciudad-acuna-ilusiona-a-ganaderos-de-durango/",
+   "s": "Prensa Mercosur",
+   "f": "2026-12-16T23:30:38+00:00",
+   "r": "Latinoamérica",
+   "d": "El regidor Jorge Herrera Castro consideró que la posible reapertura de la exportación de ganado, anunciada por el gobernador Esteban Villegas Villarreal, es la mejor noticia del año para el campo duranguense.Según el edil, la…"
+  },
+  {
+   "t": "Durango deja de recibir 340 mdd por suspensión de las exportaciones de ganado a EU",
+   "u": "https://www.elfinanciero.com.mx/estados/2026/12/16/durango-deja-de-recibir-340-mdd-por-suspension-de-las-exportaciones-de-ganado-a-eu/",
+   "s": "El Financiero",
+   "f": "2026-12-16T20:36:57+00:00",
+   "r": "Latinoamérica",
+   "d": "La saturación del mercado nacional complicó la colocación de bovinos, exponen los ganaderos, sobre todo de aquellos animales de 350 kilos."
+  },
+  {
+   "t": "Esperanza para el campo duranguense, reapertura a la exportación de ganado: regidor",
+   "u": "https://www.elsiglodedurango.com.mx/noticia/2026/esperanza-para-el-campo-duranguense-reapertura-a-la-exportacion-de-ganado-regidor.html",
+   "s": "El Siglo de Durango",
+   "f": "2026-12-16T20:05:33+00:00",
+   "r": "Latinoamérica",
+   "d": "El anuncio de la reapertura de la frontera a la exportación de ganado de Durango, prevista para el próximo 25 de enero por Ciudad Acuña, representa una esperanza para el campo y para la economía de las familias que dependen de este sector, por lo que se…"
+  },
+  {
+   "t": "México perfila regreso de exportaciones de ganado a EEUU tras descartar enfermedad de riesgo en Sonora",
+   "u": "https://diariodelyaqui.mx/sonora/mexico-perfila-regreso-de-exportaciones-de-ganado-a-eeuu-tras-descartar-enfermedad-de-riesgo-en-sonora/149940",
+   "s": "Diario del Yaqui",
+   "f": "2026-12-16T17:20:00+00:00",
+   "r": "Latinoamérica",
+   "d": "El diagnóstico veterinario identificó estomatitis papular bovina en Agua Prieta; autoridades contemplan restablecer los cruces comerciales este jueves"
+  },
+  {
+   "t": "South Texas ranchers face screwworm costs, but experts say beef prices likely won't spike soon",
+   "u": "https://www.kristv.com/news/local-news/south-texas-ranchers-face-screwworm-costs-but-experts-say-beef-prices-likely-wont-spike-soon",
+   "s": "KRIS 6 News Corpus Christi",
+   "f": "2026-12-17T03:59:35+00:00",
+   "r": "Estados Unidos",
+   "d": "Local experts say screwworm is unlikely to spike beef prices soon, but South Texas ranchers face real added costs."
+  },
+  {
+   "t": "Cattle Look to Wednesday, as Choice Boxes Breach $370",
+   "u": "https://www.tradingview.com/news/barchart:9a678cd4d094b:0-cattle-look-to-wednesday-as-choice-boxes-breach-370/",
+   "s": "TradingView",
+   "f": "2026-12-16T13:33:26+00:00",
+   "r": "Estados Unidos",
+   "d": "Live cattle futures closed Tuesday with front month losses of 10 to 32 cents. Open interest was up 2,194 contracts. There were 2 deliveries retendered at 2 cents against December live cattle on Tuesday. Cash trade from last week was near $212 in the North…"
+  },
+  {
+   "t": "Danny Jones: Strong Cattle Prices Keep Beef Industry Optimistic in 2026",
+   "u": "https://oklahomafarmreport.com/ag-news-blog/940243",
+   "s": "Oklahoma Farm Report",
+   "f": "2026-12-16T13:22:04+00:00",
+   "r": "Estados Unidos",
+   "d": "In today’s Beef Buzz, senior farm and ranch broadcaster Ron Hays speaks with Danny Jones of Superior Livestock about the strong cattle market, summer video sales, and the outlook for the beef ..."
+  },
+  {
+   "t": "Live Cattle futures held near $220 as feeders and hogs fell.",
+   "u": "https://www.cmegroup.com/videos/2026/12/15/live-cattle-futures-held-near-220-as-feeders-and-hogs-fell-12-.html",
+   "s": "CME Group",
+   "f": "2026-12-16T06:10:38+00:00",
+   "r": "Estados Unidos"
+  },
+  {
+   "t": "Cattle futures lower ahead of holiday weekend",
+   "u": "https://brownfieldagnews.com/news/cattle-futures-lower-ahead-of-holiday-weekend/",
+   "s": "Brownfield Ag News",
+   "f": "2026-12-16T05:26:50+00:00",
+   "r": "Estados Unidos",
+   "d": "Chicago Mercantile Exchange live cattle futures were mostly lower ahead of the long holiday weekend, while feeders were pressured by the rally in corn. June live was down $.22 at $132.17 and August was $.20 lower at $132.40. August feeders were down $.35 at…"
+  },
+  {
+   "t": "Cattle futures waiting for cash trade",
+   "u": "https://brownfieldagnews.com/news/cattle-futures-waiting-for-cash-trade/",
+   "s": "Brownfield Ag News",
+   "f": "2026-12-16T05:20:20+00:00",
+   "r": "Estados Unidos",
+   "d": "At the Chicago Mercantile Exchange, cattle futures traded in a narrow range ahead of widespread direct cash business, lack of support in wholesale values, and ahead of the reports coming out on Friday which will give the industry the first real look at supply…"
+  },
+  {
+   "t": "Why Trump’s beef probe could hand Aussies a windfall",
+   "u": "https://www.weeklytimesnow.com.au/livestock/australian-beef-producers-set-for-us-boost-as-donald-trump-targets-brazilian-meat-giants/news-story/dbc8a20dea5276a87ed2e4f4f58bbfef",
+   "s": "The Weekly Times",
+   "f": "2026-12-16T18:09:10+00:00",
+   "r": "Australia"
+  },
+  {
+   "t": "Australian Beef Cattle Farm, Regenerative Practices for a Greener Future on a cow farm growing grass",
+   "u": "https://www.echo.net.au/2026/12/farmers-feeling-the-heat-as-australia-gets-hotter/australian-beef-cattle-farm-regenerative-practices-for-a-greener-future-on-a-cow-farm-growing-grass/",
+   "s": "echo.net.au",
+   "f": "2026-12-15T08:04:06+00:00",
+   "r": "Australia"
+  },
+  {
+   "t": "The three things Eastern Australia cattle producers need to watch in 2027",
+   "u": "https://www.farmonline.com.au/story/9408795/eastern-australian-cattle-market-outlook-what-to-watch-in-2027/",
+   "s": "Farm Online",
+   "f": "2026-12-14T22:07:47+00:00",
+   "r": "Australia",
+   "d": "Global demand meets local climate: your cattle market guide for 2027."
+  },
+  {
+   "t": "Elders (ASX:ELD): How Do Tight US Cattle Supplies Reach Australian Beef Markets?",
+   "u": "https://kalkine.com.au/news/consumer/elders-asxeld-how-do-tight-us-cattle-supplies-reach-australian-beef-markets",
+   "s": "Kalkine",
+   "f": "2026-12-11T08:53:00+00:00",
+   "r": "Australia"
+  },
+  {
+   "t": "The Australian Beef Industry in 2026: Rocks & Diamonds",
+   "u": "https://pulse.auctionsplus.com.au/aplus-news/insights/the-australian-beef-industry-in-2026-rocks-diamonds",
+   "s": "AuctionsPlus",
+   "f": "2026-12-11T06:26:45+00:00",
+   "r": "Australia",
+   "d": "From record exports to China quota headaches, Ripley looks back on a year of rocks and diamonds for Australian beef and what it means for 2027."
+  },
+  {
+   "t": "Aussie beef exporters steak claim to record shipments",
+   "u": "https://www.weeklytimesnow.com.au/news/australia-on-track-for-record-beef-export-volume-as-china-market-reopens/news-story/44e56f05285157f6f0cf9e286b6310bf",
+   "s": "The Weekly Times",
+   "f": "2026-12-10T22:09:32+00:00",
+   "r": "Australia"
+  },
+  {
+   "t": "India, EU hold firm on farm-sector red lines in FTA; dairy, cereals, meat among excluded products",
+   "u": "https://www.moneycontrol.com/news/trade/india-eu/india-eu-hold-firm-on-farm-sector-red-lines-in-fta-dairy-cereals-meat-among-excluded-products-14105622.html",
+   "s": "Moneycontrol.com",
+   "f": "2026-12-16T17:16:36+00:00",
+   "r": "Europa",
+   "d": "India has safeguarded beef, poultry, dairy, fish, seafood, cereals, edible oils and other farm products, while the EU has excluded meat, dairy, honey, rice, sugar and tobacco from tariff concessions."
+  },
+  {
+   "t": "Why wait for EU alignment to ban Brazilian beef imports, asks Efra chair",
+   "u": "https://www.farmersguardian.com/news/4540581/wait-eu-alignment-ban-brazilian-beef-imports-efra-chair",
+   "s": "Farmers Guardian",
+   "f": "2026-12-16T13:05:32+00:00",
+   "r": "Europa",
+   "d": "UK Chief Veterinary Officer, Dr Christine Middlemiss said the UK had conducted its own audit of Brazilian meat imports, because it did not have the evidence from the EU. She said a draft report was being finalised on its findings."
+  },
+  {
+   "t": "EU-Mercosur: How much of the fresh beef quota was used in first 5 months?",
+   "u": "https://www.agriland.ie/farming-news/eu-mercosur-how-much-of-the-fresh-beef-quota-was-used-in-first-5-months/",
+   "s": "Agriland",
+   "f": "2026-12-15T19:00:00+00:00",
+   "r": "Europa",
+   "d": "The EU imported 3,038 tonnes of fresh beef against a low tariff, 6,050-tonne quota between May to October this year"
+  },
+  {
+   "t": "EU meat masterclass: Chefs and operators discover produce with provenance",
+   "u": "https://www.thecaterer.com/indepth/eu-meat-masterclass-chefs-and-operators-discover-produce-with-provenance",
+   "s": "The Caterer",
+   "f": "2026-12-15T15:30:37+00:00",
+   "r": "Europa",
+   "d": "Pizarro London was the setting for a tasting of artisan meats from the EU that are shortly to be made more widely available in the UK"
+  },
+  {
+   "t": "Government insists EU deal will help tackle illegal meat imports",
+   "u": "https://www.farmersguide.co.uk/livestock/other-livestock/government-insists-eu-deal-will-help-tackle-illegal-meat-imports/",
+   "s": "Farmers Guide",
+   "f": "2026-12-15T15:02:25+00:00",
+   "r": "Europa",
+   "d": "The UK-EU sanitary and phytosanitary (SPS) deal will lead to fewer border checks on agri-food imports; however, ministers say that the deal should strengthen UK biosecurity and reduce illegal meat imports."
+  },
+  {
+   "t": "UK imports of Brazilian beef increase despite safety concerns and EU ban",
+   "u": "https://www.farmersguide.co.uk/livestock/dairy-beef/uk-imports-of-brazilian-beef-increase-despite-safety-concerns-and-eu-ban/",
+   "s": "Farmers Guide",
+   "f": "2026-12-15T09:44:34+00:00",
+   "r": "Europa",
+   "d": "UK imports of Brazilian beef during the first nine months of 2026 were 19% higher year-on-year, according to HMRC figures, despite health concerns linked to antimicrobial usage."
+  },
+  {
+   "t": "Brasil acelera envíos de carne a China ante riesgo en cuota 2027",
+   "u": "https://www.contextoganadero.com/articulo/brasil-exportara-carne-a-china-en-2027-pero-cuota-podria-agotarse",
+   "s": "CONtexto ganadero",
+   "f": "2026-12-16T02:27:18+00:00",
+   "r": "China"
+  },
+  {
+   "t": "China autoriza siete plantas cárnicas de Brasil para exportar, incluidas unidades de Minerva y MBRF",
+   "u": "https://chinalasamericas.com/2026/12/15/china-autoriza-siete-plantas-carnicas-de-brasil-para-exportar-incluidas-unidades-de-minerva-y-mbrf/",
+   "s": "China en las Américas",
+   "f": "2026-12-15T20:29:53+00:00",
+   "r": "China",
+   "d": "China autoriza plantas cárnicas de Brasil, incluidas Minerva y MBRF, para exportar carne al país. Conoce los detalles."
+  },
+  {
+   "t": "Brazil expands access to China’s meat market despite import restrictions",
+   "u": "https://ukragroconsult.com/en/news/brazil-expands-access-to-chinas-meat-market-despite-import-restrictions/",
+   "s": "УкрАгроКонсалт",
+   "f": "2026-12-15T09:57:59+00:00",
+   "r": "China",
+   "d": "On December 11, China authorized seven additional Brazilian meat processing plants to export their products. According to Brazil's Ministry of Agriculture, approvals were granted to three beef plants, three poultry facilities and one pork processing plant.…"
+  },
+  {
+   "t": "Minerva Foods stock: China clears Mato Grosso beef plant",
+   "u": "https://www.ad-hoc-news.de/boerse/news/nebenwerte/minerva-foods-stock-china-clears-mato-grosso-beef-plant/70672650",
+   "s": "AD HOC NEWS",
+   "f": "2026-12-15T00:02:47+00:00",
+   "r": "China",
+   "d": "China cleared Minerva Foods' Mato Grosso beef plant for exports. Minerva Foods stock is tied to the"
+  },
+  {
+   "t": "China approves seven more plants for Brazilian meat exports",
+   "u": "https://datamarnews.com/noticias/china-approves-seven-more-plants-for-brazilian-meat-exports/",
+   "s": "DatamarNews",
+   "f": "2026-12-14T20:08:09+00:00",
+   "r": "China",
+   "d": "China approved seven additional Brazilian meat processing plants for beef, poultry, and pork exports, expanding access for producers."
+  },
+  {
+   "t": "Opinion: President Trump: Reopen China to U.S. beef and help lower prices for American families",
+   "u": "https://www.agri-pulse.com/articles/25661-president-trump-reopen-china-to-us-beef-and-help-lower-prices-for-american-families",
+   "s": "Agri-Pulse Communications, Inc.",
+   "f": "2026-12-14T19:18:19+00:00",
+   "r": "China",
+   "d": "Darin Parker of PMI Foods argues that restoring full U.S. beef access to China would benefit both countries by increasing the value of U.S. cattle, supporting rural jobs and investment, and helping moderate domestic beef prices through stronger agricultural…"
+  }
  ],
- "con_resumen": 0
+ "agro": [
+  {
+   "t": "SAG Los Lagos certifica primer envío de carne bovina a Emiratos Árabes",
+   "u": "https://www.paislobo.cl/2026/12/sag-los-lagos-certifica-primer-envio-de.html",
+   "s": "Paislobo Prensa",
+   "f": "2026-12-16T14:30:00+00:00",
+   "d": "Exportación de carne bovina chilena: SAG Los Lagos certifica primer envío de Frigosorno a Dubái."
+  },
+  {
+   "t": "Chile: INIA investiga cómo transformar la papa de descarte en alimentos seguros para bovinos y ovinos",
+   "u": "https://www.argenpapa.com.ar/noticia/18372-chile-inia-investiga-como-transformar-la-papa-de-descarte-en-alimentos-seguros-para-bovinos-y-ovinos",
+   "s": "ARGENPAPA",
+   "f": "2026-12-13T16:23:56+00:00",
+   "d": "Un proyecto de INIA Remehue evaluará tratamientos y formulaciones para aprovechar papa de descarte en la alimentación de rumiantes, considerando su calidad sanitaria, aporte nutricional y viabilidad económica. (2026-12-13)"
+  },
+  {
+   "t": "INDAP lleva drones al campo: 15 ganaderos de Arauco y Lebu producirán forraje de verano con tecnología de precisión",
+   "u": "https://www.portalagrochile.cl/2026/12/12/indap-lleva-drones-al-campo-15-ganaderos-de-arauco-y-lebu-produciran-forraje-de-verano-con-tecnologia-de-precision/",
+   "s": "Portal Agro Chile",
+   "f": "2026-12-12T04:51:56+00:00",
+   "d": "Con el objetivo de modernizar la pequeña ganadería y fortalecer su adaptación al cambio climático, INDAP Biobío lanzó en el sector Raqui, comuna de Arauco, una innovadora iniciativa que beneficiará a 15 pequeños productores de Arauco y Lebu."
+  }
+ ],
+ "df": [
+  {
+   "t": "Las acciones tecnológicas amplían su repunte e impulsan al cobre en los mercados internacionales",
+   "u": "https://www.df.cl/primer-click/las-acciones-tecnologicas-amplian-su-repunte-e-impulsan-al-cobre-en-los",
+   "s": "Diario Financiero",
+   "f": "2026-12-17T10:30:00+00:00",
+   "d": "El dólar opera a la baja a la espera de decisiones de bancos centrales en Europa."
+  },
+  {
+   "t": "Empresas",
+   "u": "https://www.df.cl/regiones/tarapaca/empresas/p/4",
+   "s": "Diario Financiero",
+   "f": "2026-12-17T09:47:55+00:00"
+  },
+  {
+   "t": "Primer Click 17 de diciembre",
+   "u": "https://www.df.cl/primer-click-17-de-diciembre-0",
+   "s": "Diario Financiero",
+   "f": "2026-12-17T08:02:00+00:00"
+  },
+  {
+   "t": "Conciliar sin tocar el trabajo",
+   "u": "https://www.df.cl/opinion/cartas/conciliar-sin-tocar-el-trabajo",
+   "s": "Diario Financiero",
+   "f": "2026-12-17T07:04:00+00:00"
+  },
+  {
+   "t": "Seguridad en nuestras ciudades",
+   "u": "https://www.df.cl/opinion/cartas/seguridad-en-nuestras-ciudades",
+   "s": "Diario Financiero",
+   "f": "2026-12-17T07:03:00+00:00"
+  },
+  {
+   "t": "Reactivar sin caer en el populismo",
+   "u": "https://www.df.cl/opinion/columnistas/reactivar-sin-caer-en-el-populismo",
+   "s": "Diario Financiero",
+   "f": "2026-12-17T07:03:00+00:00",
+   "d": "ANDRÉS PÉREZ M. economista jefe de Banco Itaú para Latinoamérica"
+  },
+  {
+   "t": "La trampa de las Malvinas",
+   "u": "https://www.df.cl/opinion/columnistas/jorge-sahd/la-trampa-de-las-malvinas",
+   "s": "Diario Financiero",
+   "f": "2026-12-17T07:02:00+00:00",
+   "d": "JORGE SAHD K. Director Centro de Estudios Internacionales UC"
+  },
+  {
+   "t": "Embargos en juicios tributarios",
+   "u": "https://www.df.cl/opinion/cartas/embargos-en-juicios-tributarios",
+   "s": "Diario Financiero",
+   "f": "2026-12-17T07:02:00+00:00"
+  },
+  {
+   "t": "RECONOCIMIENTOS EMPRESARIALES",
+   "u": "https://www.df.cl/noticias/site/docs/20261216/20261216181216/suplemento_20261217.pdf",
+   "s": "Diario Financiero",
+   "f": "2026-12-17T07:01:59+00:00"
+  },
+  {
+   "t": "Combatir el fraude sin excluir a las personas",
+   "u": "https://www.df.cl/opinion/cartas/combatir-el-fraude-sin-excluir-a-las-personas",
+   "s": "Diario Financiero",
+   "f": "2026-12-17T07:01:00+00:00"
+  },
+  {
+   "t": "DF Tax | ¿Cómo puede una rebaja de impuestos reducir la utilidad de una empresa?",
+   "u": "https://www.df.cl/opinion/columnistas/df-tax-como-puede-una-rebaja-de-impuestos-reducir-la-utilidad-de-una",
+   "s": "Diario Financiero",
+   "f": "2026-12-17T07:00:00+00:00"
+  },
+  {
+   "t": "Agregar valor a la minería chilena: las lecciones de Australia",
+   "u": "https://www.df.cl/opinion/columnistas/eduardo-bitran/agregar-valor-a-la-mineria-chilena-las-lecciones-de-australia",
+   "s": "Diario Financiero",
+   "f": "2026-12-17T07:00:00+00:00",
+   "d": "EDUARDO BITRAN académico de la Facultad de Ingeniería y Ciencias UAI"
+  },
+  {
+   "t": "Alejandra Cox reaparece y advierte sobre la subasta: “Es un tremendo terremoto al sistema”",
+   "u": "https://www.df.cl/mercados/pensiones/alejandra-cox-reaparece-y-advierte-sobre-la-subasta-es-un-tremendo",
+   "s": "Diario Financiero",
+   "f": "2026-12-17T07:00:00+00:00",
+   "d": "La economista abordó la licitación de stock de afiliados y planteó sus definiciones."
+  },
+  {
+   "t": "Alfredo Coutiño, director para América Latina de Moody’s Analytics: “Pensar que la economía puede crecer 3% o más allá, me parece muy optimista”",
+   "u": "https://www.df.cl/economia-y-politica/macro/alfredo-coutino-director-para-america-latina-de-moody-s-analytics-pensar",
+   "s": "Diario Financiero",
+   "f": "2026-12-17T07:00:00+00:00",
+   "d": "El economista anticipó que habrá dos o tres aumentos de la tasa de interés el próximo año."
+  },
+  {
+   "t": "DF Tax | Invariabilidad tributaria: cuando la certeza jurídica tiene letra chica",
+   "u": "https://www.df.cl/opinion/columnistas/df-tax-invariabilidad-tributaria-cuando-la-certeza-juridica-tiene-letra",
+   "s": "Diario Financiero",
+   "f": "2026-12-17T07:00:00+00:00"
+  }
+ ],
+ "df_fuente": "Google Noticias (df.cl)",
+ "errores": [
+  "DF www.df.cl: HTTPError"
+ ],
+ "con_resumen": 33
 }
