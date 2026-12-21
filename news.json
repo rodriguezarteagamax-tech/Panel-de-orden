@@ -1,6 +1,36 @@
 {
- "actualizado": "2026-12-21T11:27:40.936581+00:00",
+ "actualizado": "2026-12-21T18:14:09.247468+00:00",
  "mercado": [
+  {
+   "t": "EE. UU. importa US$16.800 millones en carne y lácteos",
+   "u": "https://www.contextoganadero.com/articulo/ee-uu-importa-us-16-800-millones-en-carne-y-lacteos",
+   "s": "CONtexto ganadero",
+   "f": "2026-12-21T18:07:55+00:00",
+   "r": "Latinoamérica"
+  },
+  {
+   "t": "Ganaderos deberán identificar bovinos y bufalinos con el DIN",
+   "u": "https://www.contextoganadero.com/articulo/ganaderos-deberan-identificar-bovinos-y-bufalinos-con-el-din",
+   "s": "CONtexto ganadero",
+   "f": "2026-12-21T17:14:06+00:00",
+   "r": "Latinoamérica"
+  },
+  {
+   "t": "Frigosorno concreta primer envío de carne bovina chilena a Emiratos Árabes Unidos",
+   "u": "https://soydeosorno.cl/2026/12/21/frigosorno-concreta-primer-envio-de-carne-bovina-chilena-a-emiratos-arabes-unidos/",
+   "s": "Soy de Osorno",
+   "f": "2026-12-21T13:19:20+00:00",
+   "r": "Latinoamérica",
+   "d": "Un importante hito para la industria ganadera de Osorno y del país concretó el Frigorífico de Osorno"
+  },
+  {
+   "t": "La ganadería de México cierra el año con pérdidas millonarias y espera su recuperación",
+   "u": "https://efeagro.com/ganaderia-mexico-perdidas/",
+   "s": "EFEAgro",
+   "f": "2026-12-21T08:50:13+00:00",
+   "r": "Latinoamérica",
+   "d": "La reapertura de los cruces ganaderos entre México y Estados Unidos trae la esperanza a los productores del estado fronterizo de Chihuahua."
+  },
   {
    "t": "Ganaderos de Chihuahua reportan pérdidas millonarias por el gusano barrenador y la sequía",
    "u": "https://www.cronicaregional.com.mx/nacional/ganaderos-de-chihuahua-reportan-perdidas-millonarias-por-el-gusano-barrenador-y-la-sequia/",
@@ -18,36 +48,11 @@
    "d": "Ganaderos mexicanos acumulan pérdidas por 2 mil 800 millones de dólares debido a las restricciones para exportar ganado a Estados Unidos."
   },
   {
-   "t": "Proponen endurecer penas por abigeato y castigar toda la cadena de venta de ganado robado en Coahuila",
-   "u": "https://eltiempomx.com/noticia/2026/proponen-endurecer-penas-por-abigeato-y-castigar-toda-la-cadena-de-venta-de-ganado-robado-en-coahuila.html",
-   "s": "eltiempomx.com",
-   "f": "2026-12-20T23:25:04+00:00",
-   "r": "Latinoamérica",
-   "d": "Un anteproyecto ciudadano busca modificar el Código Penal estatal y la Ley de Ganadería para sancionar desde el robo de animales hasta su recepción, traslado"
-  },
-  {
-   "t": "Reapertura de cruces ganaderos con EUA da respiro a productores",
-   "u": "https://www.elhorizonte.mx/finanzas/reapertura-de-cruces-ganaderos-con-eua-da-respiro-a-productores/7312722068",
-   "s": "El Horizonte",
-   "f": "2026-12-20T20:13:21+00:00",
-   "r": "Latinoamérica",
-   "d": "Según estimaciones del Consejo Mexicano de la Carne, hasta agosto de 2026, México había dejado de exportar ganado por un valor de $2,800 millones de dólares"
-  },
-  {
-   "t": "Ganaderos cierran 2026 con pérdidas millonarias",
-   "u": "https://solquintanaroo.mx/ganaderos-cierran-2026-con-perdidas-millonarias/",
-   "s": "Periódico Sol Quintana Roo",
-   "f": "2026-12-20T18:51:34+00:00",
-   "r": "Latinoamérica",
-   "d": "*El cierre de la frontera estadounidense obligó a miles de productores a vender sus animales en territorio nacional con menores márgenes de ganancia *Los Noticias Quintana Roo - Noticias Campeche - Noticias Yucatan"
-  },
-  {
-   "t": "Ganaderos mexicanos enfrentan pérdidas millonarias por restricciones a la exportación",
-   "u": "https://www.informaoriente.com.mx/economia/ganaderos-mexicanos-enfrentan-perdidas-millonarias-por-restricciones-a-la-exportacion.htm",
-   "s": "InformaOriente",
-   "f": "2026-12-20T18:38:58+00:00",
-   "r": "Latinoamérica",
-   "d": "​​​​​​​Chihuahua, Chihuahua, a 20 de diciembre de 2026.— Los productores ganaderos de México cierran el año con importantes pérdidas económicas debido a las restricciones para exportar ganado a Estados Unidos, derivadas de la presencia del gusano barrenador…"
+   "t": "What’s Happening With Cattle Prices?",
+   "u": "https://www.agriculture.com/what-s-happening-with-cattle-prices-12402905",
+   "s": "Successful Farming",
+   "f": "2026-12-21T16:38:33+00:00",
+   "r": "Estados Unidos"
   },
   {
    "t": "Beef prices near records as demand hits 40-year high and supply sinks to 75-year low",
@@ -73,27 +78,19 @@
    "r": "Estados Unidos"
   },
   {
+   "t": "Live Cattle futures rallied as Lean Hog futures dropped 5%.",
+   "u": "https://www.cmegroup.com/videos/2026/12/18/live-cattle-futures-rallied-as-lean-hog-futures-dropped-5-12-1.html",
+   "s": "CME Group",
+   "f": "2026-12-19T10:26:25+00:00",
+   "r": "Estados Unidos"
+  },
+  {
    "t": "Cattle futures climb ahead of bullish USDA feedlot data",
    "u": "https://www.tradingview.com/news/reuters.com,2026:newsml_L6N47T17R:0-cattle-futures-climb-ahead-of-bullish-usda-feedlot-data/",
    "s": "TradingView",
    "f": "2026-12-19T01:01:00+00:00",
    "r": "Estados Unidos",
    "d": "By Julie IngwersenChicago Mercantile Exchange live cattle futures rose on Friday as traders adjusted positions ahead of a monthly government report that analysts expected to show a year-on-year increase in the number of cattle placed into US feedlots during…"
-  },
-  {
-   "t": "Cattle Rally Ahead of Bullish Cattle on Feed Report, with Feeders Posting Modest Gains",
-   "u": "https://www.tradingview.com/news/barchart:b4c64cbba094b:0-cattle-rally-ahead-of-bullish-cattle-on-feed-report-with-feeders-posting-modest-gains/",
-   "s": "TradingView",
-   "f": "2026-12-18T23:06:59+00:00",
-   "r": "Estados Unidos",
-   "d": "Live cattle futures spent Friday with gains of 97 cents to $2.42 at the close, with December $1.67 higher on the week. Cash trade was mostly $208-210 in the North, with Southern sales at $208-214 and most at $214. The Friday morning Fed Cattle Exchange online…"
-  },
-  {
-   "t": "Livestock Analysis | Cattle futures bounce ahead of USDA report",
-   "u": "https://www.profarmer.com/pro-farmer-max/livestock-analysis/livestock-analysis-cattle-futures-bounce-ahead-usda-report",
-   "s": "Pro Farmer",
-   "f": "2026-12-18T22:32:40+00:00",
-   "r": "Estados Unidos"
   },
   {
    "t": "A 498-square-mile Australian cattle station could become a comeback site for lost mammals",
@@ -223,9 +220,9 @@
  "agro": [
   {
    "t": "Barenbrug Chile presentó sus novedades forrajeras en el Forage Tour 2026",
-   "u": "https://www.diariolechero.cl/noticia/innovacion-y-tecnologia/2026/12/barenbrug-chile-presento-sus-novedades-forrajeras-en-el-forage-tour-2026",
-   "s": "Diario Lechero",
-   "f": "2026-12-18T13:40:00+00:00",
+   "u": "https://www.diarioriobueno.cl/noticia/agro-y-ganaderia/2026/12/barenbrug-chile-presento-sus-novedades-forrajeras-en-el-forage-tour-2026",
+   "s": "Diario Río Bueno",
+   "f": "2026-12-21T12:30:00+00:00",
    "d": "Pese a la lluvia, decenas de agricultores y asesores de predios lecheros y ganaderos llegaron hasta el Fundo Oromo, en Purranque, para conocer las nuevas variedades y otras propuestas presentadas por Barenbrug Chile y sus empresas asociadas en este evento."
   },
   {
@@ -236,6 +233,13 @@
    "d": "Para conversar sobre la experiencia de los/as productores/as en relación al funcionamiento del Programa Oficial de Trazabilidad Animal), el Director Regional del Servicio Ag"
   },
   {
+   "t": "Desde Osorno sale el primer envío chileno de carne bovina a Emiratos Árabes Unidos",
+   "u": "https://elinsular.cl/2026/12/17/primer-envio-carne-bovina-osorno-emiratos-arabes-unidos/",
+   "s": "Periódico El Insular",
+   "f": "2026-12-17T20:13:56+00:00",
+   "d": "El SAG de la Región de Los Lagos certificó el primer envío de carne bovina chilena a Emiratos Árabes Unidos. El despacho tuvo su origen en Osorno."
+  },
+  {
    "t": "SAG Los Lagos certifica primer envío de carne bovina desde Osorno a Emiratos Árabes Unidos",
    "u": "https://www.radiosago.cl/sag-los-lagos-certifica-primer-envio-de-carne-bovina-desde-osorno-a-emiratos-arabes-unidos/",
    "s": "Radio Sago",
@@ -243,116 +247,123 @@
    "d": "El Frigorífico de Osorno concretó el despacho aéreo de 219 kilos de cortes deshuesados con destino a Dubái. La certificación del Servicio Agrícola y Ganadero (SAG) marca un hito en la estrategia de diversificación de mercados para la ganadería nacional y…"
   },
   {
-   "t": "INDAP lleva drones al campo: 15 ganaderos de Arauco y Lebu producirán forraje de verano con tecnología de precisión",
-   "u": "https://www.infogate.cl/2026/12/indap-lleva-drones-al-campo-15-ganaderos-de-arauco-y-lebu-producir-n-forraje-de-verano-con-tecnolog-a-de-precisi-n/",
-   "s": "Infogate.cl",
-   "f": "2026-12-14T18:00:00+00:00",
-   "d": "Con el objetivo de modernizar la pequeña ganadería y fortalecer su adaptación al cambio climático, INDAP Biobío lanzó en el sector Raqui, comuna de Arauco"
+   "t": "Brasil gana participación en Chile y presiona la competitividad de la carne paraguaya",
+   "u": "https://elnacional.com.py/economia/brasil-gana-participacion-chile-presiona-competitividad-carne-paraguaya-n116753",
+   "s": "El Nacional - El diario de los lectores influyentes",
+   "f": "2026-12-15T10:40:00+00:00",
+   "d": "El proveedor brasileño ya concentra más del 55% del mercado chileno, frente al 35% o 40% que representaba anteriormente. La mayor competitividad de sus precios, favorecida por el tipo de cambio, desplaza a Paraguay y condiciona las negociaciones de…"
   }
  ],
  "df": [
   {
-   "t": "CEO de Anglo American asegura que están haciendo \"todo lo que está a nuestro alcance\" por contingencia ambiental y anuncia investigación \"exhaustiva\"",
-   "u": "https://www.df.cl/empresas/medio-ambiente/ceo-de-anglo-american-asegura-que-estan-haciendo-todo-lo-que-esta-a",
+   "t": "Vocero defiende respuesta del gobierno ante emergencia y pide \"tranquilidad\"",
+   "u": "https://www.df.cl/df-stream/videos/ahora-en-df-aca-no-hay-un-atraso-de-nada-vocero-defiende-respuesta-del",
    "s": "Diario Financiero",
-   "f": "2026-12-21T11:13:00+00:00",
-   "d": "Duncan Wanblad afirmó que la prioridad es detener los vertidos \"de la manera más rápida y segura posible\" y, posteriormente, \"haremos todo lo necesario para asegurar que esta situación no vuelva a ocurrir\"."
+   "f": "2026-12-21T17:10:00+00:00",
+   "d": "El ministro vocero de Gobierno, Gonzalo Arenas, pidió \"mantener la tranquilidad\" frente a la crisis medioambiental que afecta al río Mapocho, producto de las descargas provenientes de Los Bronces."
   },
   {
-   "t": "Directores ajenos a austriaca Plansee vuelven a rechazar OPA por Molymet",
-   "u": "https://www.df.cl/mercados/bolsa-monedas/quien-se-queda-no-vuelve-a-cobrar-por-el-control-el-rechazo-en-molymet-a",
+   "t": "Anthropic registra su peor caída desde su salida a bolsa mientras se derrumba parte del centro de datos que Nscale construía para la firma",
+   "u": "https://www.df.cl/internacional/multinacionales/anthropic-registra-su-peor-caida-desde-su-salida-a-bolsa-mientras-se",
    "s": "Diario Financiero",
-   "f": "2026-12-21T11:00:00+00:00",
-   "d": "\"El aumento del premio a 20,34% mejora la oferta, pero ese premio se paga por una fracción de las acciones y no por el 100% de la sociedad. Con prorrata, el premio efectivo para quien acepta con todas sus acciones es de un 7%\", dijo Enrique Ostalé."
+   "f": "2026-12-21T17:00:00+00:00",
+   "d": "El episodio con el data center supone una señal más de los crecientes problemas a los que se enfrenta la dueña de claude mientras intenta conseguir financiación para el proyecto."
   },
   {
-   "t": "El mercado busca extender el repunte en debut de Anthropic",
-   "u": "https://www.df.cl/primer-click/el-mercado-busca-extender-el-repunte-en-debut-de-anthropic",
+   "t": "Insólito: ejecutivo de Anglo American deja plantado al ministro de Minería en medio de emergencia en Los Bronces y crece la molestia del gobierno con la empresa",
+   "u": "https://www.df.cl/empresas/medio-ambiente/ejecutivo-de-anglo-american-deja-plantado-a-ministro-de-mineria-en-medio-de",
    "s": "Diario Financiero",
-   "f": "2026-12-21T10:30:00+00:00",
-   "d": "El dólar se mantiene firme a la espera de datos de inflación de EEUU."
+   "f": "2026-12-21T16:34:00+00:00",
+   "d": "La cita estaba programa para este lunes a las 12.30 horas, pero el director global de operaciones de la compañía, Rubén Fernandes, no llegó."
   },
   {
-   "t": "Diario Financiero Online",
-   "u": "https://www.df.cl/itau-administradora-general-de-fondos-s-a-reparto-de-beneficios-cgrra",
+   "t": "Ministro Schalper sale a aclarar dichos sobre las 40 horas y ratifica cronograma de reducción de la jornada laboral",
+   "u": "https://www.df.cl/economia-y-politica/laboral-personas/ministro-schalper-sale-a-aclarar-dichos-sobre-las-40-horas-y-ratifica",
    "s": "Diario Financiero",
-   "f": "2026-12-21T09:56:25+00:00"
+   "f": "2026-12-21T16:28:00+00:00",
+   "d": "El ministro del Trabajo defendió la necesidad de avanzar en mecanismos de adaptabilidad laboral y abordó los cambios que impulsa el Ejecutivo en materia de distribución de la jornada en sectores como el agrícola y el turístico."
   },
   {
-   "t": "Primer Click 21 de diciembre",
-   "u": "https://www.df.cl/primer-click-21-de-diciembre-1",
+   "t": "Gobierno decreta zona afectada por catástrofe en 19 comunas del norte grande por impacto de El Niño en la pesca artesanal",
+   "u": "https://www.df.cl/regiones/gobierno-decreta-zona-de-catastrofe-en-19-comunas-del-norte-grande-por",
    "s": "Diario Financiero",
-   "f": "2026-12-21T09:11:00+00:00"
+   "f": "2026-12-21T16:15:00+00:00",
+   "d": "La medida del Ejecutivo habilita a los gobiernos regionales de Arica y Parinacota, Tarapacá, Antofagasta, Atacama y Coquimbo a movilizar el fondo del 3% de emergencia para transferir ayudas directas, mientras Subpesca flexibiliza vedas y permisos de…"
   },
   {
-   "t": "678",
-   "u": "https://www.df.cl/noticias/site/tax/port/all/ajaxtaxport_3_20__678.html",
+   "t": "Senapred Biobío confirma formación de tromba marina en Tirúa sin reportar daños ni personas afectadas",
+   "u": "https://www.df.cl/regiones/biobio/senapred-biobio-confirma-conformacion-de-tromba-marina-en-tirua-sin",
    "s": "Diario Financiero",
-   "f": "2026-12-21T08:22:18+00:00"
+   "f": "2026-12-21T16:05:00+00:00",
+   "d": "Entre el 23 y el 27 de diciembre, el organismo mantiene levantada una alerta por un sistema frontal que afectaría entre las regiones de Arica y Parinacota, y Biobío, además del Archipiélago Juan Fernández, por marejadas anormales."
   },
   {
-   "t": "Últimas noticias",
-   "u": "https://www.df.cl/noticias/site/tax/port/fid_hecho/taxport____24688.html",
+   "t": "Ahora en DF | Presidente Kast destaca fondo de más de US$ 550 millones y anticipa medidas contra el desempleo",
+   "u": "https://www.df.cl/df-stream/videos/ahora-en-df-presidente-kast-destaca-fondo-de-mas-de-us-550-millones-y",
    "s": "Diario Financiero",
-   "f": "2026-12-21T08:17:07+00:00"
+   "f": "2026-12-21T16:03:00+00:00",
+   "d": "Durante la presentación del bono extraordinario de apoyo a la niñez, el Presidente José Antonio Kast adelantó nuevas medidas de capacitación e incentivos laborales que impulsará el ministro Diego Schalper. “El empleo será y seguirá siendo la primera prioridad…"
   },
   {
-   "t": "Empresas",
-   "u": "https://www.df.cl/regiones/aricayparinacota/empresas/p/2",
+   "t": "Dólar se hunde hasta los $ 1.000 al inicio de la tarde frente a una semana corta por el feriado de Navidad",
+   "u": "https://www.df.cl/mercados/bolsa-monedas/dolar-hoy-sxblu",
    "s": "Diario Financiero",
-   "f": "2026-12-21T08:15:28+00:00"
+   "f": "2026-12-21T15:59:00+00:00",
+   "d": "El dollar index retrocedía 0,2% y el metal rojo avanzaba 0,4%, mientras las acciones tecnológicas seguían recuperándose. El tipo de cambio bajó $ 10 la semana pasada, por la subida de tasas de interés del Banco Central."
   },
   {
-   "t": "LA TECNOLOGÍA Y LOS NUEVOS FORMATOS MARCAN EL CRECIMIENTO DEL SMART VENDING EN CHILE",
-   "u": "https://www.df.cl/noticias/site/docs/20261218/20261218162959/suplemento_20261221.pdf",
+   "t": "Argentina aprueba plan de inversión de petrolera Vista Energy en Vaca Muerta por US$ 5.800 millones",
+   "u": "https://www.df.cl/internacional/economia/argentina-aprueba-plan-de-inversion-de-petrolera-vista-energy-en-vaca",
    "s": "Diario Financiero",
-   "f": "2026-12-21T07:04:19+00:00"
+   "f": "2026-12-21T15:55:00+00:00",
+   "d": "La firma desarrollará el bloque Bandurria Norte, en Vaca Muerta, con más de 300 pozos y una producción destinada casi en su totalidad a la exportación. El gobierno de Javier Milei también aprobó un plan de Trafigura por US$ 219 millones."
   },
   {
-   "t": "Lecciones de 2026",
-   "u": "https://www.df.cl/opinion/columnistas/rodrigo-aravena/lecciones-de-2026",
+   "t": "IPSA recupera los 10.500 puntos en línea con las bolsas internacionales al inicio de la semana navideña",
+   "u": "https://www.df.cl/mercados/bolsa-monedas/bolsas-hoy-hgj85",
    "s": "Diario Financiero",
-   "f": "2026-12-21T07:03:00+00:00",
-   "d": "RODRIGO ARAVENA GONZÁLEZ Economista Jefe Banco de Chile"
+   "f": "2026-12-21T15:30:00+00:00",
+   "d": "El selectivo tendría un retorno anual prácticamente nulo, de cerrar 2026 este mismo lunes. No solo eso, si se ajusta en base a la variación del tipo de cambio, el resultado sería una caída de más de 10%."
   },
   {
-   "t": "Ley de Reconstrucción: SII recibe 68 solicitudes de devolución de IVA a la vivienda por más $ 1.600 millones",
-   "u": "https://www.df.cl/economia-y-politica/df-tax/ley-de-reconstruccion-sii-recibe-68-solicitudes-de-devolucion-de-iva-a-la",
+   "t": "Ministro Campos descarta daños agrícolas por descargas en el Mapocho",
+   "u": "https://www.df.cl/df-stream/videos/ahora-en-df-ministro-campos-descarta-danos-agricolas-por-descargas-en-el",
    "s": "Diario Financiero",
-   "f": "2026-12-21T07:00:00+00:00",
-   "d": "A esta medida pueden acogerse las compraventas de propiedades que se hayan registrado entre el 23 de abril y el 30 de noviembre pasado."
+   "f": "2026-12-21T15:24:00+00:00",
+   "d": "El ministro de Agricultura, Jaime Campos, sostuvo que respecto de las aguas \"no solo hay que medirlas en las cordilleras, sino que abajo en los potreros, y hasta el día de hoy no tenemos ningún indicador que nos diga que las aguas que estaban siendo…"
   },
   {
-   "t": "Matías Walker, senador independiente: “Se requieren ministros que le golpeen la mesa a Quiroz, con personalidad, carácter y espaldas políticas”",
-   "u": "https://www.df.cl/economia-y-politica/politica/matias-walker-senador-independiente-se-requieren-ministros-que-le",
+   "t": "Presidente Kast exige que ejecutivos de Anglo American viajen a Chile por contaminación del río Mapocho",
+   "u": "https://www.df.cl/df-stream/videos/ahora-en-df-presidente-kast-exige-que-ejecutivos-de-anglo-american-viajen",
    "s": "Diario Financiero",
-   "f": "2026-12-21T07:00:00+00:00",
-   "d": "El parlamentario valoró el reciente cambio de gabinete y destacó los nombres que desembarcaron en el equipo ministerial, como Ximena Rincón en Economía, Diego Schalper en Trabajo y Guillermo Ramírez en Energía."
+   "f": "2026-12-21T14:39:00+00:00",
+   "d": "El Presidente José Antonio Kast anunció medidas ante la emergencia ambiental en Los Bronces y exigió las máximas sanciones y la reparación integral del daño ambiental."
   },
   {
-   "t": "Juan Sutil y la expansión de su grupo: “El propósito es seguir creciendo en Chile, pero también crecer más agresivo fuera”",
-   "u": "https://www.df.cl/empresas/industria/juan-sutil-y-la-expansion-de-su-grupo-el-proposito-es-seguir-creciendo-en",
+   "t": "Presidente de la CPC califica como \"extraordinariamente grave\" la crisis ambiental generada en Los Bronces y pone el foco en la responsabilidad de Anglo American",
+   "u": "https://www.df.cl/economia-y-politica/actualidad/presidente-de-la-cpc-califica-como-extraordinariamente-grave-la-crisis",
    "s": "Diario Financiero",
-   "f": "2026-12-21T07:00:00+00:00",
-   "d": "Las operaciones internacionales representan cerca del 15% de las ventas de Empresas Sutil. El expresidente de la CPC aborda hasta dónde podría crecer ese negocio, detalla las inversiones que prepara en Chile y evalúa al equipo que eligió Kast para liderar la…"
+   "f": "2026-12-21T14:30:00+00:00",
+   "d": "Antonio Walker sostuvo que el retraso de dos o tres días en el riego puede tener efectos irreversibles en el potencial productivo de los cultivos."
   },
   {
-   "t": "Exigencias del crecimiento minero",
-   "u": "https://www.df.cl/opinion/editorial/exigencias-del-crecimiento-minero",
+   "t": "DF Lab Opinión/ Soberanía digital y el «Pix chileno» para crecer sin gastar más",
+   "u": "https://www.df.cl/df-lab/tech-empresas/df-lab-opinion-soberania-digital-y-el-pix-chileno-para-crecer-sin-gastar",
    "s": "Diario Financiero",
-   "f": "2026-12-21T07:00:00+00:00"
+   "f": "2026-12-21T14:30:00+00:00",
+   "d": "\"Creemos que la soberanía digital descansa en tres elementos: identidad, procesos críticos y pagos. La identidad ya la tenemos resuelta. Los procesos críticos requieren inversión y años de desarrollo. El mecanismo de pagos es en lo que se puede avanzar más…"
   },
   {
-   "t": "Andrea Silva, gerenta general de BancoEstado:“En 2027 pondremos énfasis en vivienda, empresas y medios de pago”",
-   "u": "https://www.df.cl/mercados/banca-fintech/andrea-silva-gerenta-general-de-bancoestado-en-2027-pondremos-enfasis-en",
+   "t": "DF Lab Opinión /Rompiendo fronteras: empresas tradicionales junto a startups",
+   "u": "https://www.df.cl/df-lab/innovacion-y-startups/df-lab-opinion-rompiendo-fronteras-empresas-tradicionales-junto-a",
    "s": "Diario Financiero",
-   "f": "2026-12-21T07:00:00+00:00",
-   "d": "La ejecutiva revela los nuevos pilares estratégicos de la entidad y sostiene que el banco cuenta con las capacidades técnicas para administrar el Fonavi."
+   "f": "2026-12-21T14:27:00+00:00",
+   "d": "\"Una gran empresa que somete a un emprendimiento a sus mismos procesos burocráticos, plazos de aprobación y criterios de evaluación puede terminar anulando precisamente aquello que buscaba incorporar: su capacidad de innovar con rapidez\"."
   }
  ],
  "df_fuente": "Google Noticias (df.cl)",
  "errores": [
   "DF www.df.cl: HTTPError"
  ],
- "con_resumen": 34
+ "con_resumen": 39
 }
