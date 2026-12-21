@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/noticias.py'
+      - 'scripts/dolar.py'
       - '.github/workflows/noticias.yml'
 
 permissions:
@@ -28,8 +29,7 @@ jobs:
         run: python3 scripts/noticias.py
       - name: Leer dólar observado
         continue-on-error: true
-        run: |
-          curl -sf --max-time 30 https://mindicador.cl/api/dolar -o /tmp/d.json && python3 -c "import json;d=json.load(open('/tmp/d.json'))['serie'][0];json.dump({'valor':d['valor'],'fecha':d['fecha']},open('dolar.json','w'))"
+        run: python3 scripts/dolar.py
       - name: Guardar news.json
         run: |
           git config user.name "panel-de-orden-bot"
