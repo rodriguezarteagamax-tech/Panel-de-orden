@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-21T18:14:09.247468+00:00",
+ "actualizado": "2026-12-21T18:16:55.431833+00:00",
  "mercado": [
   {
    "t": "EE. UU. importa US$16.800 millones en carne y lácteos",
@@ -14,6 +14,14 @@
    "s": "CONtexto ganadero",
    "f": "2026-12-21T17:14:06+00:00",
    "r": "Latinoamérica"
+  },
+  {
+   "t": "Caquetá y Antioquia lideraron las alzas en el precio del ganado bovino durante diciembre",
+   "u": "https://www.agronegocios.co/mercados/precio-del-ganado-bovino-durante-la-tercera-semana-de-diciembre-4551561",
+   "s": "Agronegocios",
+   "f": "2026-12-21T17:10:20+00:00",
+   "r": "Latinoamérica",
+   "d": "Lee nuestro artículo sobre En el consolidado nacional, el precio pasó de $9.889 a $9.915 por kilo, un aumento de 0,26% frente a la semana anterior y su rel..."
   },
   {
    "t": "Frigosorno concreta primer envío de carne bovina chilena a Emiratos Árabes Unidos",
@@ -38,14 +46,6 @@
    "f": "2026-12-21T02:00:00+00:00",
    "r": "Latinoamérica",
    "d": "Hasta agosto de 2026, México dejó de exportar ganado por unos 2 mil 800 millones de dólares. Chihuahua reporta pérdidas y una reapertura parcial de cruces."
-  },
-  {
-   "t": "Ganaderos mexicanos cierran 2026 con pérdidas millonarias por restricciones para exportar a EU",
-   "u": "https://notigram.com/mexico/nacional/ganaderos-mexicanos-cierran-2026-con-perdidas-millonarias-por-restricciones-para-exportar-a-eu-20261220-1843362",
-   "s": "Notigram",
-   "f": "2026-12-20T23:44:58+00:00",
-   "r": "Latinoamérica",
-   "d": "Ganaderos mexicanos acumulan pérdidas por 2 mil 800 millones de dólares debido a las restricciones para exportar ganado a Estados Unidos."
   },
   {
    "t": "What’s Happening With Cattle Prices?",
@@ -194,21 +194,6 @@
    "d": "China could import 50,000 tons of Brazilian beef in 2027, with buyers willing to pay premiums of up to 10% for deforestation-free meat."
   },
   {
-   "t": "Brasil acelera envíos de carne a China ante riesgo en cuota 2027",
-   "u": "https://www.contextoganadero.com/articulo/brasil-exportara-carne-a-china-en-2027-pero-cuota-podria-agotarse",
-   "s": "CONtexto ganadero",
-   "f": "2026-12-16T02:27:18+00:00",
-   "r": "China"
-  },
-  {
-   "t": "China autoriza siete plantas cárnicas de Brasil para exportar, incluidas unidades de Minerva y MBRF",
-   "u": "https://chinalasamericas.com/2026/12/15/china-autoriza-siete-plantas-carnicas-de-brasil-para-exportar-incluidas-unidades-de-minerva-y-mbrf/",
-   "s": "China en las Américas",
-   "f": "2026-12-15T20:29:53+00:00",
-   "r": "China",
-   "d": "China autoriza plantas cárnicas de Brasil, incluidas Minerva y MBRF, para exportar carne al país. Conoce los detalles."
-  },
-  {
    "t": "Opinion: President Trump: Reopen China to U.S. beef and help lower prices for American families",
    "u": "https://www.agri-pulse.com/articles/25661-opinion-president-trump-reopen-china-to-us-beef-and-help-lower-prices-for-american-families",
    "s": "Agri-Pulse Communications, Inc.",
@@ -291,6 +276,13 @@
    "d": "La medida del Ejecutivo habilita a los gobiernos regionales de Arica y Parinacota, Tarapacá, Antofagasta, Atacama y Coquimbo a movilizar el fondo del 3% de emergencia para transferir ayudas directas, mientras Subpesca flexibiliza vedas y permisos de…"
   },
   {
+   "t": "Las definiciones previsionales del nuevo ministro del Trabajo Diego Schalper",
+   "u": "https://www.df.cl/mercados/pensiones/las-definiciones-previsionales-del-nuevo-ministro-del-trabajo-diego",
+   "s": "Diario Financiero",
+   "f": "2026-12-21T16:10:00+00:00",
+   "d": "El exparlamentario se enfrentó con diputados del Partido Republicano para defender la aprobación de esa iniciativa."
+  },
+  {
    "t": "Senapred Biobío confirma formación de tromba marina en Tirúa sin reportar daños ni personas afectadas",
    "u": "https://www.df.cl/regiones/biobio/senapred-biobio-confirma-conformacion-de-tromba-marina-en-tirua-sin",
    "s": "Diario Financiero",
@@ -352,18 +344,12 @@
    "s": "Diario Financiero",
    "f": "2026-12-21T14:30:00+00:00",
    "d": "\"Creemos que la soberanía digital descansa en tres elementos: identidad, procesos críticos y pagos. La identidad ya la tenemos resuelta. Los procesos críticos requieren inversión y años de desarrollo. El mecanismo de pagos es en lo que se puede avanzar más…"
-  },
-  {
-   "t": "DF Lab Opinión /Rompiendo fronteras: empresas tradicionales junto a startups",
-   "u": "https://www.df.cl/df-lab/innovacion-y-startups/df-lab-opinion-rompiendo-fronteras-empresas-tradicionales-junto-a",
-   "s": "Diario Financiero",
-   "f": "2026-12-21T14:27:00+00:00",
-   "d": "\"Una gran empresa que somete a un emprendimiento a sus mismos procesos burocráticos, plazos de aprobación y criterios de evaluación puede terminar anulando precisamente aquello que buscaba incorporar: su capacidad de innovar con rapidez\"."
   }
  ],
  "df_fuente": "Google Noticias (df.cl)",
  "errores": [
+  "China: HTTPError",
   "DF www.df.cl: HTTPError"
  ],
- "con_resumen": 39
+ "con_resumen": 38
 }
