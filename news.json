@@ -1,6 +1,14 @@
 {
- "actualizado": "2026-12-21T18:16:55.431833+00:00",
+ "actualizado": "2026-12-22T11:22:12.092696+00:00",
  "mercado": [
+  {
+   "t": "EE.UU. aprueba restablecer el etiquetado de origen para la carne de res importada",
+   "u": "https://www.ganaderia.com/noticias/ee-uu-aprueba-restablecer-el-etiquetado-de-origen-para-la-carne-de-res-importada",
+   "s": "Ganaderia.com",
+   "f": "2026-12-22T11:00:00+00:00",
+   "r": "Latinoamérica",
+   "d": "La iniciativa recupera el sistema COOL, que obliga a identificar la procedencia de la carne de res importada en los puntos de venta de Estados Unidos,"
+  },
   {
    "t": "EE. UU. importa US$16.800 millones en carne y lácteos",
    "u": "https://www.contextoganadero.com/articulo/ee-uu-importa-us-16-800-millones-en-carne-y-lacteos",
@@ -40,57 +48,58 @@
    "d": "La reapertura de los cruces ganaderos entre México y Estados Unidos trae la esperanza a los productores del estado fronterizo de Chihuahua."
   },
   {
-   "t": "Ganaderos de Chihuahua reportan pérdidas millonarias por el gusano barrenador y la sequía",
-   "u": "https://www.cronicaregional.com.mx/nacional/ganaderos-de-chihuahua-reportan-perdidas-millonarias-por-el-gusano-barrenador-y-la-sequia/",
-   "s": "Crónica Regional",
-   "f": "2026-12-21T02:00:00+00:00",
-   "r": "Latinoamérica",
-   "d": "Hasta agosto de 2026, México dejó de exportar ganado por unos 2 mil 800 millones de dólares. Chihuahua reporta pérdidas y una reapertura parcial de cruces."
+   "t": "Soybeans Rally on Brazil Weather Scare as Cattle Futures Jump",
+   "u": "https://www.dakotanewsnetwork.com/2026/12/21/soybeans-rally-on-brazil-weather-scare-as-cattle-futures-jump/",
+   "s": "Dakota News Network",
+   "f": "2026-12-22T08:56:46+00:00",
+   "r": "Estados Unidos",
+   "d": "Key Takeaways January soybeans gained 24 cents Monday to close at $12.95 1/4 as forecasts turned hotter and drier in parts of Brazil. Mike Minor of Professional Ag Marketing and John Heinberg of Total Farm Marketing both"
   },
   {
-   "t": "What’s Happening With Cattle Prices?",
-   "u": "https://www.agriculture.com/what-s-happening-with-cattle-prices-12402905",
-   "s": "Successful Farming",
-   "f": "2026-12-21T16:38:33+00:00",
+   "t": "Late surge in demand lifts cattle prices at marts",
+   "u": "https://www.independent.ie/farming/late-surge-in-demand-lifts-cattle-prices-at-marts/a/166554612.html",
+   "s": "Irish Independent",
+   "f": "2026-12-22T05:30:00+00:00",
    "r": "Estados Unidos"
   },
   {
-   "t": "Beef prices near records as demand hits 40-year high and supply sinks to 75-year low",
-   "u": "https://abc7amarillo.com/news/local/gallery/beef-prices-near-records-as-demand-hits-40-year-high-and-supply-sinks-to-75-year-low?photo=2",
-   "s": "KVII",
-   "f": "2026-12-20T00:46:20+00:00",
+   "t": "Record-Low Feedlot Placements Lift Live Cattle Futures as Tyson Foods (NYSE:TSN) Tracks Beef Costs",
+   "u": "https://kalkine.com.au/news/commodities/record-low-feedlot-placements-lift-live-cattle-futures-as-tyson-foods-nysetsn-tracks-beef-costs",
+   "s": "Kalkine",
+   "f": "2026-12-22T05:29:00+00:00",
+   "r": "Estados Unidos"
+  },
+  {
+   "t": "December 21 USDA Boxed Beef Prices and Sales Data - News and Statistics",
+   "u": "https://www.indexbox.io/blog/usda-boxed-beef-report-december-21-cutout-values/",
+   "s": "IndexBox",
+   "f": "2026-12-21T22:53:36+00:00",
    "r": "Estados Unidos",
-   "d": "KVII serves the Amarillo, Texas and Panhandle region with local news, sports and weather for the city and surrounding towns, including Canyon, Hereford, Borger, Pampa, Dalhart, Dumas, Childress, Perryton, Clarendon, Texas; Guymon, Oklahoma; and Clovis…"
+   "d": "See the USDA’s December 21 boxed beef report, including Choice and Select cutout values, primal prices, the Choice–Select spread and recent load totals."
+  },
+  {
+   "t": "CME cattle futures rise after bullish USDA report",
+   "u": "https://www.tradingview.com/news/reuters.com,2026:newsml_L6N47W10D:0-cme-cattle-futures-rise-after-bullish-usda-report/",
+   "s": "TradingView",
+   "f": "2026-12-21T22:33:38+00:00",
+   "r": "Estados Unidos",
+   "d": "By P.J. HuffstutterChicago Mercantile Exchange cattle futures rose on Monday, bolstered by carryover support from a bullish government report showing fewer cattle placed into US feedlots during November, market analysts said.Meanwhile, CME lean hog futures…"
+  },
+  {
+   "t": "USDA raises cattle prices $12 for 2026",
+   "u": "https://brownfieldagnews.com/podcast/usda-raises-cattle-prices-12-for-2026/",
+   "s": "Brownfield Ag News",
+   "f": "2026-12-21T22:06:04+00:00",
+   "r": "Estados Unidos",
+   "d": "In the ever-changing landscape of livestock markets, staying informed is crucial for stakeholders. In our latest Weekly Livestock Market Update, Brownfield’s Meghan Grebner and University of Tennessee ag economist Charley Martinez talk about the recent market…"
   },
   {
    "t": "Recent Australian Beef Import Trends",
    "u": "https://oklahomafarmreport.com/ag-news-blog/939017/recent-australian-beef-import-trends",
    "s": "Oklahoma Farm Report",
    "f": "2026-12-19T15:57:52+00:00",
-   "r": "Estados Unidos",
+   "r": "Australia",
    "d": "Charley Martinez writes in Southern Ag Today: Australian beef has become an increasingly significant presence in the U.S. import market. In 2022, Australia contributed 401.8 million pounds, roughly..."
-  },
-  {
-   "t": "Live Cattle Futures,Feb-2027 (LE=F) stock price, news, quote and history",
-   "u": "https://uk.finance.yahoo.com/quote/LE%3DF/",
-   "s": "Yahoo Finance UK",
-   "f": "2026-12-19T11:21:10+00:00",
-   "r": "Estados Unidos"
-  },
-  {
-   "t": "Live Cattle futures rallied as Lean Hog futures dropped 5%.",
-   "u": "https://www.cmegroup.com/videos/2026/12/18/live-cattle-futures-rallied-as-lean-hog-futures-dropped-5-12-1.html",
-   "s": "CME Group",
-   "f": "2026-12-19T10:26:25+00:00",
-   "r": "Estados Unidos"
-  },
-  {
-   "t": "Cattle futures climb ahead of bullish USDA feedlot data",
-   "u": "https://www.tradingview.com/news/reuters.com,2026:newsml_L6N47T17R:0-cattle-futures-climb-ahead-of-bullish-usda-feedlot-data/",
-   "s": "TradingView",
-   "f": "2026-12-19T01:01:00+00:00",
-   "r": "Estados Unidos",
-   "d": "By Julie IngwersenChicago Mercantile Exchange live cattle futures rose on Friday as traders adjusted positions ahead of a monthly government report that analysts expected to show a year-on-year increase in the number of cattle placed into US feedlots during…"
   },
   {
    "t": "A 498-square-mile Australian cattle station could become a comeback site for lost mammals",
@@ -101,19 +110,19 @@
    "d": "A 498-square-mile cattle station in Western Australia is set to become a wildlife sanctuary, offering hope for the return of some of the region's missing mammals."
   },
   {
-   "t": "Australian Sheep Producers Survey reveals high sentiment in meat and wool",
-   "u": "https://www.nationaltribune.com.au/australian-sheep-producers-survey-reveals-high-sentiment-in-meat-and-wool/",
-   "s": "The National Tribune",
-   "f": "2026-12-18T06:39:57+00:00",
-   "r": "Australia",
-   "d": "var pagename = window.location.pathname; pagename = pagename.replace(///g, ”); shortPageName = pagename.slice(-7); shortPageName = shortPageName"
-  },
-  {
    "t": "US racing to pass law that would mandate labelling of Aussie beef",
    "u": "https://www.weeklytimesnow.com.au/news/us-farm-bill-to-mandate-australian-beef-labelling-amid-huge-export-funding-boost/news-story/0e563fb99751e0c2cca677c3ddf3460a",
    "s": "The Weekly Times",
    "f": "2026-12-17T22:57:50+00:00",
    "r": "Australia"
+  },
+  {
+   "t": "Australian Sheep Producers Survey reveals high sentiment in meat and wool",
+   "u": "https://www.mla.com.au/news-and-events/industry-news/australian-sheep-producers-survey-reveals-high-sentiment-in-meat-and-wool/",
+   "s": "Meat & Livestock Australia",
+   "f": "2026-12-17T14:00:00+00:00",
+   "r": "Australia",
+   "d": "The latest Sheep Producers Intentions Survey has revealed the highest levels of positive sentiment in recent years for both sheepmeat and wool producers."
   },
   {
    "t": "Gourmet: Chaego Project Pairs Australian Beef With Korea’s Seasonal Ingredients",
@@ -131,11 +140,12 @@
    "r": "Australia"
   },
   {
-   "t": "Why Trump’s beef probe could hand Aussies a windfall",
-   "u": "https://www.weeklytimesnow.com.au/livestock/australian-beef-producers-set-for-us-boost-as-donald-trump-targets-brazilian-meat-giants/news-story/dbc8a20dea5276a87ed2e4f4f58bbfef",
-   "s": "The Weekly Times",
-   "f": "2026-12-16T18:09:10+00:00",
-   "r": "Australia"
+   "t": "Mercosur has not destabilised EU beef markets, Commission claims",
+   "u": "https://www.farmersjournal.ie/beef/news/mercosur-has-not-destabilised-eu-beef-markets-commission-claims-946165",
+   "s": "Irish Farmers Journal",
+   "f": "2026-12-22T06:37:43+00:00",
+   "r": "Europa",
+   "d": "Brussels maintains that EU beef markets are not dominated by imports, but by domestic production and exports."
   },
   {
    "t": "EU-India deal: goodbye to tariffs on Leather and shoes, beef left out",
@@ -178,12 +188,20 @@
    "d": "In the same time period, Irish beef exports totalled 323,608 tonnes and were valued at €2.7 billion."
   },
   {
-   "t": "Brazilian beef audit almost done in the UK",
-   "u": "https://www.farmersjournal.ie/more/northern-ireland/brazilian-beef-audit-almost-done-in-the-uk-945365",
-   "s": "Irish Farmers Journal",
-   "f": "2026-12-17T16:57:07+00:00",
-   "r": "Europa",
-   "d": "The chief vet was non-committal on whether the UK’s audit report will lead to an immediate ban of Brazilian imports."
+   "t": "Minerva Foods stock: China clears Mato Grosso beef plant",
+   "u": "https://www.ad-hoc-news.de/boerse/news/nebenwerte/minerva-foods-stock-china-clears-mato-grosso-beef-plant/70693840",
+   "s": "AD HOC NEWS",
+   "f": "2026-12-22T01:05:47+00:00",
+   "r": "China",
+   "d": "Minerva Foods stock is tied to China's approval of the company's Mirassol d'Oeste beef plant for exp"
+  },
+  {
+   "t": "China Grain and Meat Trade Outlook for 2027 - News and Statistics",
+   "u": "https://www.indexbox.io/blog/chinas-2027-agricultural-trade-outlook-grains-and-animal-proteins/",
+   "s": "IndexBox",
+   "f": "2026-12-21T02:00:57+00:00",
+   "r": "China",
+   "d": "China’s 2027 agricultural trade outlook points to lower soybean and pork imports, higher corn, beef and chicken imports, and changing competition among global exporters."
   },
   {
    "t": "Chinese importers eye 50,000 tons of certified Brazilian beef in 2027",
@@ -194,19 +212,34 @@
    "d": "China could import 50,000 tons of Brazilian beef in 2027, with buyers willing to pay premiums of up to 10% for deforestation-free meat."
   },
   {
-   "t": "Opinion: President Trump: Reopen China to U.S. beef and help lower prices for American families",
-   "u": "https://www.agri-pulse.com/articles/25661-opinion-president-trump-reopen-china-to-us-beef-and-help-lower-prices-for-american-families",
-   "s": "Agri-Pulse Communications, Inc.",
-   "f": "2026-12-14T19:18:19+00:00",
+   "t": "China investigates sale of tainted meat in food safety probe",
+   "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/18/china-investigates-sale-of-tainted-meat-in-food-safety-probe",
+   "s": "The Star",
+   "f": "2026-12-18T11:42:00+00:00",
    "r": "China",
-   "d": "Darin Parker of PMI Foods argues that restoring full U.S. beef access to China would benefit both countries by increasing the value of U.S. cattle, supporting rural jobs and investment, and helping moderate domestic beef prices through stronger agricultural…"
+   "d": "China is investigating the alleged sale of meat from sick and dying pigs, with the food safety scare hitting the country's struggling pork industry during a period of peak demand."
+  },
+  {
+   "t": "Brasil acelera envíos de carne a China ante riesgo en cuota 2027",
+   "u": "https://www.contextoganadero.com/articulo/brasil-exportara-carne-a-china-en-2027-pero-cuota-podria-agotarse",
+   "s": "CONtexto ganadero",
+   "f": "2026-12-16T02:27:18+00:00",
+   "r": "China"
+  },
+  {
+   "t": "China autoriza siete plantas cárnicas de Brasil para exportar, incluidas unidades de Minerva y MBRF",
+   "u": "https://chinalasamericas.com/2026/12/15/china-autoriza-siete-plantas-carnicas-de-brasil-para-exportar-incluidas-unidades-de-minerva-y-mbrf/",
+   "s": "China en las Américas",
+   "f": "2026-12-15T20:29:53+00:00",
+   "r": "China",
+   "d": "China autoriza plantas cárnicas de Brasil, incluidas Minerva y MBRF, para exportar carne al país. Conoce los detalles."
   }
  ],
  "agro": [
   {
    "t": "Barenbrug Chile presentó sus novedades forrajeras en el Forage Tour 2026",
-   "u": "https://www.diarioriobueno.cl/noticia/agro-y-ganaderia/2026/12/barenbrug-chile-presento-sus-novedades-forrajeras-en-el-forage-tour-2026",
-   "s": "Diario Río Bueno",
+   "u": "https://www.diariopaillaco.cl/noticia/agro-y-ganaderia/2026/12/barenbrug-chile-presento-sus-novedades-forrajeras-en-el-forage-tour-2026",
+   "s": "Diario Paillaco",
    "f": "2026-12-21T12:30:00+00:00",
    "d": "Pese a la lluvia, decenas de agricultores y asesores de predios lecheros y ganaderos llegaron hasta el Fundo Oromo, en Purranque, para conocer las nuevas variedades y otras propuestas presentadas por Barenbrug Chile y sus empresas asociadas en este evento."
   },
@@ -218,138 +251,118 @@
    "d": "Para conversar sobre la experiencia de los/as productores/as en relación al funcionamiento del Programa Oficial de Trazabilidad Animal), el Director Regional del Servicio Ag"
   },
   {
-   "t": "Desde Osorno sale el primer envío chileno de carne bovina a Emiratos Árabes Unidos",
-   "u": "https://elinsular.cl/2026/12/17/primer-envio-carne-bovina-osorno-emiratos-arabes-unidos/",
-   "s": "Periódico El Insular",
-   "f": "2026-12-17T20:13:56+00:00",
-   "d": "El SAG de la Región de Los Lagos certificó el primer envío de carne bovina chilena a Emiratos Árabes Unidos. El despacho tuvo su origen en Osorno."
-  },
-  {
    "t": "SAG Los Lagos certifica primer envío de carne bovina desde Osorno a Emiratos Árabes Unidos",
    "u": "https://www.radiosago.cl/sag-los-lagos-certifica-primer-envio-de-carne-bovina-desde-osorno-a-emiratos-arabes-unidos/",
    "s": "Radio Sago",
    "f": "2026-12-16T13:58:50+00:00",
    "d": "El Frigorífico de Osorno concretó el despacho aéreo de 219 kilos de cortes deshuesados con destino a Dubái. La certificación del Servicio Agrícola y Ganadero (SAG) marca un hito en la estrategia de diversificación de mercados para la ganadería nacional y…"
-  },
-  {
-   "t": "Brasil gana participación en Chile y presiona la competitividad de la carne paraguaya",
-   "u": "https://elnacional.com.py/economia/brasil-gana-participacion-chile-presiona-competitividad-carne-paraguaya-n116753",
-   "s": "El Nacional - El diario de los lectores influyentes",
-   "f": "2026-12-15T10:40:00+00:00",
-   "d": "El proveedor brasileño ya concentra más del 55% del mercado chileno, frente al 35% o 40% que representaba anteriormente. La mayor competitividad de sus precios, favorecida por el tipo de cambio, desplaza a Paraguay y condiciona las negociaciones de…"
   }
  ],
  "df": [
   {
-   "t": "Vocero defiende respuesta del gobierno ante emergencia y pide \"tranquilidad\"",
-   "u": "https://www.df.cl/df-stream/videos/ahora-en-df-aca-no-hay-un-atraso-de-nada-vocero-defiende-respuesta-del",
+   "t": "Aceros AZA embarca más de 31 mil toneladas de acero verde a Perú desde Puerto Ventanas",
+   "u": "https://www.df.cl/empresas/industria/aceros-aza-embarca-mas-de-31-mil-toneladas-de-acero-verde-a-peru-desde",
    "s": "Diario Financiero",
-   "f": "2026-12-21T17:10:00+00:00",
-   "d": "El ministro vocero de Gobierno, Gonzalo Arenas, pidió \"mantener la tranquilidad\" frente a la crisis medioambiental que afecta al río Mapocho, producto de las descargas provenientes de Los Bronces."
+   "f": "2026-12-22T11:05:00+00:00",
+   "d": "La operación, en alianza con Puerto Ventanas y Seacape, incluye barras de refuerzo y palanquillas fabricadas con chatarra reciclada y energía renovable. Para el puerto, el despacho requiere triplicar la dotación en muelle respecto de las cargas a granel."
   },
   {
-   "t": "Anthropic registra su peor caída desde su salida a bolsa mientras se derrumba parte del centro de datos que Nscale construía para la firma",
-   "u": "https://www.df.cl/internacional/multinacionales/anthropic-registra-su-peor-caida-desde-su-salida-a-bolsa-mientras-se",
+   "t": "China denuncia un “frenesí” de restricciones a chips de EEUU y amenaza con represalias",
+   "u": "https://www.df.cl/df-lab/mundo/china-denuncia-un-frenesi-de-restricciones-a-chips-de-eeuu-y-amenaza-con",
    "s": "Diario Financiero",
-   "f": "2026-12-21T17:00:00+00:00",
-   "d": "El episodio con el data center supone una señal más de los crecientes problemas a los que se enfrenta la dueña de claude mientras intenta conseguir financiación para el proyecto."
+   "f": "2026-12-22T11:02:00+00:00",
+   "d": "Beijing acusó a Washington de ejercer coerción sobre terceros países para obligarlos a adoptar sus controles de exportación de tecnología avanzada."
   },
   {
-   "t": "Insólito: ejecutivo de Anglo American deja plantado al ministro de Minería en medio de emergencia en Los Bronces y crece la molestia del gobierno con la empresa",
-   "u": "https://www.df.cl/empresas/medio-ambiente/ejecutivo-de-anglo-american-deja-plantado-a-ministro-de-mineria-en-medio-de",
+   "t": "Nuevas restricciones a chips amenazan el rally navideño en los mercados",
+   "u": "https://www.df.cl/primer-click/nuevas-restricciones-a-chips-amenazan-el-rally-navideno-en-los-mercados",
    "s": "Diario Financiero",
-   "f": "2026-12-21T16:34:00+00:00",
-   "d": "La cita estaba programa para este lunes a las 12.30 horas, pero el director global de operaciones de la compañía, Rubén Fernandes, no llegó."
+   "f": "2026-12-22T10:30:00+00:00",
+   "d": "El mercado local ajusta expectativas tras crisis por derrame de Los Bronces."
   },
   {
-   "t": "Ministro Schalper sale a aclarar dichos sobre las 40 horas y ratifica cronograma de reducción de la jornada laboral",
-   "u": "https://www.df.cl/economia-y-politica/laboral-personas/ministro-schalper-sale-a-aclarar-dichos-sobre-las-40-horas-y-ratifica",
+   "t": "Proyecciones 2027: Chile hacia adelante",
+   "u": "https://www.df.cl/proyecciones-2027-chile-hacia-adelante",
    "s": "Diario Financiero",
-   "f": "2026-12-21T16:28:00+00:00",
-   "d": "El ministro del Trabajo defendió la necesidad de avanzar en mecanismos de adaptabilidad laboral y abordó los cambios que impulsa el Ejecutivo en materia de distribución de la jornada en sectores como el agrícola y el turístico."
+   "f": "2026-12-22T07:30:00+00:00"
   },
   {
-   "t": "Gobierno decreta zona afectada por catástrofe en 19 comunas del norte grande por impacto de El Niño en la pesca artesanal",
-   "u": "https://www.df.cl/regiones/gobierno-decreta-zona-de-catastrofe-en-19-comunas-del-norte-grande-por",
+   "t": "Los Bronces: emergencia, fiscalización y el futuro de la minería",
+   "u": "https://www.df.cl/opinion/columnistas/los-bronces-emergencia-fiscalizacion-y-el-futuro-de-la-mineria",
    "s": "Diario Financiero",
-   "f": "2026-12-21T16:15:00+00:00",
-   "d": "La medida del Ejecutivo habilita a los gobiernos regionales de Arica y Parinacota, Tarapacá, Antofagasta, Atacama y Coquimbo a movilizar el fondo del 3% de emergencia para transferir ayudas directas, mientras Subpesca flexibiliza vedas y permisos de…"
+   "f": "2026-12-22T07:04:00+00:00",
+   "d": "CLAUDIO SEEBACH Decano Facultad de Ingeniería y Ciencias UAI"
   },
   {
-   "t": "Las definiciones previsionales del nuevo ministro del Trabajo Diego Schalper",
-   "u": "https://www.df.cl/mercados/pensiones/las-definiciones-previsionales-del-nuevo-ministro-del-trabajo-diego",
+   "t": "La incerteza jurídica antiempleo",
+   "u": "https://www.df.cl/opinion/columnistas/cecilia-cifuentes/la-incerteza-juridica-antiempleo",
    "s": "Diario Financiero",
-   "f": "2026-12-21T16:10:00+00:00",
-   "d": "El exparlamentario se enfrentó con diputados del Partido Republicano para defender la aprobación de esa iniciativa."
+   "f": "2026-12-22T07:03:00+00:00",
+   "d": "CECILIA CIFUENTES Economista, directora Centro de Estudios Financieros del ESE, UAndes"
   },
   {
-   "t": "Senapred Biobío confirma formación de tromba marina en Tirúa sin reportar daños ni personas afectadas",
-   "u": "https://www.df.cl/regiones/biobio/senapred-biobio-confirma-conformacion-de-tromba-marina-en-tirua-sin",
+   "t": "DS 68 y la paradoja del gremio",
+   "u": "https://www.df.cl/opinion/cartas/ds-68-y-la-paradoja-del-gremio",
    "s": "Diario Financiero",
-   "f": "2026-12-21T16:05:00+00:00",
-   "d": "Entre el 23 y el 27 de diciembre, el organismo mantiene levantada una alerta por un sistema frontal que afectaría entre las regiones de Arica y Parinacota, y Biobío, además del Archipiélago Juan Fernández, por marejadas anormales."
+   "f": "2026-12-22T07:02:00+00:00"
   },
   {
-   "t": "Ahora en DF | Presidente Kast destaca fondo de más de US$ 550 millones y anticipa medidas contra el desempleo",
-   "u": "https://www.df.cl/df-stream/videos/ahora-en-df-presidente-kast-destaca-fondo-de-mas-de-us-550-millones-y",
+   "t": "¿Para quién es el régimen Pro PYME?",
+   "u": "https://www.df.cl/opinion/cartas/para-quien-es-el-regimen-pro-pyme",
    "s": "Diario Financiero",
-   "f": "2026-12-21T16:03:00+00:00",
-   "d": "Durante la presentación del bono extraordinario de apoyo a la niñez, el Presidente José Antonio Kast adelantó nuevas medidas de capacitación e incentivos laborales que impulsará el ministro Diego Schalper. “El empleo será y seguirá siendo la primera prioridad…"
+   "f": "2026-12-22T07:01:00+00:00"
   },
   {
-   "t": "Dólar se hunde hasta los $ 1.000 al inicio de la tarde frente a una semana corta por el feriado de Navidad",
-   "u": "https://www.df.cl/mercados/bolsa-monedas/dolar-hoy-sxblu",
+   "t": "El mercado revisa escenarios: paralización de Los Bronces podría implicar una caída de la actividad económica durante enero",
+   "u": "https://www.df.cl/economia-y-politica/macro/el-mercado-revisa-escenarios-paralizacion-de-los-bronces-podria-implicar",
    "s": "Diario Financiero",
-   "f": "2026-12-21T15:59:00+00:00",
-   "d": "El dollar index retrocedía 0,2% y el metal rojo avanzaba 0,4%, mientras las acciones tecnológicas seguían recuperándose. El tipo de cambio bajó $ 10 la semana pasada, por la subida de tasas de interés del Banco Central."
+   "f": "2026-12-22T07:00:00+00:00",
+   "d": "La faena de Anglo American representa cerca del 3% de la producción de cobre en el país. Efecto será menor en diciembre y se sentirá con más peso al partir el 2027, asumiendo una suspensión acotada del yacimiento."
   },
   {
-   "t": "Argentina aprueba plan de inversión de petrolera Vista Energy en Vaca Muerta por US$ 5.800 millones",
-   "u": "https://www.df.cl/internacional/economia/argentina-aprueba-plan-de-inversion-de-petrolera-vista-energy-en-vaca",
+   "t": "Schalper posterga anuncio de medidas laborales y sale a ratificar cronograma de las 40 horas",
+   "u": "https://www.df.cl/economia-y-politica/laboral-personas/schalper-posterga-anuncio-de-medidas-laborales-y-sale-a-ratificar",
    "s": "Diario Financiero",
-   "f": "2026-12-21T15:55:00+00:00",
-   "d": "La firma desarrollará el bloque Bandurria Norte, en Vaca Muerta, con más de 300 pozos y una producción destinada casi en su totalidad a la exportación. El gobierno de Javier Milei también aprobó un plan de Trafigura por US$ 219 millones."
+   "f": "2026-12-22T07:00:00+00:00",
+   "d": "El nuevo ministro del Trabajo adelantó que antes de algún anuncio busca reunirse con todos los actores involucrados."
   },
   {
-   "t": "IPSA recupera los 10.500 puntos en línea con las bolsas internacionales al inicio de la semana navideña",
-   "u": "https://www.df.cl/mercados/bolsa-monedas/bolsas-hoy-hgj85",
+   "t": "Altoandinos: acelerar el proyecto y maximizar su valor para Chile",
+   "u": "https://www.df.cl/opinion/columnistas/altoandinos-acelerar-el-proyecto-y-maximizar-su-valor-para-chile",
    "s": "Diario Financiero",
-   "f": "2026-12-21T15:30:00+00:00",
-   "d": "El selectivo tendría un retorno anual prácticamente nulo, de cerrar 2026 este mismo lunes. No solo eso, si se ajusta en base a la variación del tipo de cambio, el resultado sería una caída de más de 10%."
+   "f": "2026-12-22T07:00:00+00:00"
   },
   {
-   "t": "Ministro Campos descarta daños agrícolas por descargas en el Mapocho",
-   "u": "https://www.df.cl/df-stream/videos/ahora-en-df-ministro-campos-descarta-danos-agricolas-por-descargas-en-el",
+   "t": "Pragmatismo en la conducción económica",
+   "u": "https://www.df.cl/opinion/editorial/pragmatismo-en-la-conduccion-economica",
    "s": "Diario Financiero",
-   "f": "2026-12-21T15:24:00+00:00",
-   "d": "El ministro de Agricultura, Jaime Campos, sostuvo que respecto de las aguas \"no solo hay que medirlas en las cordilleras, sino que abajo en los potreros, y hasta el día de hoy no tenemos ningún indicador que nos diga que las aguas que estaban siendo…"
+   "f": "2026-12-22T07:00:00+00:00"
   },
   {
-   "t": "Presidente Kast exige que ejecutivos de Anglo American viajen a Chile por contaminación del río Mapocho",
-   "u": "https://www.df.cl/df-stream/videos/ahora-en-df-presidente-kast-exige-que-ejecutivos-de-anglo-american-viajen",
+   "t": "Reajuste: comisión mixta resolverá futuro del IFE laboral tras diferencias entre la Cámara y el Senado",
+   "u": "https://www.df.cl/economia-y-politica/macro/reajuste-comision-mixta-resolvera-futuro-del-ife-laboral-tras-diferencias",
    "s": "Diario Financiero",
-   "f": "2026-12-21T14:39:00+00:00",
-   "d": "El Presidente José Antonio Kast anunció medidas ante la emergencia ambiental en Los Bronces y exigió las máximas sanciones y la reparación integral del daño ambiental."
+   "f": "2026-12-22T07:00:00+00:00",
+   "d": "También serán materia de la instancia los aportes extraordinarios a TVN y el plazo de cambio al régimen tributario de las ferias libres."
   },
   {
-   "t": "Presidente de la CPC califica como \"extraordinariamente grave\" la crisis ambiental generada en Los Bronces y pone el foco en la responsabilidad de Anglo American",
-   "u": "https://www.df.cl/economia-y-politica/actualidad/presidente-de-la-cpc-califica-como-extraordinariamente-grave-la-crisis",
+   "t": "IA: Chile no puede limitarse a consumir tecnología",
+   "u": "https://www.df.cl/opinion/columnistas/ia-chile-no-puede-limitarse-a-consumir-tecnologia",
    "s": "Diario Financiero",
-   "f": "2026-12-21T14:30:00+00:00",
-   "d": "Antonio Walker sostuvo que el retraso de dos o tres días en el riego puede tener efectos irreversibles en el potencial productivo de los cultivos."
+   "f": "2026-12-22T07:00:00+00:00",
+   "d": "ESTEBAN RUIZ OMEGNA director ejecutivo de ALTECH JOSÉ MANUEL JIMÉNEZ presidente de ALTECH"
   },
   {
-   "t": "DF Lab Opinión/ Soberanía digital y el «Pix chileno» para crecer sin gastar más",
-   "u": "https://www.df.cl/df-lab/tech-empresas/df-lab-opinion-soberania-digital-y-el-pix-chileno-para-crecer-sin-gastar",
+   "t": "Cuba encara el reto de transformar su economía en 2027 en plena crisis humanitaria y bajo la presión de EEUU",
+   "u": "https://www.df.cl/internacional/economia/cuba-encara-el-reto-de-transformar-su-economia-en-2027-en-plena-crisis",
    "s": "Diario Financiero",
-   "f": "2026-12-21T14:30:00+00:00",
-   "d": "\"Creemos que la soberanía digital descansa en tres elementos: identidad, procesos críticos y pagos. La identidad ya la tenemos resuelta. Los procesos críticos requieren inversión y años de desarrollo. El mecanismo de pagos es en lo que se puede avanzar más…"
+   "f": "2026-12-22T07:00:00+00:00",
+   "d": "Frente a pronósticos externos de una nueva caída del PIB, La Habana proyecta un avance de 2%. Sin embargo, Díaz-Canel advirtió que “el próximo año será tan difícil como este”."
   }
  ],
  "df_fuente": "Google Noticias (df.cl)",
  "errores": [
-  "China: HTTPError",
   "DF www.df.cl: HTTPError"
  ],
- "con_resumen": 38
+ "con_resumen": 36
 }
