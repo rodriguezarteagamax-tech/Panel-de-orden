@@ -57,6 +57,7 @@ h1,h2,h3{margin:0;line-height:1.08}
 .card{background:var(--paper);border:1px solid var(--line);padding:18px;margin-bottom:20px}
 .card>h3{font-size:18px;margin-bottom:12px;font-weight:700}
 .g2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+.vstack{display:grid;gap:0}#fcard{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 28px;align-items:start}#fcard>h3{grid-column:1/-1}@media(max-width:900px){#fcard{grid-template-columns:minmax(0,1fr)}}
 .g2b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:900px){.g2,.g2b{grid-template-columns:minmax(0,1fr)}}
 .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:#111;border:1px solid #111;margin-bottom:20px}
@@ -112,6 +113,8 @@ label{display:block;font-size:14px;font-weight:700;margin-bottom:4px;color:var(-
 .costos{display:grid;grid-template-columns:auto 130px;gap:8px 12px;align-items:center;font-size:15px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}.ops,.tg{justify-content:flex-start}.bar{grid-template-columns:52px minmax(0,1fr) auto}}
 .aviso{max-width:1200px;margin:16px auto 0;padding:12px 16px;border:2px solid var(--ok);background:var(--okbg);color:var(--ok);font-weight:600}.aviso.mal{border-color:var(--red);background:#fbe9e7;color:var(--red)}
+.cbox{background:var(--soft);padding:14px}@media(max-width:900px){.cbox{margin-top:16px}}
+td.tx,th.tx{text-align:left}.ops button{white-space:nowrap}
 .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:16px;margin-top:10px}
 .foot p{margin:0 auto 0 0;font-size:14px;color:var(--mut)}
 </style></head><body>
@@ -209,7 +212,7 @@ function vVentas(){
   const list=D.ventas.filter(v=>!S.fh||v.cepa===S.fh).sort(byDate);
   const cls=[...new Set(D.ventas.map(v=>v.cliente).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
   return `<div class="th"><div><p>${cnt(D.ventas.length,'venta','ventas')}</p><h2>Ventas</h2></div></div>
-  <div class="g2"><section class="card" id="fcard"><h3>${ev?'Editar venta':'Nueva venta'}</h3>
+  <div class="vstack"><section class="card" id="fcard"><h3>${ev?'Editar venta':'Nueva venta'}</h3>
    <form id="fv" autocomplete="off">
     <div class="r2"><div><label for="fecha">Fecha</label><input id="fecha" type="date" required value="${esc(ev?ev.fecha:today())}"></div><div><label for="anio">Año (cosecha)</label><input id="anio" type="number" min="1990" max="2100" inputmode="numeric" required value="${esc(ev?ev.anio:new Date().getFullYear()-1)}"></div></div>
     <div><label>Cepa</label><div class="seg" id="seg">${CEPAS.map(c=>`<button type="button" data-c="${c}" aria-pressed="${S.cepa===c}">${c}</button>`).join('')}</div></div>
@@ -219,12 +222,12 @@ function vVentas(){
     <div class="acts"><button class="pri" type="submit">${ev?'Guardar cambios':'Registrar venta'}</button>${ev?'<button type="button" data-act="cancelar">Cancelar</button>':''}</div>
     <p class="msg" role="status">${esc(S.msg)}</p>
    </form>
-   <div style="border-top:1px solid var(--line);margin-top:16px;padding-top:14px"><h3 style="font-size:16px;margin-bottom:8px">Costo por caja</h3>
+   <div class="cbox"><h3 style="font-size:16px;margin-bottom:8px">Costo por caja</h3>
     <div class="costos">${CEPAS.map(c=>`<label for="c-${c[0]}" style="margin:0;color:var(--ink);font-weight:500">${dotC(c)}</label><input id="c-${c[0]}" data-costo="${c}" type="number" min="0" step="1" inputmode="numeric" value="${D.costos[c]}">`).join('')}</div>
     <p class="msg" style="margin-top:6px">Se aplica a las ventas nuevas; las ya registradas guardan su costo.</p></div>
   </section>
   <section class="card"><div class="th" style="margin-bottom:10px;align-items:center"><h3 style="margin:0;font-size:18px">Historial</h3><div class="filters" data-f="fh">${[['','Todas'],...CEPAS.map(c=>[c,c])].map(([k,l])=>`<button data-v="${esc(k)}" aria-pressed="${S.fh===k}">${l}</button>`).join('')}</div></div>
-   ${list.length?`<table class="stack"><thead><tr><th>Fecha</th><th>Cliente</th><th>Cepa</th><th>Año</th><th>Cajas</th><th>Precio caja</th><th>Total</th><th>Utilidad</th><th></th></tr></thead><tbody>${list.map(v=>{const u=tot(v)-v.cantidad*v.costo;return`<tr><td class="num">${esc(ff(v.fecha))}</td><td>${esc(v.cliente)}</td><td>${tagC(v.cepa)}</td><td class="num">${esc(v.anio)}</td><td class="num">${n(v.cantidad)}</td><td class="num">${$$(v.precio)}</td><td class="num">${$$(tot(v))}</td><td class="num ${u<0?'neg':'pos'}">${$$(u)}</td><td><div class="ops"><button data-act="editar" data-id="${esc(v.id)}">Editar</button><button data-act="borrar" data-id="${esc(v.id)}" class="${S.borrar===v.id?'danger':''}">${S.borrar===v.id?'¿Eliminar?':'Eliminar'}</button></div></td></tr>`}).join('')}</tbody></table>`:`<p class="empty">${D.ventas.length?'No hay ventas de esta cepa.':'Aún no hay ventas. Registra la primera con el formulario, o carga un respaldo desde Resumen.'}</p>`}
+   ${list.length?`<table class="stack"><thead><tr><th>Fecha</th><th class="tx">Cliente</th><th class="tx">Cepa</th><th>Año</th><th>Cajas</th><th>Precio caja</th><th>Total</th><th>Utilidad</th><th></th></tr></thead><tbody>${list.map(v=>{const u=tot(v)-v.cantidad*v.costo;return`<tr><td class="num">${esc(ff(v.fecha))}</td><td class="tx">${esc(v.cliente)}</td><td class="tx">${tagC(v.cepa)}</td><td class="num">${esc(v.anio)}</td><td class="num">${n(v.cantidad)}</td><td class="num">${$$(v.precio)}</td><td class="num">${$$(tot(v))}</td><td class="num ${u<0?'neg':'pos'}">${$$(u)}</td><td><div class="ops"><button data-act="editar" data-id="${esc(v.id)}">Editar</button><button data-act="borrar" data-id="${esc(v.id)}" class="${S.borrar===v.id?'danger':''}">${S.borrar===v.id?'¿Eliminar?':'Eliminar'}</button></div></td></tr>`}).join('')}</tbody></table>`:`<p class="empty">${D.ventas.length?'No hay ventas de esta cepa.':'Aún no hay ventas. Registra la primera con el formulario, o carga un respaldo desde Resumen.'}</p>`}
   </section></div>`;
 }
 const costoDe=()=>{const pv=S.editId&&D.ventas.find(v=>v.id===S.editId);return pv&&pv.cepa===S.cepa?pv.costo:D.costos[S.cepa]};
@@ -238,7 +241,7 @@ function vCobros(){
   return `<div class="th"><div><p>Marca cada venta cuando la entregas y cuando te la pagan</p><h2>Entregas y cobros</h2></div></div>
   <div class="stats s4"><div class="st"><span>Entregadas</span><b class="num">${n(ent.length)}</b><span>${cj(ent)}</span></div><div class="st"><span>Por entregar</span><b class="num">${n(pe.length)}</b><span>${cj(pe)}</span></div><div class="st"><span>Cobrado</span><b class="num">${$$(pag.reduce((a,v)=>a+tot(v),0))}</b><span>${cnt(pag.length,'venta','ventas')}</span></div><div class="st u"><span>Por cobrar</span><b class="num">${$$(pc.reduce((a,v)=>a+tot(v),0))}</b><span>${cnt(pc.length,'venta','ventas')}</span></div></div>
   <section class="card"><div class="th" style="margin-bottom:10px;align-items:center"><h3 style="margin:0;font-size:18px">${S.fe==='pago'?'Pendientes de pago':S.fe==='entrega'?'Por entregar':'Todas las ventas'}</h3><div class="filters" data-f="fe">${[['pago','Pendientes de pago'],['entrega','Por entregar'],['','Todas']].map(([k,l])=>`<button data-v="${k}" aria-pressed="${S.fe===k}">${l}</button>`).join('')}</div></div>
-  ${list.length?`<table class="stack"><thead><tr><th>Fecha</th><th>Cliente</th><th>Cepa</th><th>Cajas</th><th>Total</th><th>Estado</th></tr></thead><tbody>${list.map(v=>`<tr><td class="num">${esc(ff(v.fecha))}</td><td>${esc(v.cliente)}</td><td>${tagC(v.cepa)}</td><td class="num">${n(v.cantidad)}</td><td class="num">${$$(tot(v))}</td><td><div class="tg"><button data-act="toggle" data-t="entregado" data-id="${esc(v.id)}" aria-pressed="${v.entregado}">${v.entregado?'✓ Entregada '+esc(ff(v.fechaEntrega).slice(0,5)):'Sin entregar'}</button><button data-act="toggle" data-t="pagado" data-id="${esc(v.id)}" aria-pressed="${v.pagado}">${v.pagado?'✓ Pagada '+esc(ff(v.fechaPago).slice(0,5)):'Sin pagar'}</button></div></td></tr>`).join('')}</tbody></table>`:`<p class="empty">${!D.ventas.length?'Cuando registres ventas podrás marcarlas aquí.':S.fe==='pago'?'No hay ventas pendientes de pago.':S.fe==='entrega'?'No hay ventas por entregar.':''}</p>`}
+  ${list.length?`<table class="stack"><thead><tr><th>Fecha</th><th class="tx">Cliente</th><th class="tx">Cepa</th><th>Cajas</th><th>Total</th><th>Estado</th></tr></thead><tbody>${list.map(v=>`<tr><td class="num">${esc(ff(v.fecha))}</td><td class="tx">${esc(v.cliente)}</td><td class="tx">${tagC(v.cepa)}</td><td class="num">${n(v.cantidad)}</td><td class="num">${$$(tot(v))}</td><td><div class="tg"><button data-act="toggle" data-t="entregado" data-id="${esc(v.id)}" aria-pressed="${v.entregado}">${v.entregado?'✓ Entregada '+esc(ff(v.fechaEntrega).slice(0,5)):'Sin entregar'}</button><button data-act="toggle" data-t="pagado" data-id="${esc(v.id)}" aria-pressed="${v.pagado}">${v.pagado?'✓ Pagada '+esc(ff(v.fechaPago).slice(0,5)):'Sin pagar'}</button></div></td></tr>`).join('')}</tbody></table>`:`<p class="empty">${!D.ventas.length?'Cuando registres ventas podrás marcarlas aquí.':S.fe==='pago'?'No hay ventas pendientes de pago.':S.fe==='entrega'?'No hay ventas por entregar.':''}</p>`}
   </section>`;
 }
 
