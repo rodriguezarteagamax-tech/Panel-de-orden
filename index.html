@@ -259,7 +259,7 @@ let mode='loading',pend=false;
 /* ---------- datos ---------- */
 const S2=v=>String(v??'');
 const normTab=t=>({nombre:S2(t.nombre)||'Sin nombre',order:+t.order||0});
-const normRut=r=>({t:S2(r.t)||'Sin nombre',rep:RP[r.rep]?r.rep:'diario',f:S2(r.f),order:+r.order||0,created:S2(r.created)||today(),log:Object.fromEntries(Object.entries(r.log&&typeof r.log==='object'?r.log:{}).filter(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&v).map(([k])=>[k,1]))});
+const normRut=r=>({t:S2(r.t)||'Sin nombre',rep:RP[r.rep]?r.rep:'diario',f:S2(r.f),order:+r.order||0,created:S2(r.created)||today(),log:Object.fromEntries(Object.entries(r.log&&typeof r.log==='object'?r.log:{}).filter(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&v).map(([k])=>[k,1])),skip:Object.fromEntries(Object.entries(r.skip&&typeof r.skip==='object'?r.skip:{}).filter(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&v).map(([k])=>[k,1]))});
 const normLink=l=>({label:S2(l.label)||'Enlace',url:S2(l.url),order:+l.order||0});
 const normItem=t=>{
  const base={tab:S2(t.tab),kind:t.kind==='pendiente'?'pendiente':'proyecto',titulo:S2(t.titulo)||'Sin título',order:+t.order||0,created:S2(t.created)||today()};
@@ -299,6 +299,16 @@ function dropFake(){
 }
 const applies=(r,D)=>r.rep==='una'?r.f===D:D>=r.created&&(r.rep!=='habiles'||(d=>d>0&&d<6)(pd(D).getDay()));
 const ruts=D=>Object.entries(S.rutinas).map(([id,r])=>({id,...r})).filter(r=>applies(r,D)).sort((a,b)=>(a.rep==='una')-(b.rep==='una')||a.order-b.order);
+/* quehaceres que quedaron sin cumplir: los de "solo este día" hasta que se marquen o descarten; los que se repiten, solo su último día anterior a hoy */
+function prevDay(r){const t=today();for(let i=1;i<=7;i++){const d=addDays(t,-i);if(d<r.created)return null;if(applies(r,d))return d}return null}
+function overdue(){
+ const t=today(),out=[];
+ for(const [id,r] of Object.entries(S.rutinas)){
+  const d=r.rep==='una'?(r.f&&r.f<t?r.f:null):prevDay(r);
+  if(d&&!r.log[d]&&!r.skip[d])out.push({id,r,d});
+ }
+ return out.sort((a,b)=>a.d.localeCompare(b.d)||a.r.order-b.r.order);
+}
 const commit=(col,id)=>{persist(col,id);render()};
 const note=m=>{const s=$('#status');s.textContent=m;s.hidden=!m};
 
@@ -344,11 +354,11 @@ async function loadUsd(){
 function head(){
  const t=today(),rs=ruts(t),rc=rs.filter(r=>r.log[t]).length,rp=rs.length-rc;
  $('#hoy').textContent=longD(t).replace(/^./,c=>c.toUpperCase());
- const o=entries().filter(e=>!e.done),late=o.filter(e=>e.f<t).length,now=o.filter(e=>e.f===t).length,mOn=S.cur==='mercados'||S.cur.startsWith('t:')||S.cur.startsWith('p:');
+ const o=entries().filter(e=>!e.done),late=o.filter(e=>e.f<t).length+overdue().length,now=o.filter(e=>e.f===t).length,mOn=S.cur==='mercados'||S.cur.startsWith('t:')||S.cur.startsWith('p:');
  $('#kpis').innerHTML=(rs.length?`<button class="kpi" data-act="open" data-k="dia"><b>${rp}</b>por cumplir hoy</button><button class="kpi ${rc===rs.length?'okk':''}" data-act="open" data-k="dia"><b>${rc}</b>${rc===1?'cumplido':'cumplidos'}</button>`:'')+
   (now?`<button class="kpi" data-act="open" data-k="dia"><b>${now}</b>${now===1?'paso de cliente hoy':'pasos de clientes hoy'}</button>`:'')+
-  (late?`<button class="kpi late" data-act="open" data-k="dia"><b>${late}</b>${late===1?'atrasado':'atrasados'}</button>`:'');
- const pd2=rp+now;
+  (late?`<button class="kpi late" data-act="open" data-k="dia"><b>${late}</b>${late===1?'pendiente atrasado':'pendientes atrasados'}</button>`:'');
+ const pd2=rp+now+overdue().length;
  $('#tabs').innerHTML=`<button class="tb${S.cur==='dia'?' on':''}" data-act="open" data-k="dia">Mi día${pd2?`<span class="c" title="Por hacer hoy">${pd2}</span>`:''}</button><button class="tb${mOn?' on':''}" data-act="open" data-k="mercados">Mercados</button><button class="tb${S.cur==='noticias'?' on':''}" data-act="open" data-k="noticias">Noticias</button>`;
  const on=$('.tb.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'});
 }
@@ -363,6 +373,10 @@ function rutRow(r,D){
  for(let i=6;i>=0;i--){const d=addDays(D,-i),l=esc(longD(d));days.push(!applies(r,d)||d>today()?`<i title="${l}">·</i>`:r.log[d]?`<i class="y" title="${l}: cumplido">✓</i>`:`<i class="n" title="${l}: no cumplido">✕</i>`)}
  return `<li class="it${ok?' done':''}"><button class="chk" data-act="togr" ${id} aria-label="${ok?'Marcar como no cumplido':'Marcar como cumplido'}"></button><div><p class="l1">${esc(r.t)}</p><p class="l2"><span class="when ${!ok&&past?'late':ok?'okc':''}">${ok?'Cumplido':past?'No cumplido':'Por cumplir'}</span><span class="when">${esc(r.rep==='una'?'Solo este día':RP[r.rep])}</span></p></div><div class="rr">${r.rep==='una'?'':`<span class="wk" aria-label="Últimos 7 días">${days.join('')}</span>`}<button class="x2" data-act="editr" ${id}>Editar</button></div></li>`;
 }
+function odRow(o){
+ const {id,r,d}=o,a=`data-id="${esc(id)}" data-d="${esc(d)}"`;
+ return `<li class="it"><button class="chk" data-act="odone" ${a} aria-label="Marcar como cumplido"></button><div><p class="l1">${esc(r.t)}</p><p class="l2"><span class="when late">No cumplido ${esc(rel(d))} · ${esc(shortD(d))}</span><span class="when">${esc(r.rep==='una'?'Solo ese día':RP[r.rep])}</span></p></div><div class="ops">${r.rep==='una'?`<button data-act="ohoy" ${a}>Pasar a hoy</button>`:''}<button data-act="odis" ${a}>Descartar</button></div></li>`;
+}
 const blk=(h,c,inner)=>`<div class="blk ${c}"><h3>${h}</h3>${inner}</div>`;
 function destOpts(sel){
  return tabs().map(t=>{const ps=projOf(t.id);return ps.length?`<optgroup label="${esc(t.nombre)}">${ps.map(p=>`<option value="${esc(p.id)}"${sel===p.id?' selected':''}>${esc(p.titulo)}</option>`).join('')}</optgroup>`:''}).join('');
@@ -373,7 +387,8 @@ function vDia(){
  const g={};nx.forEach(e=>(g[e.f]=g[e.f]||[]).push(e));
  const ls=Object.entries(S.links).map(([id,l])=>({id,...l})).filter(l=>okUrl(l.url)).sort((a,b)=>a.order-b.order);
  const rs=ruts(D),rc=rs.filter(r=>r.log[D]).length;
- const qh=`<div class="blk qh"><div class="qhh"><h3>Quehaceres ${isT?'de hoy':'del día'}</h3>${rs.length?`<span class="meta">${rc} de ${rs.length} cumplidos</span>`:''}</div>${rs.length?`<div class="prog" role="progressbar" aria-label="Cumplimiento del día" aria-valuemin="0" aria-valuemax="${rs.length}" aria-valuenow="${rc}"><i style="width:${Math.round(rc/rs.length*100)}%"></i></div><ul class="its">${rs.map(r=>rutRow(r,D)).join('')}</ul>`:'<p class="empty">Agrega tus quehaceres diarios. Cada día marcas si lo cumpliste o no, y queda el registro.</p>'}<form class="add" data-form="rut"><input name="t" placeholder="Nuevo quehacer, ej. Revisar correos de clientes" required aria-label="Nuevo quehacer"><div class="r"><select name="rep" aria-label="Cuándo se repite"><option value="diario">Todos los días</option><option value="habiles">Lunes a viernes</option><option value="una">Solo este día</option></select><button class="pri">Agregar</button></div></form></div>`;
+ const od=isT?overdue():[];
+ const qh=(od.length?blk(`Quedaron pendientes (${od.length})`,'late',`<ul class="its">${od.map(odRow).join('')}</ul>`):'')+`<div class="blk qh"><div class="qhh"><h3>Quehaceres ${isT?'de hoy':'del día'}</h3>${rs.length?`<span class="meta">${rc} de ${rs.length} cumplidos</span>`:''}</div>${rs.length?`<div class="prog" role="progressbar" aria-label="Cumplimiento del día" aria-valuemin="0" aria-valuemax="${rs.length}" aria-valuenow="${rc}"><i style="width:${Math.round(rc/rs.length*100)}%"></i></div><ul class="its">${rs.map(r=>rutRow(r,D)).join('')}</ul>`:'<p class="empty">Agrega tus quehaceres diarios. Cada día marcas si lo cumpliste o no, y queda el registro.</p>'}<form class="add" data-form="rut"><input name="t" placeholder="Nuevo quehacer, ej. Revisar correos de clientes" required aria-label="Nuevo quehacer"><div class="r"><select name="rep" aria-label="Cuándo se repite"><option value="diario">Todos los días</option><option value="habiles">Lunes a viernes</option><option value="una">Solo este día</option></select><button class="pri">Agregar</button></div></form></div>`;
  return `<div class="dbar"><button class="nav" data-act="day" data-d="-1" aria-label="Día anterior">‹</button><div class="dt"><p class="meta">${isT?'Hoy':esc(rel(D))}</p><h2>${esc(longD(D))}</h2></div><button class="nav" data-act="day" data-d="1" aria-label="Día siguiente">›</button><div class="dside">${isT?'':'<button class="ghost" data-act="today">Volver a hoy</button>'}<input type="date" id="pick" value="${esc(D)}" aria-label="Elegir fecha"></div></div>
  <div class="cols"><div>
  ${qh}
@@ -558,6 +573,9 @@ document.addEventListener('click',e=>{
  case'acc':S.openX.has(t)?S.openX.delete(t):S.openX.add(t);render();break;
  case'togr':{const r=S.rutinas[id];if(!r)break;if(S.day>today()){note('Solo puedes marcar el cumplimiento de hoy o de días pasados.');break}note('');r.log[S.day]?delete r.log[S.day]:r.log[S.day]=1;commit('rutinas',id);break}
  case'editr':dlg({type:'rut',id});break;
+ case'odone':{const r=S.rutinas[id];if(!r)break;r.log[d]=1;commit('rutinas',id);break}
+ case'ohoy':{const r=S.rutinas[id];if(!r||r.rep!=='una')break;r.f=today();commit('rutinas',id);break}
+ case'odis':{const r=S.rutinas[id];if(!r)break;r.skip[d]=1;commit('rutinas',id);break}
  case'editcli':dlg({type:'cli',id:t});break;
  case'delcli':{if(S.confirm!=='cli'){S.confirm='cli';renderSheet();break}const cid=S.dlg.id,tab=S.items[cid]&&S.items[cid].tab;delete S.items[cid];S.openX.delete(cid);S.dlg=null;renderSheet();persist('items',cid);render();break}
  case'delrut':{if(S.confirm!=='rut'){S.confirm='rut';renderSheet();break}const rid=S.dlg.id;delete S.rutinas[rid];S.dlg=null;renderSheet();commit('rutinas',rid);break}
