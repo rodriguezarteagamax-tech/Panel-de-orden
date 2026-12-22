@@ -17,3 +17,7 @@ Hub personal con pestañas. Cada pestaña guarda proyectos (siguientes pasos, cu
 
 - `scripts/noticias.py` lee feeds RSS gratuitos (Google Noticias para el mercado de la carne en Latinoamérica, EE.UU., Australia, Europa y China; titulares de Diario Financiero) y escribe `news.json`.
 - `.github/workflows/noticias.yml` lo corre de lunes a viernes a las 10:45 UTC (7:45 en Santiago en verano, 6:45 en invierno) y guarda `news.json` en el repositorio. También se puede correr a mano desde la pestaña Actions.
+
+## Viña Querelema (`vinos/`)
+
+Hub aparte para la venta de vinos, en https://rodriguezarteagamax-tech.github.io/Panel-de-orden/vinos/ e instalable como su propia app. Pestañas: Resumen, Ventas, Entregas y cobros, Clientes y Proveedor. Los datos se guardan en el navegador de cada dispositivo, con respaldo en JSON desde Resumen; ningún dato de clientes va en el repositorio. Al cambiar `vinos/index.html`, subir el número de `CACHE` en `vinos/sw.js`.
