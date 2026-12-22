@@ -111,6 +111,7 @@ label{display:block;font-size:14px;font-weight:700;margin-bottom:4px;color:var(-
 .lnk{border:0;background:none;padding:0;min-height:0;color:var(--wine2);font-size:14px;font-weight:700;text-decoration:underline}
 .costos{display:grid;grid-template-columns:auto 130px;gap:8px 12px;align-items:center;font-size:15px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}.ops,.tg{justify-content:flex-start}.bar{grid-template-columns:52px minmax(0,1fr) auto}}
+.aviso{max-width:1200px;margin:16px auto 0;padding:12px 16px;border:2px solid var(--ok);background:var(--okbg);color:var(--ok);font-weight:600}.aviso.mal{border-color:var(--red);background:#fbe9e7;color:var(--red)}
 .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:16px;margin-top:10px}
 .foot p{margin:0 auto 0 0;font-size:14px;color:var(--mut)}
 </style></head><body>
@@ -124,6 +125,7 @@ label{display:block;font-size:14px;font-weight:700;margin-bottom:4px;color:var(-
  </div>
  <nav class="tabs" id="tabs" aria-label="Pestañas"></nav>
 </div></header>
+<p class="aviso" id="aviso" hidden></p>
 <main class="wrap" id="main"></main>
 <input type="file" id="file" accept="application/json,.json" hidden>
 <script>
@@ -157,7 +159,8 @@ function loadObj(o){
 function save(){try{localStorage.setItem(LS,JSON.stringify({v:1,...D}));return true}catch(e){flash('No se pudo guardar en este navegador.');return false}}
 try{const raw=localStorage.getItem(LS);if(raw)loadObj(JSON.parse(raw))}catch(e){}
 
-const S={cur:(location.hash.slice(1)||'resumen'),editId:null,cepa:'Sauvignon Blanc',fh:'',fe:'pago',borrar:null,msg:''};
+const KEY0=(location.hash.match(/k=([A-Za-z0-9_-]{40,})/)||[])[1]||'';
+const S={cur:(KEY0?'resumen':(location.hash.slice(1)||'resumen')),editId:null,cepa:'Sauvignon Blanc',fh:'',fe:'pago',borrar:null,msg:''};
 const TABS=[['resumen','Resumen'],['ventas','Ventas'],['cobros','Entregas y cobros'],['clientes','Clientes'],['proveedor','Proveedor']];
 if(!TABS.some(t=>t[0]===S.cur))S.cur='resumen';
 
@@ -197,7 +200,7 @@ function vResumen(){
    <div><div class="card"><h3>Por cepa</h3><div class="scroll"><table>${hd.replace('%s','Cepa')}<tbody>${CEPAS.map(c=>row(dotC(c),sum(D.ventas.filter(v=>v.cepa===c)))).join('')}${row('Total',t,'tot')}</tbody></table></div></div>
    <div class="card"><h3>Por año de cosecha</h3><div class="scroll"><table>${hd.replace('%s','Año')}<tbody>${anios.length?anios.map(a=>row(esc(a),sum(D.ventas.filter(v=>v.anio===a)))).join('')+row('Total',t,'tot'):'<tr><td colspan="7" class="empty">Sin ventas todavía.</td></tr>'}</tbody></table></div></div></div>
   </div>
-  <div class="foot"><p>Tus datos se guardan en este navegador. Descarga un respaldo de vez en cuando, o úsalo para pasar los datos a otro dispositivo.</p><button data-act="bajar">Descargar respaldo</button><button data-act="cargar">Cargar respaldo</button></div>`;
+  <div class="foot"><p>Tus datos se guardan en este navegador. Descarga un respaldo de vez en cuando, o úsalo para pasar los datos a otro dispositivo.</p><button data-act="codigo">Cargar con mi código</button><button data-act="bajar">Descargar respaldo</button><button data-act="cargar">Cargar respaldo</button></div>`;
 }
 
 /* Ventas */
@@ -292,6 +295,7 @@ document.addEventListener('click',e=>{
    case'sugerir':{const r=prov($('pC2').value);$('pJ').value=Math.max(0,r.cpend);$('pM').value=Math.max(0,r.saldo);break}
    case'bajar':{const b=new Blob([JSON.stringify({v:1,app:'vina-querelema',exportado:new Date().toISOString(),...D},null,1)],{type:'application/json'});const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='vina-querelema-respaldo-'+today()+'.json';document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);break}
    case'cargar':$('file').click();break;
+   case'codigo':{const k=(prompt('Pega el código de tus ventas de Viña Querelema')||'').trim();if(k)importarInicial(k);break}
   }
 });
 $('file').addEventListener('change',async e=>{const fl=e.target.files[0];e.target.value='';if(!fl)return;
@@ -316,7 +320,25 @@ document.addEventListener('submit',e=>{e.preventDefault();
 });
 addEventListener('storage',e=>{if(e.key===LS){try{loadObj(JSON.parse(e.newValue||'{}'))}catch(x){}render()}});
 
+const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+function aviso(t,mal){const a=$('aviso');a.textContent=t;a.className='aviso'+(mal?' mal':'');a.hidden=!t}
+async function importarInicial(k){
+  try{
+    const o=await (await fetch('inicial.json',{cache:'no-store'})).json();
+    const key=await crypto.subtle.importKey('raw',b64d(k),'AES-GCM',false,['decrypt']);
+    const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(o.iv)},key,b64d(o.ct))));
+    const vacio=!D.ventas.length&&!D.pagos.length;
+    const iv=new Set(D.ventas.map(v=>v.id)),ip=new Set(D.pagos.map(x=>x.id));
+    const nv=(d.ventas||[]).map(normV).filter(v=>!iv.has(v.id)),np=(d.pagos||[]).map(normP).filter(x=>!ip.has(x.id));
+    D.ventas.push(...nv);D.pagos.push(...np);
+    if(vacio&&d.costos)for(const c of CEPAS)if(Number(d.costos[c])>=0)D.costos[c]=Number(d.costos[c]);
+    save();render();
+    aviso(nv.length||np.length?`Listo: se cargaron ${cnt(nv.length,'venta','ventas')} de tu panel anterior.`:'Tus ventas ya estaban cargadas en este navegador.');
+  }catch(e){aviso('No se pudieron cargar tus ventas. Revisa que el código o el enlace esté completo.',true)}
+}
 render();
+if(KEY0){try{history.replaceState(null,'','#resumen')}catch(e){}importarInicial(KEY0)}
+addEventListener('hashchange',()=>{const k=(location.hash.match(/k=([A-Za-z0-9_-]{40,})/)||[])[1];if(k){try{history.replaceState(null,'','#resumen')}catch(e){}S.cur='resumen';render();importarInicial(k)}});
 
 let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').hidden=false});
 $('inst').addEventListener('click',async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('inst').hidden=true});
