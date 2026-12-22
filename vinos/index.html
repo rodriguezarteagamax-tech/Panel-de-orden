@@ -49,7 +49,7 @@ h1,h2,h3{margin:0;line-height:1.08}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:16px 0 0;scrollbar-width:thin}
 .tb{flex:none;display:flex;align-items:center;gap:8px;border:0;background:none;color:#555;padding:0 16px;min-height:46px;font-size:16px;white-space:nowrap}
 .tb:hover{color:#111}.tb.on{background:#111;color:#fff}
-.tb .c{font:700 12px/1 var(--f);background:var(--soft);color:#111;padding:4px 7px}.tb.on .c,.tb .c.al{background:var(--wine);color:#fff}
+.tb .c{font:700 12px/1 var(--f);background:var(--soft);color:#111;padding:4px 7px}.tb.on .c,.tb .c.kal{background:var(--wine);color:#fff}
 .wrap{max-width:1240px;margin:0 auto;padding:22px 20px 70px}
 .th{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
 .th h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
@@ -172,7 +172,7 @@ function header(){
   $('hoy').textContent=new Date().toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const pc=porCobrar(),pe=porEntregar(),p=prov();
   $('kpis').innerHTML=`<span class="kpi ${pc.length?'kal':''}"><b>${$$(pc.reduce((a,v)=>a+tot(v),0))}</b>por cobrar</span><span class="kpi"><b>${n(pe.reduce((a,v)=>a+v.cantidad,0))}</b>cajas por entregar</span><span class="kpi ${p.saldo>0?'kal':'ok'}">${p.saldo>0?`<b>${$$(p.saldo)}</b>al proveedor`:'<b>Al día</b>con el proveedor'}</span>`;
-  $('tabs').innerHTML=TABS.map(([k,l])=>{let c='';if(k==='cobros'&&pc.length)c=`<span class="c al">${pc.length}</span>`;if(k==='clientes')c=`<span class="c">${clientes().length}</span>`;return`<button class="tb${S.cur===k?' on':''}" data-tab="${k}"${S.cur===k?' aria-current="page"':''}>${l}${c}</button>`}).join('');
+  $('tabs').innerHTML=TABS.map(([k,l])=>{let c='';if(k==='cobros'&&pc.length)c=`<span class="c kal">${pc.length}</span>`;if(k==='clientes')c=`<span class="c">${clientes().length}</span>`;return`<button class="tb${S.cur===k?' on':''}" data-tab="${k}"${S.cur===k?' aria-current="page"':''}>${l}${c}</button>`}).join('');
 }
 
 /* Resumen */
