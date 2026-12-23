@@ -3,6 +3,13 @@
 // La clave va en la variable de entorno VQ_CLAVE. Nunca escribirla en el repositorio.
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 const dir = path.dirname(fileURLToPath(import.meta.url));
+// Alternativa: VQ_CLAVE_ARCHIVO = archivo guardado por db_get (sync/clave del panel de Claude); se toma el campo "clave".
+if (!process.env.VQ_CLAVE && process.env.VQ_CLAVE_ARCHIVO && fs.existsSync(process.env.VQ_CLAVE_ARCHIVO)) {
+  for (const ln of fs.readFileSync(process.env.VQ_CLAVE_ARCHIVO, 'utf8').split('\n')) {
+    const i = ln.indexOf('{'); if (i < 0) continue;
+    try { const o = JSON.parse(ln.slice(i)); const c = o.clave || (o.data && o.data.clave); if (c) { process.env.VQ_CLAVE = String(c); break; } } catch {}
+  }
+}
 const [fv, fp, out] = process.argv.slice(2);
 const leer = f => {
   if (!f || f === '-' || !fs.existsSync(f)) return [];
