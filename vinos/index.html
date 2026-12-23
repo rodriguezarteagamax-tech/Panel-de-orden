@@ -203,7 +203,7 @@ function vResumen(){
    <div><div class="card"><h3>Por cepa</h3><div class="scroll"><table>${hd.replace('%s','Cepa')}<tbody>${CEPAS.map(c=>row(dotC(c),sum(D.ventas.filter(v=>v.cepa===c)))).join('')}${row('Total',t,'tot')}</tbody></table></div></div>
    <div class="card"><h3>Por año de cosecha</h3><div class="scroll"><table>${hd.replace('%s','Año')}<tbody>${anios.length?anios.map(a=>row(esc(a),sum(D.ventas.filter(v=>v.anio===a)))).join('')+row('Total',t,'tot'):'<tr><td colspan="7" class="empty">Sin ventas todavía.</td></tr>'}</tbody></table></div></div></div>
   </div>
-  <div class="foot"><p>${(()=>{const g=getSync().gen;return g?`Se copia solo desde tu panel de Claude. Última copia: ${esc(fmtGen(g))}.`:'Tus datos se guardan en este navegador. Para traer tus ventas de Claude, abre tu enlace o usa tu código.'})()}</p>${getSync().gen?'<button data-act="actualizar">Actualizar ahora</button>':'<button data-act="codigo">Cargar con mi código</button>'}<button data-act="bajar">Descargar respaldo</button><button data-act="cargar">Cargar respaldo</button></div>`;
+  <div class="foot"><p>${(()=>{const g=getSync().gen;return g?`Se copia solo desde tu panel de Claude. Última copia: ${esc(fmtGen(g))}`:'Tus datos se guardan en este navegador. Para traer tus ventas de Claude, abre tu enlace o usa tu código.'})()}</p>${getSync().gen?'<button data-act="actualizar">Actualizar ahora</button>':'<button data-act="codigo">Cargar con mi código</button>'}<button data-act="bajar">Descargar respaldo</button><button data-act="cargar">Cargar respaldo</button></div>`;
 }
 
 /* Ventas */
