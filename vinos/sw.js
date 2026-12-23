@@ -1,6 +1,6 @@
 // Viña Querelema: guarda la app para abrirla sin conexión.
 // Sube el número de versión cada vez que cambies index.html.
-const CACHE = 'vina-querelema-v6';
+const CACHE = 'vina-querelema-v7';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

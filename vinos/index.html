@@ -203,7 +203,7 @@ function vResumen(){
    <div><div class="card"><h3>Por cepa</h3><div class="scroll"><table>${hd.replace('%s','Cepa')}<tbody>${CEPAS.map(c=>row(dotC(c),sum(D.ventas.filter(v=>v.cepa===c)))).join('')}${row('Total',t,'tot')}</tbody></table></div></div>
    <div class="card"><h3>Por año de cosecha</h3><div class="scroll"><table>${hd.replace('%s','Año')}<tbody>${anios.length?anios.map(a=>row(esc(a),sum(D.ventas.filter(v=>v.anio===a)))).join('')+row('Total',t,'tot'):'<tr><td colspan="7" class="empty">Sin ventas todavía.</td></tr>'}</tbody></table></div></div></div>
   </div>
-  <div class="foot"><p>Tus datos se guardan en este navegador. Descarga un respaldo de vez en cuando, o úsalo para pasar los datos a otro dispositivo.</p><button data-act="codigo">Cargar con mi código</button><button data-act="bajar">Descargar respaldo</button><button data-act="cargar">Cargar respaldo</button></div>`;
+  <div class="foot"><p>${(()=>{const g=getSync().gen;return g?`Se copia solo desde tu panel de Claude. Última copia: ${esc(fmtGen(g))}.`:'Tus datos se guardan en este navegador. Para traer tus ventas de Claude, abre tu enlace o usa tu código.'})()}</p>${getSync().gen?'<button data-act="actualizar">Actualizar ahora</button>':'<button data-act="codigo">Cargar con mi código</button>'}<button data-act="bajar">Descargar respaldo</button><button data-act="cargar">Cargar respaldo</button></div>`;
 }
 
 /* Ventas */
@@ -298,6 +298,7 @@ document.addEventListener('click',e=>{
    case'sugerir':{const r=prov($('pC2').value);$('pJ').value=Math.max(0,r.cpend);$('pM').value=Math.max(0,r.saldo);break}
    case'bajar':{const b=new Blob([JSON.stringify({v:1,app:'vina-querelema',exportado:new Date().toISOString(),...D},null,1)],{type:'application/json'});const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='vina-querelema-respaldo-'+today()+'.json';document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);break}
    case'cargar':$('file').click();break;
+   case'actualizar':{let k='';try{k=localStorage.getItem(KS)||''}catch(e){}if(k)importarInicial(k,true);break}
    case'codigo':{const k=(prompt('Pega el código de tus ventas de Viña Querelema')||'').trim();if(k)importarInicial(k);break}
   }
 });
@@ -325,23 +326,47 @@ addEventListener('storage',e=>{if(e.key===LS){try{loadObj(JSON.parse(e.newValue|
 
 const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
 function aviso(t,mal){const a=$('aviso');a.textContent=t;a.className='aviso'+(mal?' mal':'');a.hidden=!t}
-async function importarInicial(k){
+const KS='vina-querelema-clave',SS='vina-querelema-sync';
+const getSync=()=>{try{return JSON.parse(localStorage.getItem(SS)||'{}')}catch(e){return{}}};
+const fmtGen=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleString('es-CL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
+let syncing=false;
+async function importarInicial(k,manual=true){
+  if(syncing)return;syncing=true;
   try{
-    const o=await (await fetch('inicial.json',{cache:'no-store'})).json();
+    const o=await (await fetch('inicial.json?t='+Date.now(),{cache:'no-store'})).json();
     const key=await crypto.subtle.importKey('raw',b64d(k),'AES-GCM',false,['decrypt']);
     const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(o.iv)},key,b64d(o.ct))));
-    const vacio=!D.ventas.length&&!D.pagos.length;
-    const iv=new Set(D.ventas.map(v=>v.id)),ip=new Set(D.pagos.map(x=>x.id));
-    const nv=(d.ventas||[]).map(normV).filter(v=>!iv.has(v.id)),np=(d.pagos||[]).map(normP).filter(x=>!ip.has(x.id));
-    D.ventas.push(...nv);D.pagos.push(...np);
-    if(vacio&&d.costos)for(const c of CEPAS)if(Number(d.costos[c])>=0)D.costos[c]=Number(d.costos[c]);
+    try{localStorage.setItem(KS,k)}catch(e){}
+    const sy=getSync(),seen=sy.seen||{},seenP=sy.seenP||{},primera=!sy.gen;
+    let nuevas=0,edit=0,borr=0;
+    const rv=(d.ventas||[]),rp=(d.pagos||d.pagosProveedor||[]);
+    const ids=new Set(rv.map(v=>String(v.id))),idp=new Set(rp.map(x=>String(x.id)));
+    for(const r of rv){const id=String(r.id),u=String(r._u||''),i=D.ventas.findIndex(v=>v.id===id);
+      if(i<0){if(!(id in seen)||seen[id]!==u){D.ventas.push(normV(r));if(!primera)nuevas++}}
+      else if(primera||(id in seen&&seen[id]!==u)){D.ventas[i]=normV(r);if(!primera)edit++}
+      seen[id]=u}
+    for(const id of Object.keys(seen))if(!ids.has(id)){const n0=D.ventas.length;D.ventas=D.ventas.filter(v=>v.id!==id);if(D.ventas.length<n0)borr++;delete seen[id]}
+    for(const r of rp){const id=String(r.id),u=String(r._u||''),i=D.pagos.findIndex(x=>x.id===id);
+      if(i<0){if(!(id in seenP)||seenP[id]!==u){D.pagos.push(normP(r));if(!primera)nuevas++}}
+      else if(primera||(id in seenP&&seenP[id]!==u)){D.pagos[i]=normP(r);if(!primera)edit++}
+      seenP[id]=u}
+    for(const id of Object.keys(seenP))if(!idp.has(id)){const n0=D.pagos.length;D.pagos=D.pagos.filter(x=>x.id!==id);if(D.pagos.length<n0)borr++;delete seenP[id]}
+    if(d.costos&&(primera||d.costos._u!==sy.cu))for(const c of CEPAS)if(Number(d.costos[c])>=0)D.costos[c]=Number(d.costos[c]);
+    try{localStorage.setItem(SS,JSON.stringify({gen:d.gen||'',seen,seenP,cu:d.costos&&d.costos._u}))}catch(e){}
     save();render();
-    aviso(nv.length||np.length?`Listo: se cargaron ${cnt(nv.length,'venta','ventas')} de tu panel anterior.`:'Tus ventas ya estaban cargadas en este navegador.');
-  }catch(e){aviso('No se pudieron cargar tus ventas. Revisa que el código o el enlace esté completo.',true)}
+    const partes=[];if(nuevas)partes.push(cnt(nuevas,'nueva','nuevas'));if(edit)partes.push(cnt(edit,'editada','editadas'));if(borr)partes.push(cnt(borr,'eliminada','eliminadas'));
+    if(primera)aviso(`Listo: se cargaron tus ventas de tu panel de Claude. Desde ahora se actualizan solas.`);
+    else if(partes.length)aviso(`Se actualizó desde tu panel de Claude: ${partes.join(', ')}.`);
+    else if(manual)aviso('Todo al día con tu panel de Claude.');
+  }catch(e){if(manual)aviso('No se pudieron cargar tus ventas. Revisa que el código o el enlace esté completo.',true)}
+  syncing=false;
 }
+const sincronizar=()=>{let k='';try{k=localStorage.getItem(KS)||''}catch(e){}if(k)importarInicial(k,false)};
 render();
-if(KEY0){try{history.replaceState(null,'','#resumen')}catch(e){}importarInicial(KEY0)}
+if(KEY0){try{history.replaceState(null,'','#resumen')}catch(e){}importarInicial(KEY0)}else sincronizar();
 addEventListener('hashchange',()=>{const k=(location.hash.match(/k=([A-Za-z0-9_-]{40,})/)||[])[1];if(k){try{history.replaceState(null,'','#resumen')}catch(e){}S.cur='resumen';render();importarInicial(k)}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sincronizar()});
+setInterval(sincronizar,10*60*1000);
 
 let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').hidden=false});
 $('inst').addEventListener('click',async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('inst').hidden=true});
