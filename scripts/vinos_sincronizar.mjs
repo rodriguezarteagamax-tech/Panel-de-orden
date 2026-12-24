@@ -27,16 +27,32 @@ const payload = { v: 2, gen: new Date().toISOString(), ventas, pagos };
 const b64u = b => Buffer.from(b).toString('base64url');
 const b64d = s => Buffer.from(s, 'base64url');
 const key = await crypto.subtle.importKey('raw', b64d((process.env.VQ_CLAVE || '').trim()), 'AES-GCM', false, ['encrypt']);
+// Comprueba que inicial.json trae exactamente lo mismo que el panel de Claude. Imprime VERIFICADO o DISCREPANCIA.
+async function verificar() {
+  try {
+    const o = JSON.parse(fs.readFileSync(out, 'utf8'));
+    const k2 = await crypto.subtle.importKey('raw', b64d((process.env.VQ_CLAVE || '').trim()), 'AES-GCM', false, ['decrypt']);
+    const prev = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(o.iv) }, k2, b64d(o.ct))));
+    const desc = v => `${v.fecha || '?'} ${v.cepa || ''} ${v.cantidad ?? v.cajas ?? '?'} cajas`;
+    const dif = (a, b, tipo) => { const r = []; const mb = new Map(b.map(x => [x.id, x]));
+      for (const x of a) { const y = mb.get(x.id); if (!y) r.push(`${tipo} falta en el hub: ${desc(x)}`); else if (y._u !== x._u) r.push(`${tipo} distinta en el hub: ${desc(x)}`); mb.delete(x.id); }
+      for (const y of mb.values()) r.push(`${tipo} sobra en el hub: ${desc(y)}`); return r; };
+    const r = [...dif(ventas, prev.ventas || [], 'Venta'), ...dif(pagos, prev.pagos || [], 'Pago')];
+    if (r.length) { console.log('DISCREPANCIA:\n' + r.join('\n')); process.exit(2); }
+    console.log(`VERIFICADO: el hub tiene las mismas ${ventas.length} ventas y ${pagos.length} pagos que Claude.`);
+  } catch (e) { console.log('DISCREPANCIA: no se pudo leer ' + out + ' (' + e.message + ')'); process.exit(2); }
+}
 if (fs.existsSync(out)) {
   try {
     const o = JSON.parse(fs.readFileSync(out, 'utf8'));
     const k2 = await crypto.subtle.importKey('raw', b64d((process.env.VQ_CLAVE || '').trim()), 'AES-GCM', false, ['decrypt']);
     const prev = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(o.iv) }, k2, b64d(o.ct))));
     const firma = x => JSON.stringify([(x.ventas || []).map(v => [v.id, v._u]).sort(), (x.pagos || []).map(v => [v.id, v._u]).sort()]);
-    if (firma(prev) === firma(payload)) { console.log('SIN CAMBIOS: no se escribe nada.'); process.exit(0); }
+    if (firma(prev) === firma(payload)) { console.log('SIN CAMBIOS: no se escribe nada.'); await verificar(); process.exit(0); }
   } catch {}
 }
 const iv = crypto.getRandomValues(new Uint8Array(12));
 const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(payload)));
 fs.writeFileSync(out, JSON.stringify({ v: 2, iv: b64u(iv), ct: b64u(ct) }));
 console.log(`OK: ${ventas.length} ventas, ${pagos.length} pagos -> ${out}`);
+await verificar();
