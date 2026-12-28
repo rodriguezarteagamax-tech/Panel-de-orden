@@ -153,7 +153,7 @@ const cnt=(k,a,b)=>`${n(k)} ${k===1?a:b}`;
 const LS='vina-querelema-v1';
 const D={ventas:[],pagos:[],costos:{'Sauvignon Blanc':18000,'Pinot Noir':21000}};
 const normV=x=>({id:String(x.id||uid()),fecha:String(x.fecha||today()),cepa:x.cepa==='Pinot Noir'?'Pinot Noir':'Sauvignon Blanc',anio:Number(x.anio)||0,cliente:String(x.cliente||'').trim(),cantidad:Number(x.cantidad)||0,precio:Number(x.precio)||0,costo:Number(x.costo)||0,creado:Number(x.creado)||Date.now(),entregado:x.entregado===true,pagado:x.pagado===true,fechaEntrega:x.fechaEntrega?String(x.fechaEntrega):null,fechaPago:x.fechaPago?String(x.fechaPago):null});
-const normP=x=>({id:String(x.id||uid()),fecha:String(x.fecha||today()),cepa:x.cepa==='Pinot Noir'?'Pinot Noir':'Sauvignon Blanc',cajas:Number(x.cajas)||0,monto:Number(x.monto)||0,nota:String(x.nota||''),creado:Number(x.creado)||Date.now()});
+const normP=x=>{const nota=String(x.nota||x.descripcion||'').trim(),cj=Number(x.cajas)||0,old=cj>0&&x.cepa?`${cj} ${cj===1?'caja':'cajas'} de ${x.cepa==='Pinot Noir'?'Pinot Noir':'Sauvignon Blanc'}`:'';return{id:String(x.id||uid()),fecha:String(x.fecha||today()),monto:Number(x.monto)||0,nota:nota&&old&&!nota.includes(old)?old+' · '+nota:(nota||old),creado:Number(x.creado)||Date.now()}};
 function loadObj(o){
   D.ventas=(Array.isArray(o.ventas)?o.ventas:[]).map(x=>normV(x.data?{...x.data,id:x.id}:x));
   D.pagos=(Array.isArray(o.pagos||o.pagosProveedor)?(o.pagos||o.pagosProveedor):[]).map(x=>normP(x.data?{...x.data,id:x.id}:x));
@@ -169,7 +169,7 @@ if(!TABS.some(t=>t[0]===S.cur))S.cur='resumen';
 
 const sum=l=>{const b=l.reduce((a,v)=>a+v.cantidad,0),i=l.reduce((a,v)=>a+v.cantidad*v.precio,0),c=l.reduce((a,v)=>a+v.cantidad*v.costo,0);return{b,i,c,u:i-c,m:i?(i-c)/i:0}};
 const tot=v=>v.cantidad*v.precio;
-const prov=c=>{const vs=D.ventas.filter(v=>!c||v.cepa===c),ps=D.pagos.filter(x=>!c||x.cepa===c);const cv=vs.reduce((a,v)=>a+v.cantidad,0),cp=ps.reduce((a,x)=>a+x.cajas,0),deuda=vs.reduce((a,v)=>a+v.cantidad*v.costo,0),pag=ps.reduce((a,x)=>a+x.monto,0);return{cv,cp,cpend:cv-cp,deuda,pag,saldo:deuda-pag}};
+const prov=c=>{const vs=D.ventas.filter(v=>!c||v.cepa===c);const cv=vs.reduce((a,v)=>a+v.cantidad,0),deuda=vs.reduce((a,v)=>a+v.cantidad*v.costo,0),pag=c?0:D.pagos.reduce((a,x)=>a+x.monto,0);return{cv,deuda,pag,saldo:deuda-pag}};
 const byDate=(a,b)=>String(b.fecha).localeCompare(String(a.fecha))||(b.creado||0)-(a.creado||0);
 const porCobrar=()=>D.ventas.filter(v=>!v.pagado),porEntregar=()=>D.ventas.filter(v=>!v.entregado);
 function clientes(){const m={};for(const v of D.ventas){const k=v.cliente||'Sin nombre';(m[k]??={nombre:k,ventas:[]}).ventas.push(v)}
@@ -195,7 +195,7 @@ function vResumen(){
   <div class="alerts">
    <button class="al ${pc.length?'bad':'good'}" data-go="cobros" data-fe="pago"><span>Por cobrar</span><b class="num">${$$(pc.reduce((a,v)=>a+tot(v),0))}</b><small>${pc.length?cnt(pc.length,'venta','ventas')+' de '+cnt(new Set(pc.map(v=>v.cliente)).size,'cliente','clientes'):'Todo cobrado'}</small></button>
    <button class="al ${pe.length?'bad':'good'}" data-go="cobros" data-fe="entrega"><span>Por entregar</span><b class="num">${cnt(pe.reduce((a,v)=>a+v.cantidad,0),'caja','cajas')}</b><small>${pe.length?cnt(pe.length,'venta','ventas'):'Todo entregado'}</small></button>
-   <button class="al ${p.saldo>0?'bad':'good'}" data-go="proveedor"><span>Proveedor</span><b class="num">${p.saldo>0?$$(p.saldo):'Al día'}</b><small>${p.saldo>0?cnt(Math.max(0,p.cpend),'caja vendida','cajas vendidas')+' sin pagar':'Pagado '+$$(p.pag)}</small></button>
+   <button class="al ${p.saldo>0?'bad':'good'}" data-go="proveedor"><span>Proveedor</span><b class="num">${p.saldo>0?$$(p.saldo):'Al día'}</b><small>Pagado ${$$(p.pag)} de ${$$(p.deuda)}</small></button>
   </div>
   <div class="g2b">
    <div class="card"><h3>Resultado por mes</h3><div class="legend"><span><span class="dot" style="background:var(--winebg);border:1px solid var(--line)"></span>Ingresos</span><span><span class="dot d-pn"></span>Utilidad</span></div>
@@ -259,20 +259,17 @@ function vClientes(){
 
 /* Proveedor */
 function vProveedor(){
-  const rp=CEPAS.map(c=>({c,...prov(c)})),T=prov();
-  const alDia=T.saldo<=0&&rp.every(r=>r.saldo<=0);
-  const fila=(l,r,cls='')=>`<tr class="${cls}"><td>${l}</td><td class="num">${n(r.cv)}</td><td class="num">${n(r.cp)}</td><td class="num ${r.cpend>0?'neg':''}">${n(r.cpend)}</td><td class="num">${$$(r.deuda)}</td><td class="num">${$$(r.pag)}</td><td class="num ${r.saldo>0?'neg':'pos'}">${r.saldo<0?'A favor '+$$(-r.saldo):$$(r.saldo)}</td></tr>`;
+  const T=prov(),alDia=T.saldo<=0;
   const lp=[...D.pagos].sort(byDate);
   return `<div class="th"><div><p>Cuánto le debes por las cajas vendidas</p><h2>Proveedor</h2></div></div>
-  <div class="estado ${alDia?'ok':'debe'}">${!D.ventas.length&&!D.pagos.length?'<b>Sin movimientos todavía</b>':alDia?`<b>✓ Al día con el proveedor</b><span>Pagaste ${$$(T.pag)} por ${cnt(T.cp,'caja','cajas')}.${T.saldo<0?` Tienes ${$$(-T.saldo)} a favor.`:''}</span>`:`<b>Le debes ${$$(Math.max(0,T.saldo))}</b><span>${cnt(Math.max(0,T.cpend),'caja vendida','cajas vendidas')} aún sin pagar · pagado ${$$(T.pag)} de ${$$(T.deuda)}.</span>`}</div>
-  <div class="card scroll"><table><thead><tr><th>Cepa</th><th>Vendidas</th><th>Pagadas</th><th>Por pagar</th><th>Costo</th><th>Pagado</th><th>Saldo</th></tr></thead><tbody>${fila(dotC(CEPAS[0]),rp[0])+fila(dotC(CEPAS[1]),rp[1])+fila('Total',T,'tot')}</tbody></table></div>
+  <div class="estado ${alDia?'ok':'debe'}">${!D.ventas.length&&!D.pagos.length?'<b>Sin movimientos todavía</b>':alDia?`<b>✓ Al día con el proveedor</b><span>Pagaste ${$$(T.pag)} de ${$$(T.deuda)}.${T.saldo<0?` Tienes ${$$(-T.saldo)} a favor.`:''}</span>`:`<b>Le debes ${$$(T.saldo)}</b><span>Pagado ${$$(T.pag)} de ${$$(T.deuda)} en costo de lo vendido.</span>`}</div>
+  <div class="card scroll"><table><thead><tr><th>Cepa</th><th>Cajas vendidas</th><th>Costo</th></tr></thead><tbody>${CEPAS.map(c=>{const r=prov(c);return`<tr><td>${dotC(c)}</td><td class="num">${n(r.cv)}</td><td class="num">${$$(r.deuda)}</td></tr>`}).join('')}<tr class="tot"><td>Total</td><td class="num">${n(T.cv)}</td><td class="num">${$$(T.deuda)}</td></tr><tr><td>Pagado</td><td></td><td class="num">${$$(T.pag)}</td></tr><tr class="tot"><td>Saldo</td><td></td><td class="num ${T.saldo>0?'neg':'pos'}">${T.saldo<0?'A favor '+$$(-T.saldo):$$(T.saldo)}</td></tr></tbody></table></div>
   <div class="g2"><section class="card"><h3>Registrar pago</h3><form id="fp" autocomplete="off">
-   <p class="msg" style="margin:0">Indica cepa, cajas y monto. <button type="button" class="lnk" data-act="sugerir">Usar lo pendiente</button></p>
-   <div class="r2"><div><label for="pF">Fecha</label><input id="pF" type="date" required value="${today()}"></div><div><label for="pC2">Cepa</label><select id="pC2">${CEPAS.map(c=>`<option>${c}</option>`).join('')}</select></div></div>
-   <div class="r2"><div><label for="pJ">Cajas pagadas</label><input id="pJ" type="number" min="0" step="1" inputmode="numeric" required></div><div><label for="pM">Monto pagado</label><input id="pM" type="number" min="1" step="1" inputmode="numeric" required></div></div>
-   <div><label for="pN">Nota (opcional)</label><input id="pN" placeholder="Transferencia, N° factura…"></div>
+   <p class="msg" style="margin:0">Indica el monto y a qué corresponde. <button type="button" class="lnk" data-act="sugerir">Usar el saldo</button></p>
+   <div class="r2"><div><label for="pF">Fecha</label><input id="pF" type="date" required value="${today()}"></div><div><label for="pM">Monto pagado</label><input id="pM" type="number" min="1" step="1" inputmode="numeric" required></div></div>
+   <div><label for="pN">Descripción</label><input id="pN" placeholder="Ej. 10 cajas Sauvignon Blanc, factura 123"></div>
    <button class="pri" type="submit">Registrar pago</button><p class="msg" role="status">${esc(S.pmsg||'')}</p></form></section>
-  <section class="card"><h3>Pagos registrados</h3>${lp.length?`<table class="stack"><thead><tr><th>Fecha</th><th>Cepa</th><th>Cajas</th><th>Monto</th><th>Nota</th><th></th></tr></thead><tbody>${lp.map(x=>`<tr><td class="num">${esc(ff(x.fecha))}</td><td>${tagC(x.cepa)}</td><td class="num">${n(x.cajas)}</td><td class="num">${$$(x.monto)}</td><td>${esc(x.nota)}</td><td><div class="ops"><button data-act="borrarp" data-id="${esc(x.id)}" class="${S.borrar===x.id?'danger':''}">${S.borrar===x.id?'¿Eliminar?':'Eliminar'}</button></div></td></tr>`).join('')}</tbody></table>`:'<p class="empty">Aún no registras pagos al proveedor.</p>'}</section></div>`;
+  <section class="card"><h3>Pagos registrados</h3>${lp.length?`<table class="stack"><thead><tr><th>Fecha</th><th>Monto</th><th class="tx">Descripción</th><th></th></tr></thead><tbody>${lp.map(x=>`<tr><td class="num">${esc(ff(x.fecha))}</td><td class="num">${$$(x.monto)}</td><td class="tx">${esc(x.nota)}</td><td><div class="ops"><button data-act="borrarp" data-id="${esc(x.id)}" class="${S.borrar===x.id?'danger':''}">${S.borrar===x.id?'¿Eliminar?':'Eliminar'}</button></div></td></tr>`).join('')}<tr class="tot"><td>Total</td><td class="num">${$$(T.pag)}</td><td></td><td></td></tr></tbody></table>`:'<p class="empty">Aún no registras pagos al proveedor.</p>'}</section></div>`;
 }
 
 const VIEWS={resumen:vResumen,ventas:vVentas,cobros:vCobros,clientes:vClientes,proveedor:vProveedor};
@@ -295,7 +292,7 @@ document.addEventListener('click',e=>{
    case'toggle':{const v=D.ventas.find(x=>x.id===id);if(!v)break;const k=a.dataset.t,nv=!v[k];v[k]=nv;v[k==='pagado'?'fechaPago':'fechaEntrega']=nv?today():null;save();render();break}
    case'cliente':S.cli=a.dataset.n;render();scrollTo(0,0);break;
    case'clientes':S.cli=null;render();break;
-   case'sugerir':{const r=prov($('pC2').value);$('pJ').value=Math.max(0,r.cpend);$('pM').value=Math.max(0,r.saldo);break}
+   case'sugerir':{$('pM').value=Math.max(0,prov().saldo);break}
    case'bajar':{const b=new Blob([JSON.stringify({v:1,app:'vina-querelema',exportado:new Date().toISOString(),...D},null,1)],{type:'application/json'});const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='vina-querelema-respaldo-'+today()+'.json';document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);break}
    case'cargar':$('file').click();break;
    case'actualizar':{let k='';try{k=localStorage.getItem(KS)||''}catch(e){}if(k)importarInicial(k,true);break}
@@ -317,10 +314,10 @@ document.addEventListener('submit',e=>{e.preventDefault();
     const v=normV({...(prev||{}),id:prev?prev.id:uid(),fecha:fe,cepa:S.cepa,anio:a,cliente:cli,cantidad:q,precio:p,costo:costoDe(),creado:prev?prev.creado:Date.now()});
     if(prev)D.ventas=D.ventas.map(x=>x.id===prev.id?v:x);else D.ventas.push(v);
     if(save()){S.msg=prev?'Venta actualizada.':`Venta registrada: ${cnt(q,'caja','cajas')} de ${S.cepa} a ${cli}.`;S.editId=null;render()}}
-  if(e.target.id==='fp'){const cj=Math.round(+$('pJ').value),m=Math.round(+$('pM').value),c=$('pC2').value;
-    if(!$('pF').value||!(cj>=0)||!(m>0)){flash('Indica fecha, cajas y un monto mayor a cero.');return}
-    D.pagos.push(normP({fecha:$('pF').value,cepa:c,cajas:cj,monto:m,nota:$('pN').value.trim()}));
-    if(save()){S.pmsg=`Pago registrado: ${$$(m)} por ${cnt(cj,'caja','cajas')} de ${c}.`;render()}}
+  if(e.target.id==='fp'){const m=Math.round(+$('pM').value),ds=$('pN').value.trim();
+    if(!$('pF').value||!(m>0)){flash('Indica la fecha y un monto mayor a cero.');return}
+    D.pagos.push(normP({fecha:$('pF').value,monto:m,nota:ds}));
+    if(save()){S.pmsg=`Pago registrado: ${$$(m)}${ds?' · '+ds:''}.`;render()}}
 });
 addEventListener('storage',e=>{if(e.key===LS){try{loadObj(JSON.parse(e.newValue||'{}'))}catch(x){}render()}});
 
